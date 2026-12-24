@@ -32,6 +32,14 @@ begin
     new.check_in_closes_at := coalesce(new.check_in_closes_at, new.ends_at);
     return new;
   end if;
+  -- Deleting an account only clears the creator. That must work on closed events too.
+  if new.created_by is null and old.created_by is not null and to_jsonb(new) - 'created_by' = to_jsonb(old) - 'created_by' then return new; end if;
+  -- After approval, an organizer changes only the time, place, texts and seats. The rest was part of the approval.
+  if old.status = 'published' and auth.uid() is not null and not public.can_manage_club(old.club_id) and
+     (new.faculty_id, new.type, new.registration_url, new.allows_walk_ins, new.check_in_radius_m, new.check_in_opens_at, new.check_in_closes_at) is distinct from
+     (old.faculty_id, old.type, old.registration_url, old.allows_walk_ins, old.check_in_radius_m, old.check_in_opens_at, old.check_in_closes_at) then
+    raise exception 'not_allowed' using errcode = '42501';
+  end if;
   -- Moving the event moves its check-in window too, unless that was set in the same change.
   if new.starts_at is distinct from old.starts_at and new.check_in_opens_at = old.check_in_opens_at then
     new.check_in_opens_at := old.check_in_opens_at + (new.starts_at - old.starts_at);
@@ -120,7 +128,7 @@ begin
       perform private.notify(u, 'absence_redo', 'راجع نموذج الغياب', 'Check the absence form',
         'تغيّر موعد «' || new.title_ar || '». قد تحتاج إلى تعبئة النموذج الورقي من جديد.',
         'The time of "' || new.title_en || '" changed. You may need to fill in the paper form again.', 'absence', new.id,
-        'absence:' || new.id || ':' || new.starts_at);
+        'absence:' || new.id || ':' || new.starts_at || ':' || new.ends_at);
     end loop;
   end if;
   if new.capacity is distinct from old.capacity then perform private.promote_waitlist(new.id); end if;

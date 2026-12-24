@@ -157,12 +157,7 @@
 
     // Store analytical data in S3 for running ETL jobs over Iceberg Catalog
     // This feature is only available on the hosted platform.
-    "functions": {
-    // Called by the database, not by a signed-in person. It checks its own secret.
-    "push-dispatch": { "verify_jwt": false }
-  },
-
-  "analytics": {
+      "analytics": {
       "enabled": false,
       "max_namespaces": 5,
       "max_tables": 10,
@@ -471,6 +466,11 @@
       // Allow dynamic client registration
       "allow_dynamic_registration": false
     }
+  },
+
+  "functions": {
+    // Called by the database, not by a signed-in person. It checks its own secret.
+    "push-dispatch": { "verify_jwt": false }
   },
 
   "edge_runtime": {

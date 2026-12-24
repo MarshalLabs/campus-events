@@ -40,7 +40,7 @@ ThemeData buildTheme(Brightness brightness) {
         focusedBorder: border(c.primary, 2), errorBorder: border(c.danger), focusedErrorBorder: border(c.danger, 2), errorMaxLines: 4, helperMaxLines: 4,
         labelStyle: body(15).copyWith(color: c.muted), hintStyle: body(15).copyWith(color: c.muted), errorStyle: body(13).copyWith(color: c.danger)),
     chipTheme: ChipThemeData(backgroundColor: c.surface, selectedColor: c.primary, side: BorderSide(color: c.muted), shape: RoundedRectangleBorder(borderRadius: Corner.small),
-        labelStyle: text.labelMedium, secondaryLabelStyle: text.labelMedium!.copyWith(color: c.onPrimary), checkmarkColor: c.onPrimary, showCheckmark: true,
+        labelStyle: text.labelMedium!.copyWith(color: WidgetStateColor.resolveWith((s) => s.contains(WidgetState.selected) ? c.onPrimary : c.text)), checkmarkColor: c.onPrimary, showCheckmark: true,
         padding: const EdgeInsets.symmetric(horizontal: Space.sm, vertical: Space.sm)),
     navigationBarTheme: NavigationBarThemeData(backgroundColor: c.surface, indicatorColor: c.soft, elevation: 0, height: 72,
         labelTextStyle: WidgetStatePropertyAll(text.labelSmall!),

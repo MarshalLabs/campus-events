@@ -55,15 +55,16 @@ class SupabaseChannel implements ChannelRepository {
   }
 
   @override
-  Future<void> post(String eventId, NewPost p) => guard(() async {
+  Future<void> post(String eventId, NewPost p) async {
         String? path;
         if (p.fileBytes != null) {
           final safe = (p.fileName ?? 'file').replaceAll(RegExp(r'[^A-Za-z0-9._-]'), '_');
           path = '$eventId/${DateTime.now().millisecondsSinceEpoch}_$safe';
-          await _db.storage.from('channel-files').uploadBinary(path, p.fileBytes!, fileOptions: FileOptions(contentType: p.mimeType));
+          // Large files need more time. Nothing is posted until the file is there, so trying again never posts twice.
+          await guard(() => _db.storage.from('channel-files').uploadBinary(path!, p.fileBytes!, fileOptions: FileOptions(contentType: p.mimeType)), limit: const Duration(minutes: 3));
         }
-        await _db.from('channel_posts').insert({'event_id': eventId, 'kind': p.kind.name, 'body': p.body.trim(), 'link_url': ?p.linkUrl, 'attachment_url': ?path});
-      });
+        await guard(() => _db.from('channel_posts').insert({'event_id': eventId, 'kind': p.kind.name, 'body': p.body.trim(), 'link_url': ?p.linkUrl, 'attachment_url': ?path}));
+      }
 
   @override
   Future<void> edit(String postId, {String? body, bool? pinned}) => guard(() async {
@@ -72,7 +73,12 @@ class SupabaseChannel implements ChannelRepository {
       });
 
   @override
-  Future<void> delete(String postId) => guard(() => _db.rpc('delete_channel_post', params: {'p_post': postId}));
+  Future<void> delete(String postId) => guard(() async {
+        // The file goes first: a deleted post must not leave its file readable.
+        final file = (await _db.from('channel_posts').select('attachment_url').eq('id', postId).maybeSingle())?['attachment_url'] as String?;
+        if (file != null) await _db.storage.from('channel-files').remove([file]);
+        await _db.rpc('delete_channel_post', params: {'p_post': postId});
+      });
 
   @override
   Future<bool> isMuted(String eventId) async =>

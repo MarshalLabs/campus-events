@@ -62,8 +62,10 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                 action: _f.count == 0 ? null : OutlinedButton(onPressed: () => setState(() => _f = EventFilter(query: _f.query)), child: Text(l.clearFilters)));
           }
           return ListView(padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.huge), children: [
-            for (final e in events) EventCard(e, showDate: true, tag: StatusTag(l.onCampus, icon: Icons.school_outlined)),
-            for (final e in ext) ExternalCard(e, showOrigin: true),
+            if (events.isNotEmpty) SectionTitle(l.onCampus),
+            for (final e in events) EventCard(e, showDate: true),
+            if (ext.isNotEmpty) SectionTitle(l.outsideAsu),
+            for (final e in ext) ExternalCard(e),
           ]);
         },
       ),

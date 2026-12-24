@@ -52,6 +52,7 @@ class FirebasePush implements PushGateway {
   FirebasePush(this._db, this._local);
   final SupabaseClient _db;
   final LocalPush _local;
+  String? _id;
   final _subs = <StreamSubscription<dynamic>>[];
 
   Future<void> _init() async {
@@ -71,7 +72,11 @@ class FirebasePush implements PushGateway {
     await _init();
     await _local.start(onOpen: onOpen); // Shows items that arrive while the app is open.
     void open(RemoteMessage m) => onOpen(routeFor(m.data['target_type'] ?? '', m.data['target_id'] ?? ''));
-    Future<void> save(String id) => _db.rpc('register_device', params: {'p_token': id, 'p_platform': 'android'});
+    Future<void> save(String id) {
+      _id = id;
+      return _db.rpc('register_device', params: {'p_token': id, 'p_platform': 'android'});
+    }
+
     final fm = FirebaseMessaging.instance;
     _subs.addAll([fm.onRegistered.listen(save), FirebaseMessaging.onMessageOpenedApp.listen(open)]);
     await fm.register();
@@ -87,6 +92,7 @@ class FirebasePush implements PushGateway {
     }
     _subs.clear();
     // Without this, the next person on this phone would get this person's notifications.
-    await FirebaseMessaging.instance.unregister();
+    if (_id != null) await _db.rpc('unregister_device', params: {'p_token': _id});
+    if (Firebase.apps.isNotEmpty) await FirebaseMessaging.instance.unregister();
   }
 }

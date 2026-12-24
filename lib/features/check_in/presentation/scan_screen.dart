@@ -23,6 +23,9 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
   CheckInResult? _result;
   Object? _error;
 
+  /// Kept for the next scan: the code may expire while the phone finds its position.
+  ({double lat, double lng})? _at;
+
   Future<void> _onCode(String code) async {
     if (_busy || _result != null || _error != null) return;
     setState(() => _busy = true);
@@ -30,13 +33,14 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
     try {
       CheckInResult r;
       try {
-        r = await repo.scan(code);
+        r = await repo.scan(code, lat: _at?.lat, lng: _at?.lng);
       } on Failure catch (f) {
         if (f.kind != FailureKind.locationRequired || !mounted) rethrow;
         // Only events that check distance get here. Say why before asking.
         if (!await confirm(context, title: context.l.locationNeededTitle, body: context.l.locationNeededBody, yes: context.l.continueAction)) rethrow;
         final p = await ref.read(positionProvider)();
         if (p == null) rethrow;
+        _at = p;
         r = await repo.scan(code, lat: p.lat, lng: p.lng);
       }
       refreshEvent(ref, r.eventId);

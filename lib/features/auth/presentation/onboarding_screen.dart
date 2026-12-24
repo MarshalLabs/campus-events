@@ -8,16 +8,20 @@ import '../../events/domain/event.dart';
 import '../../events/presentation/event_labels.dart';
 import 'providers.dart';
 
+/// First sign-in, and later "Edit details" from the profile.
 class OnboardingScreen extends ConsumerStatefulWidget {
-  const OnboardingScreen({super.key});
+  const OnboardingScreen({super.key, this.edit = false});
+  final bool edit;
   @override
   ConsumerState<OnboardingScreen> createState() => _OnboardingScreenState();
 }
 
 class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
-  final _name = TextEditingController();
-  String? _faculty, _nameError, _facultyError;
-  final _interests = <EventType>{};
+  late final _start = widget.edit ? ref.read(profileProvider).value : null;
+  late final _name = TextEditingController(text: _start?.fullName);
+  late String? _faculty = _start?.facultyId;
+  String? _nameError, _facultyError;
+  late final _interests = {for (final t in EventType.values) if (_start?.interests.contains(t.name) ?? false) t};
 
   @override
   void dispose() {
@@ -34,18 +38,21 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     await ref.read(authRepositoryProvider).saveProfile(fullName: _name.text, facultyId: _faculty, locale: ref.read(localeProvider), interests: [for (final i in _interests) i.name]);
     ref.invalidate(profileProvider);
     await ref.read(profileProvider.future);
+    if (!widget.edit || !mounted) return;
+    context.say(context.l.detailsSaved);
+    Navigator.pop(context);
   }
 
   @override
   Widget build(BuildContext context) {
     final l = context.l, profile = ref.watch(profileProvider).value;
     return Scaffold(
-      appBar: AppBar(title: Text(l.onboardingTitle), automaticallyImplyLeading: false),
+      appBar: AppBar(title: Text(widget.edit ? l.editDetails : l.onboardingTitle), automaticallyImplyLeading: widget.edit),
       body: AsyncView(
         value: ref.watch(facultiesProvider), onRetry: () => ref.invalidate(facultiesProvider),
         builder: (faculties) => ListView(padding: const EdgeInsets.all(Space.xl), children: [
-          SectionTitle(l.language),
-          SegmentedButton<String>(segments: const [ButtonSegment(value: 'ar', label: Text('العربية')), ButtonSegment(value: 'en', label: Text('English'))],
+          if (!widget.edit) SectionTitle(l.language),
+          if (!widget.edit) SegmentedButton<String>(segments: const [ButtonSegment(value: 'ar', label: Text('العربية')), ButtonSegment(value: 'en', label: Text('English'))],
               selected: {ref.watch(localeProvider)}, onSelectionChanged: (s) => ref.read(localeProvider.notifier).set(s.first)),
           if (profile?.studentNumber != null) ...[
             const SizedBox(height: Space.lg),
@@ -67,7 +74,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           ]),
         ]),
       ),
-      bottomNavigationBar: BottomAction(child: BusyButton(label: l.start, onPressed: () => _save(profile?.isStudent ?? true))),
+      bottomNavigationBar: BottomAction(child: BusyButton(label: widget.edit ? l.saveChanges : l.start, onPressed: () => _save(profile?.isStudent ?? true))),
     );
   }
 }

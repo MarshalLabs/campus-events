@@ -150,8 +150,8 @@ class StatusTag extends StatelessWidget {
 }
 
 class InfoLine extends StatelessWidget {
-  const InfoLine({super.key, required this.icon, required this.text, this.sub, this.onTap});
-  final IconData icon;
+  const InfoLine({super.key, required this.icon, required this.text, this.sub, this.onTap, this.tapIcon = Icons.chevron_right_rounded});
+  final IconData icon, tapIcon;
   final String text;
   final String? sub;
   final VoidCallback? onTap;
@@ -170,7 +170,7 @@ class InfoLine extends StatelessWidget {
                 Text(text, style: context.text.bodyLarge),
                 if (sub != null) Text(sub!, style: context.text.bodySmall!.copyWith(color: context.colors.muted)),
               ])),
-              if (onTap != null) Icon(Icons.chevron_right_rounded, color: context.colors.muted),
+              if (onTap != null) Icon(tapIcon, color: context.colors.muted),
             ]),
           ),
         ),

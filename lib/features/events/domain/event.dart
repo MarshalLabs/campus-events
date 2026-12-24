@@ -45,7 +45,7 @@ class Event {
   bool hasEnded(DateTime now) => status == EventStatus.completed || !now.isBefore(endsAt);
   bool checkInIsOpen(DateTime now) => status == EventStatus.published && !now.isBefore(checkInOpensAt) && !now.isAfter(checkInClosesAt);
 
-  String placeName(String lang) => [booth?.name, place?.name(lang)].nonNulls.join(lang == 'ar' ? '، ' : ', ');
+  String placeName(String lang) => [booth?.name, place?.name(lang), place?.parent?.name(lang)].nonNulls.join(lang == 'ar' ? '، ' : ', ');
 
   /// The booth pin wins, because it is more exact than the building.
   ({double lat, double lng})? get point =>

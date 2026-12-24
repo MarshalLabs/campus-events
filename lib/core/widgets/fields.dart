@@ -86,5 +86,5 @@ class FormMoment extends StatelessWidget {
 
 String? httpsError(BuildContext context, String v) {
   final u = Uri.tryParse(v);
-  return u != null && u.scheme == 'https' && u.host.contains('.') ? null : context.l.httpsNeeded;
+  return u != null && u.scheme == 'https' && u.host.contains('.') ? null : context.l.httpsNeeded(ltr('https://'));
 }

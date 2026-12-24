@@ -29,7 +29,7 @@ class L10nAr extends L10n {
   String get absenceDetails => 'بيانات نموذج الغياب';
 
   @override
-  String get absenceExcused => 'غياب بعذر';
+  String get absenceExcused => 'تشمل عذر غياب';
 
   @override
   String get absenceExcusedHelp => 'تتيح للطلبة تجهيز بيانات نموذج الغياب.';
@@ -45,10 +45,11 @@ class L10nAr extends L10n {
   String get absenceStep1 => 'انسخ البيانات إلى نموذج الغياب الورقي.';
 
   @override
-  String get absenceStep2 => 'اطلب توقيع الجهة المسؤولة عن الفعالية.';
+  String get absenceStep2 => 'اطلب توقيع مدرّس المادة قبل موعد الفعالية.';
 
   @override
-  String get absenceStep3 => 'سلّم النموذج الموقّع إلى مدرّس المادة.';
+  String get absenceStep3 =>
+      'سلّم النموذج الموقّع إلى السكرتيرة قبل موعد الفعالية.';
 
   @override
   String get activeClub => 'النادي فعّال';
@@ -347,7 +348,7 @@ class L10nAr extends L10n {
   String get contact => 'وسيلة التواصل';
 
   @override
-  String get contactClub => 'للتواصل مع النادي';
+  String get contactClub => 'نسخ وسيلة التواصل مع النادي';
 
   @override
   String get contactHelp =>
@@ -392,7 +393,7 @@ class L10nAr extends L10n {
       few: 'باقي $n أيام للتسجيل',
       two: 'باقي يومان للتسجيل',
       one: 'باقي يوم واحد للتسجيل',
-      zero: 'انتهى التسجيل',
+      zero: 'ينتهي التسجيل اليوم',
     );
     return '$_temp0';
   }
@@ -442,7 +443,7 @@ class L10nAr extends L10n {
   String get distanceMeters => 'المسافة المسموحة (متر)';
 
   @override
-  String get distanceRange => 'أدخل رقماً من 20 إلى 2000';
+  String get distanceRange => 'أدخل رقماً من 30 إلى 2000';
 
   @override
   String get doctorName => 'اسم الدكتور';
@@ -515,7 +516,7 @@ class L10nAr extends L10n {
 
   @override
   String get errCheckInNotOpen =>
-      'لم يبدأ تسجيل الحضور بعد. جرّب عند بداية الفعالية.';
+      'لم يبدأ تسجيل الحضور بعد. اسأل المنظّم عن موعد بدئه.';
 
   @override
   String get errCodeWrong =>
@@ -794,7 +795,9 @@ class L10nAr extends L10n {
   String get howToFind => 'كيفية الوصول إلى المكان';
 
   @override
-  String get httpsNeeded => 'أدخل رابطاً كاملاً يبدأ بـ https://';
+  String httpsNeeded(String start) {
+    return 'أدخل رابطاً كاملاً يبدأ بـ $start';
+  }
 
   @override
   String get imageTypes => 'اختر صورة PNG أو JPG أو WebP.';
@@ -877,10 +880,10 @@ class L10nAr extends L10n {
   String get manageEvent => 'إدارة الفعالية';
 
   @override
-  String get manualCheckIn => 'تسجيل يدوي';
+  String get manualCheckIn => 'تسجيل الحضور يدوياً';
 
   @override
-  String get manualCheckInTag => 'تسجيل يدوي';
+  String get manualCheckInTag => 'حضور مسجّل يدوياً';
 
   @override
   String get manualNote => 'للطالب الذي لا تعمل كاميرته أو اتصاله.';
@@ -897,7 +900,7 @@ class L10nAr extends L10n {
   String get markAllRead => 'تحديد الكل كمقروء';
 
   @override
-  String get markSubmitted => 'سُلّم على الورق';
+  String get markSubmitted => 'سُلّم النموذج الورقي';
 
   @override
   String get message => 'رسالة';
@@ -1059,18 +1062,18 @@ class L10nAr extends L10n {
   String get notOnForm => 'المكان. غير مطلوب في النموذج الورقي.';
 
   @override
-  String get notSubmitted => 'لم يُسلَّم على الورق';
+  String get notSubmitted => 'لم يُسلَّم النموذج الورقي';
 
   @override
   String notSubmittedCount(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n نشاط لم يُسلَّم على الورق',
-      many: '$n نشاطاً لم يُسلَّم على الورق',
-      few: '$n أنشطة لم تُسلَّم على الورق',
-      two: 'نشاطان لم يُسلَّما على الورق',
-      one: 'نشاط واحد لم يُسلَّم على الورق',
+      other: '$n نشاط لم يُسلَّم نموذجه الورقي',
+      many: '$n نشاطاً لم يُسلَّم نموذجه الورقي',
+      few: '$n أنشطة لم تُسلَّم نماذجها الورقية',
+      two: 'نشاطان لم يُسلَّم نموذجاهما الورقيان',
+      one: 'نشاط واحد لم يُسلَّم نموذجه الورقي',
       zero: '',
     );
     return '$_temp0';
@@ -1112,7 +1115,9 @@ class L10nAr extends L10n {
   String get officialSite => 'الموقع الرسمي';
 
   @override
-  String get officialSiteHelp => 'رابط الجهة المنظّمة نفسها، ويبدأ بـ https://';
+  String officialSiteHelp(String start) {
+    return 'رابط الجهة المنظّمة نفسها، ويبدأ بـ $start';
+  }
 
   @override
   String get offlineBanner => 'لا يوجد اتصال. تُعرض آخر بيانات محفوظة.';
@@ -1466,7 +1471,7 @@ class L10nAr extends L10n {
 
   @override
   String get savedWithReminder =>
-      'حُفظت. سيصلك تذكير قبل آخر موعد للتسجيل بيوم.';
+      'حُفظت. سنذكّرك قبل انتهاء التسجيل وقبل الفعالية.';
 
   @override
   String get scanAgain => 'إعادة المسح';
@@ -1620,7 +1625,7 @@ class L10nAr extends L10n {
       'ملاحظة شخصية لتتبّع ما سلّمته. لا تصل إلى الجامعة.';
 
   @override
-  String get submittedOnPaper => 'سُلّم على الورق';
+  String get submittedOnPaper => 'سُلّم النموذج الورقي';
 
   @override
   String get suggestionSent => 'أُرسل الاقتراح للموافقة';
@@ -1778,4 +1783,33 @@ class L10nAr extends L10n {
 
   @override
   String get yourPosition => 'موقعك الحالي';
+
+  @override
+  String get savedToMyEvents => 'حُفظت في فعالياتي';
+
+  @override
+  String get changesSavedPending =>
+      'حُفظت التغييرات. ما زالت الفعالية بانتظار الموافقة.';
+
+  @override
+  String get formSent => 'أرسلتُ النموذج';
+
+  @override
+  String get editDetails => 'تعديل البيانات';
+
+  @override
+  String get detailsSaved => 'حُفظت البيانات';
+
+  @override
+  String get cancelFormBody =>
+      'ستُزال الفعالية من قائمتك، ولن تظهر لك قناتها. لإلغاء النموذج نفسه، تواصل مع النادي.';
+
+  @override
+  String get leftWaitlist => 'غادرت قائمة الانتظار';
+
+  @override
+  String get noInterestMatch => 'لا توجد فعاليات قادمة حسب اهتماماتك';
+
+  @override
+  String get showAllEvents => 'عرض كل الفعاليات';
 }

@@ -30,7 +30,7 @@ import 'support.dart';
 /// The app's own repositories against the local server.
 void main() {
   late JsonCache cache;
-  setUpAll(() async => cache = JsonCache(await prefs()));
+  setUpAll(() async => cache = JsonCache(await prefs(), () => 'test'));
 
   test('student: register, check in, activity saved, marked as submitted', () async {
     final s = await TestStudent.create();

@@ -26,16 +26,19 @@ class _LiveCheckInScreenState extends ConsumerState<LiveCheckInScreen> {
   CheckInToken? _token;
   Object? _error;
   Timer? _timer;
+  late final _keepAwake = ref.read(keepAwakeProvider);
 
   @override
   void initState() {
     super.initState();
+    _keepAwake(true);
     unawaited(_refresh());
   }
 
   @override
   void dispose() {
     _timer?.cancel();
+    _keepAwake(false);
     super.dispose();
   }
 

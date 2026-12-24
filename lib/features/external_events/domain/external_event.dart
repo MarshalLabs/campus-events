@@ -1,3 +1,5 @@
+import '../../../core/format/dates.dart';
+
 enum ExternalType { competition, hackathon, workshop, conference }
 
 enum ExternalField { technology, engineering, business, design, science, health, humanities, law, other }
@@ -25,8 +27,8 @@ class ExternalEvent {
   bool registrationClosed(DateTime now) => !now.isBefore(deadline);
   bool hasEnded(DateTime now) => !now.isBefore(endsAt);
 
-  /// Whole days left, rounded up: 1 means "within a day".
-  int daysLeft(DateTime now) => registrationClosed(now) ? 0 : (deadline.difference(now).inMinutes / (24 * 60)).ceil();
+  /// Calendar days in Amman: 0 means it closes today. Check [registrationClosed] first.
+  int daysLeft(DateTime now) => registrationClosed(now) ? 0 : Dates.dayStart(deadline).difference(Dates.dayStart(now)).inDays;
 
   /// The address shown before the browser opens.
   String get host => Uri.parse(officialUrl).host;

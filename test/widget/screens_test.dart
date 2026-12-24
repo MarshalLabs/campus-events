@@ -24,7 +24,7 @@ World _club() => World(me: president);
 final screens = <String, (String, World Function())>{
   'signin': ('/signin', () => World(signedIn: false)), 'code': ('/code', () => World(signedIn: false)),
   'onboarding': ('/onboarding', () => World(me: const Profile(id: 'n', studentNumber: '900000009'))),
-  'home': ('/home', _student), 'search': ('/search', _student), 'map': ('/map', _student), 'my-events': ('/my', _student), 'profile': ('/profile', _student),
+  'edit-details': ('/edit-details', _student), 'home': ('/home', _student), 'search': ('/search', _student), 'map': ('/map', _student), 'my-events': ('/my', _student), 'profile': ('/profile', _student),
   'event': ('/event/today', _student), 'event-new': ('/event/full', World.new), 'event-map': ('/event/today/map', _student), 'channel': ('/event/today/channel', _student), 'absence': ('/event/today/absence', _student),
   'external': ('/external/x1', World.new), 'external-closed': ('/external/x2', World.new), 'scan': ('/scan', _student), 'activities': ('/activities', _student), 'inbox': ('/inbox', _student),
   'notification-settings': ('/notification-settings', _student), 'about': ('/about', _student), 'privacy': ('/privacy', _student),

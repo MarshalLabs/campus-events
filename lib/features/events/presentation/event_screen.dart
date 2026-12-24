@@ -77,11 +77,11 @@ class _EventScreenState extends ConsumerState<EventScreen> with WidgetsBindingOb
 
   Future<void> _cancel(Event e, bool waitlisted) async {
     final l = context.l;
-    if (!await confirm(context, title: waitlisted ? l.leaveWaitlistTitle : l.cancelRegistrationTitle, body: waitlisted ? null : l.cancelRegistrationBody, yes: waitlisted ? l.leaveWaitlist : l.cancelRegistration, danger: true)) return;
+    if (!await confirm(context, title: waitlisted ? l.leaveWaitlistTitle : l.cancelRegistrationTitle, body: waitlisted ? null : (e.usesGoogleForm ? l.cancelFormBody : l.cancelRegistrationBody), yes: waitlisted ? l.leaveWaitlist : l.cancelRegistration, danger: true)) return;
     await ref.read(registrationRepositoryProvider).cancel(e.id);
     refreshEvent(ref, e.id);
     ref.invalidate(unreadProvider);
-    if (mounted) context.say(l.registrationCancelled);
+    if (mounted) context.say(waitlisted ? l.leftWaitlist : l.registrationCancelled);
   }
 
   @override
@@ -105,7 +105,11 @@ class _EventScreenState extends ConsumerState<EventScreen> with WidgetsBindingOb
     return switch (a) {
       EventAction.register => BottomAction(note: e.seatsLeft == null ? null : l.seatsLeft(e.seatsLeft!), child: BusyButton(key: const Key('main-action'), label: l.register, onPressed: _register)),
       EventAction.joinWaitlist => BottomAction(note: l.waitlistNote, child: BusyButton(key: const Key('main-action'), label: l.joinWaitlist, onPressed: _register)),
-      EventAction.openForm => BottomAction(note: l.googleFormNote, child: BusyButton(key: const Key('main-action'), label: l.register, icon: Icons.open_in_new_rounded, onPressed: () => _openForm(e))),
+      EventAction.openForm => BottomAction(note: l.googleFormNote, child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          BusyButton(key: const Key('main-action'), label: l.register, icon: Icons.open_in_new_rounded, onPressed: () => _openForm(e)),
+          // Stays here, so "Not yet" or a closed app is never a dead end.
+          TextButton(onPressed: _askIfFinished, child: Text(l.formSent)),
+        ])),
       EventAction.getDirections => BottomAction(child: BusyButton(key: const Key('main-action'), label: l.getDirections, icon: Icons.directions_walk_rounded, onPressed: () => openDirections(context, ref, e.point))),
       EventAction.checkIn => BottomAction(child: BusyButton(key: const Key('main-action'), label: l.checkIn, icon: Icons.qr_code_scanner_rounded, onPressed: () => context.push('/scan'))),
       EventAction.attended => BottomAction(child: OutlinedButton.icon(key: const Key('main-action'), onPressed: () => context.push('/activities'), icon: const Icon(Icons.check_circle_rounded), label: Text(l.attendedAction))),
@@ -151,7 +155,7 @@ class _Details extends ConsumerWidget {
         InfoLine(icon: Icons.groups_outlined, text: e.club.name(lang), sub: e.faculty?.name(lang)),
         InfoLine(icon: Icons.star_outline_rounded, text: e.points == null ? l.pointsNotSet : l.pointsCount(e.points!), sub: l.pointsRecordedNote),
         InfoLine(icon: Icons.event_seat_outlined, text: e.usesGoogleForm ? l.seatsByClub : (e.seatsLeft == null ? l.noSeatLimit : l.seatsLeft(e.seatsLeft!)), sub: e.allowsWalkIns ? l.walkInsAllowed : null),
-        if (e.club.contact?.isNotEmpty ?? false) InfoLine(icon: Icons.mail_outline_rounded, text: ltr(e.club.contact!), sub: l.contactClub, onTap: () => copyText(context, e.club.contact!)),
+        if (e.club.contact?.isNotEmpty ?? false) InfoLine(icon: Icons.mail_outline_rounded, text: ltr(e.club.contact!), sub: l.contactClub, tapIcon: Icons.copy_rounded, onTap: () => copyText(context, e.club.contact!)),
         if (joined || canRun)
           Padding(
             padding: const EdgeInsets.only(top: Space.sm),

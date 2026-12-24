@@ -29,6 +29,7 @@ class SupabaseCheckIn implements CheckInRepository {
   Stream<int> watchCount(String eventId) {
     late final StreamController<int> out;
     RealtimeChannel? live;
+    Timer? check;
     Future<void> reload() async {
       try {
         final n = await guard(() => _db.from('attendance').count().eq('event_id', eventId));
@@ -41,6 +42,7 @@ class SupabaseCheckIn implements CheckInRepository {
     out = StreamController(
       onListen: () {
         reload();
+        check = Timer.periodic(const Duration(seconds: 10), (_) => reload()); // In case a live update is lost on a weak connection.
         live = _db.channel('attendance:$eventId:${DateTime.now().microsecondsSinceEpoch}').onPostgresChanges(event: PostgresChangeEvent.insert, schema: 'public', table: 'attendance',
             filter: PostgresChangeFilter(type: PostgresChangeFilterType.eq, column: 'event_id', value: eventId), callback: (_) => reload())
           ..subscribe((status, _) {
@@ -49,6 +51,7 @@ class SupabaseCheckIn implements CheckInRepository {
           });
       },
       onCancel: () async {
+        check?.cancel();
         if (live != null) await _db.removeChannel(live!);
         await out.close();
       },

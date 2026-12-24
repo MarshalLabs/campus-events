@@ -48,7 +48,7 @@ class ExternalScreen extends ConsumerWidget {
               try {
                 await ref.read(externalRepositoryProvider).setSaved(id, !saved);
                 ref.invalidate(savedExternalProvider);
-                if (context.mounted) context.say(saved ? l.removedFromSaved : l.savedWithReminder);
+                if (context.mounted) context.say(saved ? l.removedFromSaved : (closed ? l.savedToMyEvents : l.savedWithReminder));
               } catch (e) {
                 if (context.mounted) context.sayError(e);
               }
@@ -66,6 +66,13 @@ class ExternalScreen extends ConsumerWidget {
               child: closed ? Notice(l.registrationClosed, icon: Icons.lock_clock_outlined, tone: Tone.danger) : BusyButton(label: l.openOfficialSite, icon: Icons.open_in_new_rounded, onPressed: () => openOfficialSite(context, e))),
     );
   }
+}
+
+/// Outside places have no pin of ours, so the maps app searches for the address.
+Future<void> _openPlace(BuildContext context, ExternalEvent e) async {
+  final uri = Uri.https('www.google.com', '/maps/search/', {'api': '1', 'query': [e.place, e.city].nonNulls.join(', ')});
+  final ok = await launchUrl(uri, mode: LaunchMode.externalApplication).catchError((_) => false);
+  if (!ok && context.mounted) context.say(context.l.linkFailed);
 }
 
 /// All facts about an outside event. The admin's review screen shows the same.
@@ -90,7 +97,8 @@ class ExternalFacts extends ConsumerWidget {
       InfoLine(icon: Icons.business_rounded, text: e.organizer, sub: l.organizer),
       InfoLine(icon: Icons.schedule_rounded, text: d.fullDate(e.startsAt), sub: d.range(e.startsAt, e.endsAt)),
       InfoLine(icon: Icons.timer_outlined, text: '${d.fullDate(e.deadline)}${context.comma}${d.time(e.deadline)}', sub: closed ? l.registrationClosed : '${l.deadline} · ${l.daysLeft(e.daysLeft(now))}'),
-      InfoLine(icon: e.isOnline ? Icons.videocam_outlined : Icons.place_outlined, text: e.isOnline ? l.online : [e.place, e.city].nonNulls.join(context.comma)),
+      InfoLine(icon: e.isOnline ? Icons.videocam_outlined : Icons.place_outlined, text: e.isOnline ? l.online : [e.place, e.city].nonNulls.join(context.comma),
+          sub: e.isOnline ? null : l.showOnMap, tapIcon: Icons.open_in_new_rounded, onTap: e.isOnline ? null : () => _openPlace(context, e)),
       InfoLine(icon: Icons.payments_outlined, text: feeLabel(l, e.fee), sub: l.fee),
       if (e.eligibility != null) InfoLine(icon: Icons.people_outline_rounded, text: e.eligibility!, sub: l.whoCanJoin),
       if (e.teamSize != null) InfoLine(icon: Icons.group_add_outlined, text: e.teamSize!, sub: l.teamSize),

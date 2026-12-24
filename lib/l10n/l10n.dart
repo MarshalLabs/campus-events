@@ -133,7 +133,7 @@ abstract class L10n {
   /// No description provided for @absenceExcused.
   ///
   /// In ar, this message translates to:
-  /// **'غياب بعذر'**
+  /// **'تشمل عذر غياب'**
   String get absenceExcused;
 
   /// No description provided for @absenceExcusedHelp.
@@ -163,13 +163,13 @@ abstract class L10n {
   /// No description provided for @absenceStep2.
   ///
   /// In ar, this message translates to:
-  /// **'اطلب توقيع الجهة المسؤولة عن الفعالية.'**
+  /// **'اطلب توقيع مدرّس المادة قبل موعد الفعالية.'**
   String get absenceStep2;
 
   /// No description provided for @absenceStep3.
   ///
   /// In ar, this message translates to:
-  /// **'سلّم النموذج الموقّع إلى مدرّس المادة.'**
+  /// **'سلّم النموذج الموقّع إلى السكرتيرة قبل موعد الفعالية.'**
   String get absenceStep3;
 
   /// No description provided for @activeClub.
@@ -649,7 +649,7 @@ abstract class L10n {
   /// No description provided for @contactClub.
   ///
   /// In ar, this message translates to:
-  /// **'للتواصل مع النادي'**
+  /// **'نسخ وسيلة التواصل مع النادي'**
   String get contactClub;
 
   /// No description provided for @contactHelp.
@@ -715,7 +715,7 @@ abstract class L10n {
   /// No description provided for @daysLeft.
   ///
   /// In ar, this message translates to:
-  /// **'{n, plural, zero{انتهى التسجيل} one{باقي يوم واحد للتسجيل} two{باقي يومان للتسجيل} few{باقي {n} أيام للتسجيل} many{باقي {n} يوماً للتسجيل} other{باقي {n} يوم للتسجيل}}'**
+  /// **'{n, plural, =0{ينتهي التسجيل اليوم} one{باقي يوم واحد للتسجيل} two{باقي يومان للتسجيل} few{باقي {n} أيام للتسجيل} many{باقي {n} يوماً للتسجيل} other{باقي {n} يوم للتسجيل}}'**
   String daysLeft(int n);
 
   /// No description provided for @deadline.
@@ -805,7 +805,7 @@ abstract class L10n {
   /// No description provided for @distanceRange.
   ///
   /// In ar, this message translates to:
-  /// **'أدخل رقماً من 20 إلى 2000'**
+  /// **'أدخل رقماً من 30 إلى 2000'**
   String get distanceRange;
 
   /// No description provided for @doctorName.
@@ -943,7 +943,7 @@ abstract class L10n {
   /// No description provided for @errCheckInNotOpen.
   ///
   /// In ar, this message translates to:
-  /// **'لم يبدأ تسجيل الحضور بعد. جرّب عند بداية الفعالية.'**
+  /// **'لم يبدأ تسجيل الحضور بعد. اسأل المنظّم عن موعد بدئه.'**
   String get errCheckInNotOpen;
 
   /// No description provided for @errCodeWrong.
@@ -1459,8 +1459,8 @@ abstract class L10n {
   /// No description provided for @httpsNeeded.
   ///
   /// In ar, this message translates to:
-  /// **'أدخل رابطاً كاملاً يبدأ بـ https://'**
-  String get httpsNeeded;
+  /// **'أدخل رابطاً كاملاً يبدأ بـ {start}'**
+  String httpsNeeded(String start);
 
   /// No description provided for @imageTypes.
   ///
@@ -1621,13 +1621,13 @@ abstract class L10n {
   /// No description provided for @manualCheckIn.
   ///
   /// In ar, this message translates to:
-  /// **'تسجيل يدوي'**
+  /// **'تسجيل الحضور يدوياً'**
   String get manualCheckIn;
 
   /// No description provided for @manualCheckInTag.
   ///
   /// In ar, this message translates to:
-  /// **'تسجيل يدوي'**
+  /// **'حضور مسجّل يدوياً'**
   String get manualCheckInTag;
 
   /// No description provided for @manualNote.
@@ -1657,7 +1657,7 @@ abstract class L10n {
   /// No description provided for @markSubmitted.
   ///
   /// In ar, this message translates to:
-  /// **'سُلّم على الورق'**
+  /// **'سُلّم النموذج الورقي'**
   String get markSubmitted;
 
   /// No description provided for @message.
@@ -1969,13 +1969,13 @@ abstract class L10n {
   /// No description provided for @notSubmitted.
   ///
   /// In ar, this message translates to:
-  /// **'لم يُسلَّم على الورق'**
+  /// **'لم يُسلَّم النموذج الورقي'**
   String get notSubmitted;
 
   /// No description provided for @notSubmittedCount.
   ///
   /// In ar, this message translates to:
-  /// **'{n, plural, zero{} one{نشاط واحد لم يُسلَّم على الورق} two{نشاطان لم يُسلَّما على الورق} few{{n} أنشطة لم تُسلَّم على الورق} many{{n} نشاطاً لم يُسلَّم على الورق} other{{n} نشاط لم يُسلَّم على الورق}}'**
+  /// **'{n, plural, zero{} one{نشاط واحد لم يُسلَّم نموذجه الورقي} two{نشاطان لم يُسلَّم نموذجاهما الورقيان} few{{n} أنشطة لم تُسلَّم نماذجها الورقية} many{{n} نشاطاً لم يُسلَّم نموذجه الورقي} other{{n} نشاط لم يُسلَّم نموذجه الورقي}}'**
   String notSubmittedCount(int n);
 
   /// No description provided for @notYet.
@@ -2029,8 +2029,8 @@ abstract class L10n {
   /// No description provided for @officialSiteHelp.
   ///
   /// In ar, this message translates to:
-  /// **'رابط الجهة المنظّمة نفسها، ويبدأ بـ https://'**
-  String get officialSiteHelp;
+  /// **'رابط الجهة المنظّمة نفسها، ويبدأ بـ {start}'**
+  String officialSiteHelp(String start);
 
   /// No description provided for @offlineBanner.
   ///
@@ -2629,7 +2629,7 @@ abstract class L10n {
   /// No description provided for @savedWithReminder.
   ///
   /// In ar, this message translates to:
-  /// **'حُفظت. سيصلك تذكير قبل آخر موعد للتسجيل بيوم.'**
+  /// **'حُفظت. سنذكّرك قبل انتهاء التسجيل وقبل الفعالية.'**
   String get savedWithReminder;
 
   /// No description provided for @scanAgain.
@@ -2887,7 +2887,7 @@ abstract class L10n {
   /// No description provided for @submittedOnPaper.
   ///
   /// In ar, this message translates to:
-  /// **'سُلّم على الورق'**
+  /// **'سُلّم النموذج الورقي'**
   String get submittedOnPaper;
 
   /// No description provided for @suggestionSent.
@@ -3177,6 +3177,60 @@ abstract class L10n {
   /// In ar, this message translates to:
   /// **'موقعك الحالي'**
   String get yourPosition;
+
+  /// No description provided for @savedToMyEvents.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظت في فعالياتي'**
+  String get savedToMyEvents;
+
+  /// No description provided for @changesSavedPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظت التغييرات. ما زالت الفعالية بانتظار الموافقة.'**
+  String get changesSavedPending;
+
+  /// No description provided for @formSent.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرسلتُ النموذج'**
+  String get formSent;
+
+  /// No description provided for @editDetails.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل البيانات'**
+  String get editDetails;
+
+  /// No description provided for @detailsSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظت البيانات'**
+  String get detailsSaved;
+
+  /// No description provided for @cancelFormBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'ستُزال الفعالية من قائمتك، ولن تظهر لك قناتها. لإلغاء النموذج نفسه، تواصل مع النادي.'**
+  String get cancelFormBody;
+
+  /// No description provided for @leftWaitlist.
+  ///
+  /// In ar, this message translates to:
+  /// **'غادرت قائمة الانتظار'**
+  String get leftWaitlist;
+
+  /// No description provided for @noInterestMatch.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد فعاليات قادمة حسب اهتماماتك'**
+  String get noInterestMatch;
+
+  /// No description provided for @showAllEvents.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض كل الفعاليات'**
+  String get showAllEvents;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

@@ -7,7 +7,7 @@ import 'cache/json_cache.dart';
 
 /// Set at start-up in app/di.dart.
 final prefsProvider = Provider<SharedPreferences>((_) => throw UnimplementedError());
-final cacheProvider = Provider<JsonCache>((ref) => JsonCache(ref.watch(prefsProvider)));
+final cacheProvider = Provider<JsonCache>((ref) => JsonCache(ref.watch(prefsProvider), () => null));
 final offlineProvider = StreamProvider<bool>((ref) => ref.watch(cacheProvider).offline);
 
 /// The current time, refreshed every 30 seconds so buttons change when check-in

@@ -32,9 +32,9 @@ Failure toFailure(Object e) {
 }
 
 /// Runs a server call, with a time limit, and turns any error into a [Failure].
-Future<T> guard<T>(Future<T> Function() call) async {
+Future<T> guard<T>(Future<T> Function() call, {Duration limit = const Duration(seconds: 15)}) async {
   try {
-    return await call().timeout(const Duration(seconds: 15));
+    return await call().timeout(limit);
   } catch (e) {
     throw toFailure(e);
   }

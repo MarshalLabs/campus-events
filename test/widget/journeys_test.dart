@@ -1,5 +1,6 @@
 import 'package:campus_events/core/error/failure.dart';
 import 'package:campus_events/core/files.dart';
+import 'package:campus_events/core/widgets/ui.dart';
 import 'package:campus_events/features/auth/domain/auth.dart';
 import 'package:campus_events/features/events/domain/event.dart';
 import 'package:campus_events/features/external_events/domain/external_event.dart';
@@ -192,13 +193,17 @@ void main() {
     expect(find.text('Registration closed'), findsWidgets);
   });
 
-  testWidgets('search covers both kinds and labels each result', (t) async {
+  testWidgets('search covers both kinds, each under its own heading', (t) async {
     final a = await startApp(t, lang: en);
     await a.tap(const Key('search'));
-    expect(find.text('On campus'), findsWidgets);
+    expect(find.text('On campus'), findsOneWidget);
+    await a.settle();
     await t.enterText(find.byType(TextField), 'Smart');
     await a.settle();
-    expect(find.text('Outside ASU'), findsNWidgets(2));
+    expect(find.text('On campus'), findsNothing);
+    final heading = t.getTopLeft(find.text('Outside ASU'));
+    expect(find.text('Smart cities hackathon'), findsNWidgets(2));
+    expect(heading.dy, lessThan(t.getTopLeft(find.text('Smart cities hackathon').first).dy));
     expect(find.text('Introduction to cybersecurity'), findsNothing);
     await t.enterText(find.byType(TextField), 'zzz');
     await a.settle();
@@ -223,7 +228,7 @@ void main() {
     await a.type('Post text', 'Bring your laptop');
     await a.type('Link (optional)', 'http://unsafe.example');
     await a.tap('Send alert');
-    expect(find.text('Enter a full link that starts with https://'), findsOneWidget);
+    expect(find.text('Enter a full link that starts with ${ltr('https://')}'), findsOneWidget);
     await a.type('Link (optional)', '');
     await a.tap('Send alert');
     expect(a.world.calls, contains('post alert Bring your laptop'));
@@ -343,7 +348,7 @@ void main() {
     await a.tap('Delete account');
     expect(a.world.calls, isEmpty);
     await a.tap(find.descendant(of: find.byType(AlertDialog), matching: find.text('Delete account')));
-    expect(a.world.calls, ['push stop', 'delete account']);
+    expect(a.world.calls, ['push stop', 'delete account', 'cache cleared']);
     expect(find.text('Send sign-in code'), findsOneWidget);
   });
 
@@ -353,5 +358,71 @@ void main() {
     expect(Directionality.of(t.element(find.text('الإعدادات'))), TextDirection.rtl);
     await a.tap('English');
     expect(Directionality.of(t.element(find.text('Settings'))), TextDirection.ltr);
+  });
+
+  testWidgets('the next person on the same phone never sees the last one\'s events', (t) async {
+    final w = World()..join('today', RegistrationStatus.registered);
+    final a = await startApp(t, lang: en, world: w);
+    await a.go('/my');
+    expect(find.text('Introduction to cybersecurity'), findsOneWidget);
+    w.setUser(null);
+    await a.settle();
+    expect(find.text('Send sign-in code'), findsOneWidget);
+    expect(w.calls, contains('cache cleared'));
+    // The next person signs in while the server is failing: an error, not old data.
+    w.broken = const Failure(FailureKind.unknown);
+    w.setUser('someone-else');
+    await a.settle();
+    await a.go('/my');
+    expect(find.text('Introduction to cybersecurity'), findsNothing);
+    expect(find.text('Try again'), findsOneWidget);
+  });
+
+  testWidgets('signing out works even when stopping notifications fails', (t) async {
+    final a = await startApp(t, lang: en, world: World()..stopFails = true);
+    await a.go('/profile');
+    await a.tap('Sign out');
+    await a.tap(find.descendant(of: find.byType(AlertDialog), matching: find.text('Sign out')));
+    expect(find.text('Send sign-in code'), findsOneWidget);
+  });
+
+  testWidgets('edit details: the current values are there and can change', (t) async {
+    final a = await startApp(t, lang: en);
+    await a.go('/profile');
+    await a.tap('Edit details');
+    await a.type(const Key('name'), 'New Name');
+    await a.tap('Workshop');
+    await a.tap('Save changes');
+    expect(a.world.me.fullName, 'New Name');
+    expect(find.text('Details saved'), findsOneWidget);
+  });
+
+  testWidgets('Google Form: "Not yet" is not a dead end', (t) async {
+    final a = await startApp(t, lang: en);
+    await a.push('/event/form');
+    await a.tap('I sent the form');
+    await a.tap('Not yet');
+    await a.tap('I sent the form');
+    await a.tap('Yes');
+    expect(a.world.mine['form']?.status, RegistrationStatus.registered);
+  });
+
+  testWidgets('organizer: a failed submission does not make a second draft', (t) async {
+    final a = await startApp(t, lang: en, world: World(me: president)..submitFails = true);
+    a.world.events = [event('d1', status: EventStatus.draft, points: null), ...a.world.events];
+    await a.push('/organizer/event/d1/edit');
+    await a.tap('Send for approval');
+    await a.tap('Send for approval');
+    expect(a.world.calls.where((c) => c.startsWith('save')), ['save d1', 'save d1']);
+  });
+
+  testWidgets('organizer: a waiting event can be saved, not sent again', (t) async {
+    final a = await startApp(t, lang: en, world: World(me: president));
+    a.world.events = [event('p1', status: EventStatus.pending, points: null), ...a.world.events];
+    await a.push('/organizer/event/p1/edit');
+    expect(find.text('Send for approval'), findsNothing);
+    await a.tap('Save changes');
+    expect(a.world.calls, ['save p1']);
+    expect(find.text('Changes saved. The event is still waiting for approval.'), findsOneWidget);
   });
 }

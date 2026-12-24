@@ -3,8 +3,9 @@ import 'dart:math';
 
 import 'package:campus_events/app/app.dart';
 import 'package:campus_events/app/di.dart';
+import 'package:campus_events/core/cache/json_cache.dart';
 import 'package:campus_events/core/config/env.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:campus_events/features/auth/data/supabase_auth.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:integration_test/integration_test.dart';
@@ -40,13 +41,12 @@ void main() {
     await prefs.clear();
     await prefs.setString('locale', 'en');
     void Function(String)? camera;
-    await t.pumpWidget(ProviderScope(
-        retry: (_, _) => null,
+    await t.pumpWidget(PerUserApp(
+        auth: SupabaseAuth(db, JsonCache(prefs, () => db.auth.currentUser?.id)), onSignedOut: () {},
         overrides: overrides(db, prefs, scanner: (onCode) {
           camera = onCode;
           return const ColoredBox(color: Color(0xFF333333));
-        }),
-        child: const CampusEventsApp()));
+        })));
 
     Future<Finder> wait(Finder f) async {
       for (var i = 0; i < 100; i++) {

@@ -65,8 +65,12 @@ class _EventFormState extends ConsumerState<EventForm> {
   late bool _hasBooth = e?.booth != null, _form = e?.usesGoogleForm ?? false, _walkIns = e?.allowsWalkIns ?? false, _distance = e?.checkInRadius != null;
   bool _tried = false;
 
+  /// Set after the first save, so a second try updates the same draft.
+  late String? _id = e?.id;
+
   /// After approval only time, place, description and seats can change.
-  bool get _published => e != null && e!.status == EventStatus.published;
+  bool get _published => e?.status == EventStatus.published;
+  bool get _pending => e?.status == EventStatus.pending;
 
   @override
   void dispose() {
@@ -94,13 +98,14 @@ class _EventFormState extends ConsumerState<EventForm> {
         EventDraft(clubId: widget.clubId, titleAr: _v('titleAr'), titleEn: _v('titleEn'), descriptionAr: _v('descAr'), descriptionEn: _v('descEn'), type: _type!, startsAt: _starts!, endsAt: _ends!,
             facultyId: _faculty, placeId: _place, boothName: _hasBooth ? _v('booth') : null, boothLat: _hasBooth ? _pin!.latitude : null, boothLng: _hasBooth ? _pin!.longitude : null,
             capacity: _form ? null : _int('capacity'), registrationUrl: _form ? _v('url') : null, allowsWalkIns: _walkIns, checkInRadius: _distance ? _int('radius') : null),
-        id: e?.id);
+        id: _id);
+    _id = id;
     if (submit) await repo.submit(id);
     ref.invalidate(clubEventsProvider(widget.clubId));
     ref.invalidate(eventProvider(id));
     ref.invalidate(upcomingEventsProvider);
     if (!mounted) return;
-    context.say(submit ? l.sentForApproval : (_published ? l.changesLive : l.draftSaved));
+    context.say(submit ? l.sentForApproval : (_published ? l.changesLive : _pending ? l.changesSavedPending : l.draftSaved));
     e == null ? context.pushReplacement('/organizer/event/$id') : context.pop();
   }
 
@@ -108,6 +113,9 @@ class _EventFormState extends ConsumerState<EventForm> {
   Widget build(BuildContext context) {
     final l = context.l, lang = context.lang;
     final faculties = ref.watch(facultiesProvider).value ?? const <Faculty>[];
+    // A club without a faculty has no default, and the server needs one.
+    final clubs = ref.watch(clubsProvider).value ?? const <Club>[];
+    final needsFaculty = clubs.any((c) => c.id == widget.clubId && c.facultyId == null);
     String? number(String v) => (int.tryParse(normalizeDigits(v)) ?? 0) < 1 ? l.numberNeeded : null;
     return Column(children: [
       Expanded(
@@ -118,8 +126,8 @@ class _EventFormState extends ConsumerState<EventForm> {
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               if (_published) Notice(l.publishedEditNote, tone: Tone.warning),
               if (e?.rejectionReason != null && e!.status == EventStatus.rejected) Notice(l.rejectedBecause(e!.rejectionReason!), tone: Tone.danger),
-              FormText(controller: _c['titleAr']!, label: l.titleAr, max: 150, enabled: !_published),
-              FormText(controller: _c['titleEn']!, label: l.titleEn, max: 150, enabled: !_published),
+              FormText(controller: _c['titleAr']!, label: l.titleAr, max: 140, enabled: !_published),
+              FormText(controller: _c['titleEn']!, label: l.titleEn, max: 140, enabled: !_published),
               FormChoice<EventType>(label: l.type, value: _type, items: [for (final t in EventType.values) (t, eventTypeLabel(l, t))], onChanged: _published ? null : (v) => _type = v),
               FormMoment(label: l.starts, value: _starts, error: _tried && _starts == null ? l.requiredField : null, onChanged: (v) => setState(() => _starts = v)),
               FormMoment(label: l.ends, value: _ends, onChanged: (v) => setState(() => _ends = v),
@@ -145,8 +153,8 @@ class _EventFormState extends ConsumerState<EventForm> {
                 _distance = v;
                 if (v && _v('radius').isEmpty) _c['radius']!.text = '150';
               })),
-              if (_distance) FormText(controller: _c['radius']!, label: l.distanceMeters, type: TextInputType.number, enabled: !_published, validator: (v) => (_int('radius') ?? 0) < 20 || _int('radius')! > 2000 ? l.distanceRange : null),
-              FormChoice<String>(label: l.facultyOnForm, required: false, value: _faculty, items: [for (final f in faculties) (f.id, f.name(lang))], onChanged: _published ? null : (v) => _faculty = v),
+              if (_distance) FormText(controller: _c['radius']!, label: l.distanceMeters, type: TextInputType.number, enabled: !_published, validator: (v) => (_int('radius') ?? 0) < 30 || _int('radius')! > 2000 ? l.distanceRange : null),
+              FormChoice<String>(label: l.facultyOnForm, required: needsFaculty, value: _faculty, items: [for (final f in faculties) (f.id, f.name(lang))], onChanged: _published ? null : (v) => _faculty = v),
               const SizedBox(height: Space.lg),
               Notice(l.pointsByAdmin),
             ]),
@@ -155,7 +163,7 @@ class _EventFormState extends ConsumerState<EventForm> {
       ),
       BottomAction(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          if (_published)
+          if (_published || _pending)
             BusyButton(label: l.saveChanges, onPressed: () => _save(submit: false))
           else ...[
             BusyButton(label: l.submitForApproval, onPressed: () => _save(submit: true)),

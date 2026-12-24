@@ -8,8 +8,11 @@ import '../error/guard.dart';
 
 /// Keeps the last good answer of each read, so the main screens open offline.
 class JsonCache {
-  JsonCache(this._prefs);
+  JsonCache(this._prefs, this._userId);
   final SharedPreferences _prefs;
+
+  /// Part of every key, so one person never reads what was saved for another.
+  final String? Function() _userId;
   static const _prefix = 'cache:';
 
   final _offline = StreamController<bool>.broadcast();
@@ -18,15 +21,16 @@ class JsonCache {
   Stream<bool> get offline => _offline.stream;
 
   Future<dynamic> through(String key, Future<dynamic> Function() fetch) async {
+    final id = '$_prefix${_userId()}:$key';
     try {
       final fresh = await guard(fetch);
       _offline.add(false);
-      unawaited(_prefs.setString('$_prefix$key', jsonEncode(fresh)));
+      unawaited(_prefs.setString(id, jsonEncode(fresh)));
       return fresh;
     } on Failure catch (f) {
       if (f.kind != FailureKind.offline) rethrow;
       _offline.add(true);
-      final saved = _prefs.getString('$_prefix$key');
+      final saved = _prefs.getString(id);
       if (saved == null) rethrow;
       return jsonDecode(saved);
     }

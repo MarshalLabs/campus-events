@@ -60,6 +60,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/code', builder: (_, s) => CodeScreen(email: s.extra as String? ?? '')),
       GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
       GoRoute(path: '/about', builder: (_, _) => const AboutScreen()),
+      GoRoute(path: '/edit-details', builder: (_, _) => const OnboardingScreen(edit: true)),
       GoRoute(path: '/privacy', builder: (_, _) => const PrivacyScreen()),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => AppShell(shell: shell),

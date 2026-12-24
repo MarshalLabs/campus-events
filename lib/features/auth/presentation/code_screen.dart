@@ -68,7 +68,8 @@ class _CodeScreenState extends ConsumerState<CodeScreen> {
           label: _wait > 0 ? l.resendIn(_wait) : l.resendCode, outlined: true,
           onPressed: _wait > 0 ? null : () async {
             await ref.read(authRepositoryProvider).sendCode(widget.email);
-            if (context.mounted) context.say(l.codeSentAgain);
+            if (!context.mounted) return;
+            context.say(l.codeSentAgain);
             _countDown();
           },
         ),

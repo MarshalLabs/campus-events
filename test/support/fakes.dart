@@ -88,7 +88,7 @@ class World {
   ];
   Map<String, int> unread = {'today': 2};
   Failure? scanError;
-  bool pushAllowed = true;
+  bool pushAllowed = true, stopFails = false, submitFails = false;
   int count = 7;
   void join(String id, RegistrationStatus s, {bool attended = false}) => mine[id] = MyEvent(event: events.firstWhere((e) => e.id == id), status: s, attended: attended);
   void attend(String id) {
@@ -306,7 +306,7 @@ class FakeNotifications implements NotificationsRepository, PushGateway {
   @override
   Future<void> start({required void Function(String route) onOpen}) async {}
   @override
-  Future<void> stop() async => w.calls.add('push stop');
+  Future<void> stop() async => w.stopFails ? throw StateError('push') : w.calls.add('push stop');
 }
 
 class FakeOrganizer implements OrganizerRepository, FileOutput {
@@ -325,7 +325,7 @@ class FakeOrganizer implements OrganizerRepository, FileOutput {
   }
 
   @override
-  Future<void> submit(String id) async => w.calls.add('submit $id');
+  Future<void> submit(String id) async => w.submitFails ? throw const Failure(FailureKind.unknown) : w.calls.add('submit $id');
   @override
   Future<void> cancel(String id) async => w.calls.add('cancel event $id');
   @override

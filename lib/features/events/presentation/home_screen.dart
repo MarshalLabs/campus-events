@@ -52,7 +52,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             if (interests.isNotEmpty)
               Padding(padding: const EdgeInsets.only(top: Space.md), child: Align(alignment: AlignmentDirectional.centerStart, child: FilterChip(label: Text(l.forYou), selected: _forYou, onSelected: (v) => setState(() => _forYou = v)))),
             if (g.isEmpty)
-              Padding(padding: const EdgeInsets.only(top: Space.huge), child: EmptyState(icon: Icons.event_available_outlined, title: l.noEvents, body: l.noEventsBody))
+              Padding(padding: const EdgeInsets.only(top: Space.huge), child: _forYou && all.isNotEmpty
+                  ? EmptyState(icon: Icons.event_available_outlined, title: l.noInterestMatch, action: OutlinedButton(onPressed: () => setState(() => _forYou = false), child: Text(l.showAllEvents)))
+                  : EmptyState(icon: Icons.event_available_outlined, title: l.noEvents, body: l.noEventsBody))
             else ...[
               ...section(l.happeningNow, g.now, l.nothingNow),
               ...section(l.today, g.today, l.nothingToday),

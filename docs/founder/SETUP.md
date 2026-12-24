@@ -43,7 +43,7 @@ Until this is done, notifications appear only while the app is open.
 3. Project settings > Service accounts > Generate new private key. This file is **secret**.
 4. Upload the sender:
    ```
-   supabase functions deploy push-dispatch
+   supabase functions deploy push-dispatch --no-verify-jwt
    supabase secrets set PUSH_SECRET=A_LONG_RANDOM_TEXT FCM_SERVICE_ACCOUNT="$(cat path/to/key.json)"
    ```
 5. Tell the database where it is, in the SQL editor:
@@ -70,7 +70,7 @@ Until this is done, notifications appear only while the app is open.
    ```
 4. Build:
    ```
-   flutter build apk --release --dart-define-from-file=env/production.env
+   flutter build apk --release --split-per-abi --dart-define-from-file=env/production.env
    ```
 
 ## 6. The official logo

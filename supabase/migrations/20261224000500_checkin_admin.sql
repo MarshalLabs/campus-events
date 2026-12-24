@@ -380,7 +380,7 @@ grant execute on function private.was_published(uuid), private.owns_attendance(u
 grant execute on function
   public.is_super_admin(), public.is_any_admin(), public.can_manage_faculty(uuid), public.can_manage_club(uuid), public.is_club_organizer(uuid),
   public.can_run_club(uuid), public.can_run_event(uuid), public.is_channel_member(uuid), public.can_post_in_channel(uuid), public.can_save_absence(uuid),
-  public.can_edit_external(public.external_events), public.delete_channel_post(uuid), public.unread_channels(), public.register_device(text, text),
+  public.can_edit_external(public.external_events), public.delete_channel_post(uuid), public.unread_channels(), public.register_device(text, text), public.unregister_device(text),
   public.registered_count(public.events), public.submit_event(uuid), public.review_event(uuid, boolean, int, boolean, text),
   public.set_event_points(uuid, int, boolean), public.cancel_event(uuid), public.register_for_event(uuid, text), public.cancel_registration(uuid),
   public.event_roster(uuid), public.simplify(text), public.search_events(text, text, uuid, uuid, timestamptz, timestamptz),

@@ -1,6 +1,6 @@
 begin;
 \ir helpers.psql
-select plan(43);
+select plan(49);
 \set new_event 'insert into events (club_id, location_id, title_ar, title_en, type, starts_at, ends_at'
 
 -- Creating
@@ -62,5 +62,16 @@ select is((select count(*)::int from notifications where type = 'event_cancelled
 select is((select system_kind || kind from channel_posts where event_id = pg_temp.e(2) and system_kind is not null), 'cancelledalert', 'an alert is posted in the channel');
 -- Search
 select is(pg_temp.as_user(11, $$ select count(*) from search_events('الامن السيبراني') $$)::int > 0, true, 'search ignores hamza differences');
+-- What approval covered stays fixed for organizers
+update events set status = 'published', faculty_id = 'f0000000-0000-4000-8000-000000000006', points = 5, published_at = now(), allows_walk_ins = false where id = pg_temp.e(5);
+select ok(pg_temp.denied(pg_temp.as_user(21, $$ update events set allows_walk_ins = true where id = pg_temp.e(5) $$)), 'organizer cannot open a published event to walk-ins');
+select ok(pg_temp.denied(pg_temp.as_user(21, $$ update events set check_in_closes_at = now() + interval '1 year' where id = pg_temp.e(5) $$)), 'organizer cannot stretch check-in after approval');
+select is(pg_temp.as_user(21, $$ update events set description_en = 'New text', starts_at = starts_at + interval '1 hour', ends_at = ends_at + interval '1 hour' where id = pg_temp.e(5) $$), '1 rows', 'organizer can still move it and edit the text');
+select is(pg_temp.as_user(1, $$ update events set allows_walk_ins = true where id = pg_temp.e(5) $$), '1 rows', 'an admin can');
+-- Leaving after running events
+update events set created_by = pg_temp.u(21) where id = pg_temp.e(5);
+update events set status = 'completed' where id = pg_temp.e(5);
+select is(pg_temp.as_user(21, $$ select delete_account() $$), '', 'an organizer with a finished event can delete their account');
+select is((select created_by from events where id = pg_temp.e(5)), null, 'the event stays, without their name');
 select * from finish();
 rollback;

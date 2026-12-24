@@ -32,10 +32,10 @@ class FixedClock extends Clock {
 }
 
 class App {
-  App(this.tester, this.world, this.box, this.organizer, this.places, this.checkIn);
+  App(this.tester, this.world, this.organizer, this.places, this.checkIn);
   final WidgetTester tester;
   final World world;
-  final ProviderContainer box;
+  ProviderContainer get box => ProviderScope.containerOf(tester.element(find.byType(CampusEventsApp)), listen: false);
   final FakeOrganizer organizer;
   final FakePlaces places;
   final FakeCheckIn checkIn;
@@ -125,7 +125,7 @@ Future<App> startApp(WidgetTester tester, {World? world, String lang = 'ar', dou
     registrationRepositoryProvider.overrideWithValue(FakeRegistrations(w)), externalRepositoryProvider.overrideWithValue(FakeExternal(w)),
     placesRepositoryProvider.overrideWithValue(places), mapsLauncherProvider.overrideWithValue(places), mapTilesProvider.overrideWithValue(() => const SizedBox.expand()),
     livePositionProvider.overrideWithValue(() async => null), channelRepositoryProvider.overrideWithValue(FakeChannel(w)), checkInRepositoryProvider.overrideWithValue(check),
-    scannerProvider.overrideWithValue((onCode) {
+    keepAwakeProvider.overrideWithValue((_) {}), scannerProvider.overrideWithValue((onCode) {
       app.camera = onCode;
       return const ColoredBox(color: Color(0xFF333333));
     }),
@@ -133,10 +133,8 @@ Future<App> startApp(WidgetTester tester, {World? world, String lang = 'ar', dou
     absenceRepositoryProvider.overrideWithValue(FakeAbsence(w)), notificationsRepositoryProvider.overrideWithValue(inbox), pushProvider.overrideWithValue(inbox),
     organizerRepositoryProvider.overrideWithValue(organizer), fileOutputProvider.overrideWithValue(organizer), attendancePdfProvider.overrideWithValue(buildAttendancePdf), adminRepositoryProvider.overrideWithValue(FakeAdmin(w)),
   ];
-  final box = ProviderContainer(overrides: overrides, retry: (_, _) => null);
-  addTearDown(box.dispose);
-  app = App(tester, w, box, organizer, places, check);
-  await tester.pumpWidget(UncontrolledProviderScope(container: box, child: const CampusEventsApp()));
+  app = App(tester, w, organizer, places, check);
+  await tester.pumpWidget(PerUserApp(auth: FakeAuth(w), overrides: overrides, onSignedOut: () => w.calls.add('cache cleared')));
   await app.settle();
   return app;
 }

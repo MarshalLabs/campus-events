@@ -72,8 +72,8 @@ void main() {
   });
 
   test('outside events: days left and closing', () {
-    expect(outside('a', deadline: at(1)).daysLeft(now), 1);
-    expect(outside('a', deadline: at(49)).daysLeft(now), 3);
+    expect(outside('a', deadline: at(1)).daysLeft(now), 0);
+    expect(outside('a', deadline: at(49)).daysLeft(now), 2);
     expect(outside('a', deadline: now).registrationClosed(now), isTrue);
     expect(outside('a').host, 'hackathon.example.org');
   });

@@ -98,6 +98,9 @@ language sql security definer set search_path = '' as $$
   on conflict (token) do update set user_id = excluded.user_id, platform = excluded.platform
 $$;
 
+create function public.unregister_device(p_token text) returns void
+language sql security definer set search_path = '' as $$ delete from public.device_tokens where token = p_token and user_id = auth.uid() $$;
+
 -- For the push-dispatch function only (service role). Claims rows so that two runs never send twice.
 create function public.claim_push_batch(p_limit int default 100)
 returns table (notification_id uuid, token text, title text, body text, target_type text, target_id uuid)

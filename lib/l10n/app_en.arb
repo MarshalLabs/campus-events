@@ -11,8 +11,8 @@
   "absenceNotAvailable": "This event does not excuse absence",
   "absenceNote": "These details help you fill in the paper form. Your absence is excused only when the university accepts the signed form.",
   "absenceStep1": "Copy the details onto the paper absence form.",
-  "absenceStep2": "Get it signed by the event's responsible office.",
-  "absenceStep3": "Hand the signed form to the course lecturer.",
+  "absenceStep2": "Ask the course lecturer to sign it before the event.",
+  "absenceStep3": "Hand the signed form to the secretary before the event.",
   "activeClub": "Active club",
   "activeClubHelp": "An inactive club cannot add events.",
   "add": "Add",
@@ -92,7 +92,7 @@
   "codeSentTo": "We sent a 6-digit code to {email}",
   "codeTitle": "Enter the code",
   "contact": "Contact",
-  "contactClub": "Contact the club",
+  "contactClub": "Copy the club's contact",
   "contactHelp": "The club's email or account. Students can see it, so do not use a personal number.",
   "continueAction": "Continue",
   "copied": "Copied",
@@ -103,7 +103,7 @@
   "courseName": "Course name",
   "courseNumber": "Course number",
   "createEvent": "Create event",
-  "daysLeft": "{n, plural, =0{Registration closed} one{1 day left to register} other{{n} days left to register}}",
+  "daysLeft": "{n, plural, =0{Registration closes today} one{1 day left to register} other{{n} days left to register}}",
   "deadline": "Registration deadline",
   "deadlineBeforeEnd": "The deadline must be before the event ends",
   "delete": "Delete",
@@ -118,7 +118,7 @@
   "descriptionAr": "Arabic description",
   "descriptionEn": "English description",
   "distanceMeters": "Allowed distance (metres)",
-  "distanceRange": "Enter a number from 20 to 2000",
+  "distanceRange": "Enter a number from 30 to 2000",
   "doctorName": "Lecturer's name",
   "done": "Done",
   "draftSaved": "Draft saved",
@@ -141,7 +141,7 @@
   "errCannotReviewOwnEvent": "You cannot approve an event you created. Another admin must review it.",
   "errCapacityBelowRegistered": "More students are registered than this. Enter a larger number.",
   "errCheckInClosed": "Check-in for this event has closed.",
-  "errCheckInNotOpen": "Check-in is not open yet. Try again when the event starts.",
+  "errCheckInNotOpen": "Check-in is not open yet. Ask the organizer when it opens.",
   "errCodeWrong": "The code is wrong or has expired. Check it, or ask for a new one.",
   "errDuplicate": "This already exists.",
   "errEmailNotAllowed": "This email is not allowed. Use your university email, or a staff email added by an admin.",
@@ -227,7 +227,14 @@
   "hasBooth": "This event has a booth",
   "hasBoothHelp": "Mark where it stands on the map.",
   "howToFind": "How to find it",
-  "httpsNeeded": "Enter a full link that starts with https://",
+  "httpsNeeded": "Enter a full link that starts with {start}",
+  "@httpsNeeded": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      }
+    }
+  },
   "imageTypes": "Choose a PNG, JPG or WebP image.",
   "inactive": "Inactive",
   "inbox": "Notifications",
@@ -322,7 +329,14 @@
   "numberNeeded": "Enter a valid number",
   "ofCapacity": "of {n, plural, one{1 seat} other{{n} seats}}",
   "officialSite": "Official website",
-  "officialSiteHelp": "The organizer's own page. Starts with https://",
+  "officialSiteHelp": "The organizer's own page. Starts with {start}",
+  "@officialSiteHelp": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      }
+    }
+  },
   "offlineBanner": "No connection. Showing the last saved data.",
   "offlineTitle": "No connection",
   "onboardingTitle": "Set up your account",
@@ -422,7 +436,7 @@
   "saved": "Saved",
   "savedOutside": "Saved from outside ASU",
   "saveDraft": "Save draft",
-  "savedWithReminder": "Saved. We will remind you 1 day before the deadline.",
+  "savedWithReminder": "Saved. We will remind you before registration closes and before the event.",
   "scanAgain": "Scan again",
   "scanCode": "Scan check-in code",
   "scanHelp": "Point the camera at the code on the organizer's screen.",
@@ -513,5 +527,14 @@
   "yes": "Yes",
   "youAreRegistered": "You are registered",
   "youAreWaitlisted": "You are on the waitlist",
-  "yourPosition": "Your position"
+  "yourPosition": "Your position",
+  "savedToMyEvents": "Saved to My Events",
+  "changesSavedPending": "Changes saved. The event is still waiting for approval.",
+  "formSent": "I sent the form",
+  "editDetails": "Edit details",
+  "detailsSaved": "Details saved",
+  "cancelFormBody": "The event leaves your list and you lose its channel. To cancel the form itself, contact the club.",
+  "leftWaitlist": "You left the waitlist",
+  "noInterestMatch": "No upcoming events match your interests",
+  "showAllEvents": "Show all events"
 }

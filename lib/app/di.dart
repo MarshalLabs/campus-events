@@ -1,6 +1,6 @@
 import 'dart:convert';
-import 'dart:typed_data';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:geolocator/geolocator.dart';
@@ -12,6 +12,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../core/cache/json_cache.dart';
 import '../core/config/env.dart';
 import '../core/providers.dart';
 import '../core/widgets/ui.dart';
@@ -48,6 +49,7 @@ import '../features/registration/presentation/providers.dart';
 /// The on-device test passes its own [scanner], because an emulator has no code to look at.
 List<Override> overrides(SupabaseClient db, SharedPreferences prefs, {Widget Function(void Function(String) onCode)? scanner}) => [
       prefsProvider.overrideWithValue(prefs),
+      cacheProvider.overrideWith((_) => JsonCache(prefs, () => db.auth.currentUser?.id)),
       authRepositoryProvider.overrideWith((ref) => SupabaseAuth(db, ref.watch(cacheProvider))),
       eventsRepositoryProvider.overrideWith((ref) => SupabaseEvents(db, ref.watch(cacheProvider))),
       registrationRepositoryProvider.overrideWith((ref) => SupabaseRegistrations(db, ref.watch(cacheProvider))),
@@ -67,6 +69,7 @@ List<Override> overrides(SupabaseClient db, SharedPreferences prefs, {Widget Fun
       }),
       mapsLauncherProvider.overrideWithValue(const PhoneMaps()),
       mapTilesProvider.overrideWithValue(() => TileLayer(urlTemplate: Env.tileUrl, userAgentPackageName: 'dev.campusevents.campus_events', maxZoom: 19)),
+      keepAwakeProvider.overrideWithValue((on) => const MethodChannel('campus_events/screen').invokeMethod<void>('keepOn', on).ignore()),
       scannerProvider.overrideWithValue(scanner ?? (onCode) => _Camera(onCode)),
       positionProvider.overrideWithValue(() async {
         if (!await _locationAllowed()) return null;

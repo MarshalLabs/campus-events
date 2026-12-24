@@ -47,10 +47,11 @@ class L10nEn extends L10n {
 
   @override
   String get absenceStep2 =>
-      'Get it signed by the event\'s responsible office.';
+      'Ask the course lecturer to sign it before the event.';
 
   @override
-  String get absenceStep3 => 'Hand the signed form to the course lecturer.';
+  String get absenceStep3 =>
+      'Hand the signed form to the secretary before the event.';
 
   @override
   String get activeClub => 'Active club';
@@ -339,7 +340,7 @@ class L10nEn extends L10n {
   String get contact => 'Contact';
 
   @override
-  String get contactClub => 'Contact the club';
+  String get contactClub => 'Copy the club\'s contact';
 
   @override
   String get contactHelp =>
@@ -381,7 +382,7 @@ class L10nEn extends L10n {
       locale: localeName,
       other: '$n days left to register',
       one: '1 day left to register',
-      zero: 'Registration closed',
+      zero: 'Registration closes today',
     );
     return '$_temp0';
   }
@@ -431,7 +432,7 @@ class L10nEn extends L10n {
   String get distanceMeters => 'Allowed distance (metres)';
 
   @override
-  String get distanceRange => 'Enter a number from 20 to 2000';
+  String get distanceRange => 'Enter a number from 30 to 2000';
 
   @override
   String get doctorName => 'Lecturer\'s name';
@@ -506,7 +507,7 @@ class L10nEn extends L10n {
 
   @override
   String get errCheckInNotOpen =>
-      'Check-in is not open yet. Try again when the event starts.';
+      'Check-in is not open yet. Ask the organizer when it opens.';
 
   @override
   String get errCodeWrong =>
@@ -795,7 +796,9 @@ class L10nEn extends L10n {
   String get howToFind => 'How to find it';
 
   @override
-  String get httpsNeeded => 'Enter a full link that starts with https://';
+  String httpsNeeded(String start) {
+    return 'Enter a full link that starts with $start';
+  }
 
   @override
   String get imageTypes => 'Choose a PNG, JPG or WebP image.';
@@ -1115,8 +1118,9 @@ class L10nEn extends L10n {
   String get officialSite => 'Official website';
 
   @override
-  String get officialSiteHelp =>
-      'The organizer\'s own page. Starts with https://';
+  String officialSiteHelp(String start) {
+    return 'The organizer\'s own page. Starts with $start';
+  }
 
   @override
   String get offlineBanner => 'No connection. Showing the last saved data.';
@@ -1467,7 +1471,7 @@ class L10nEn extends L10n {
 
   @override
   String get savedWithReminder =>
-      'Saved. We will remind you 1 day before the deadline.';
+      'Saved. We will remind you before registration closes and before the event.';
 
   @override
   String get scanAgain => 'Scan again';
@@ -1775,4 +1779,33 @@ class L10nEn extends L10n {
 
   @override
   String get yourPosition => 'Your position';
+
+  @override
+  String get savedToMyEvents => 'Saved to My Events';
+
+  @override
+  String get changesSavedPending =>
+      'Changes saved. The event is still waiting for approval.';
+
+  @override
+  String get formSent => 'I sent the form';
+
+  @override
+  String get editDetails => 'Edit details';
+
+  @override
+  String get detailsSaved => 'Details saved';
+
+  @override
+  String get cancelFormBody =>
+      'The event leaves your list and you lose its channel. To cancel the form itself, contact the club.';
+
+  @override
+  String get leftWaitlist => 'You left the waitlist';
+
+  @override
+  String get noInterestMatch => 'No upcoming events match your interests';
+
+  @override
+  String get showAllEvents => 'Show all events';
 }

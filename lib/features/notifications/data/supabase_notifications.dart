@@ -38,9 +38,10 @@ class SupabaseNotifications implements NotificationsRepository {
 
   @override
   Stream<List<AppNotification>> watch() async* {
-    yield await _load();
+    // yield* passes an error on and keeps listening, so one bad reload never stops the inbox.
+    yield* Stream.fromFuture(_load());
     await for (final _ in _changes()) {
-      yield await _load();
+      yield* Stream.fromFuture(_load());
     }
   }
 

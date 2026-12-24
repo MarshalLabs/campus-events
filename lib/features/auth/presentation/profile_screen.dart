@@ -19,8 +19,9 @@ class ProfileScreen extends ConsumerWidget {
     final l = context.l;
     if (!await confirm(context, title: l.deleteAccountTitle, body: l.deleteAccountBody, yes: l.deleteAccount, danger: true)) return;
     try {
-      await ref.read(pushProvider).stop();
-      await ref.read(authRepositoryProvider).deleteAccount();
+      final auth = ref.read(authRepositoryProvider);
+      await stopPush(ref);
+      await auth.deleteAccount();
     } catch (e) {
       if (context.mounted) context.sayError(e);
     }
@@ -67,6 +68,7 @@ class ProfileScreen extends ConsumerWidget {
               ],
               SectionTitle(l.settings),
               Panel(padding: EdgeInsets.zero, child: Column(children: [
+                row(Icons.edit_outlined, l.editDetails, () => context.push('/edit-details')),
                 row(Icons.inbox_outlined, l.inbox, () => context.push('/inbox'), trailing: unread > 0 ? Badge(label: Text('$unread', semanticsLabel: l.unreadCount(unread))) : null),
                 row(Icons.notifications_outlined, l.notificationSettings, () => context.push('/notification-settings')),
                 row(Icons.translate_rounded, context.lang == 'ar' ? 'English' : 'العربية', () async {
@@ -82,8 +84,9 @@ class ProfileScreen extends ConsumerWidget {
               Panel(padding: EdgeInsets.zero, child: Column(children: [
                 row(Icons.logout_rounded, l.signOut, () async {
                   if (!await confirm(context, title: l.signOutTitle, yes: l.signOut)) return;
-                  await ref.read(pushProvider).stop();
-                  await ref.read(authRepositoryProvider).signOut();
+                  final auth = ref.read(authRepositoryProvider);
+                  await stopPush(ref);
+                  await auth.signOut();
                 }, trailing: const SizedBox.shrink()),
                 row(Icons.delete_outline_rounded, l.deleteAccount, () => _delete(context, ref), color: context.colors.danger),
               ])),

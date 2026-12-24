@@ -44,3 +44,6 @@
 | D25 | Fonts: Zain for titles, IBM Plex Sans Arabic for text | Zain is the university website's typeface; Plex reads better at small sizes |
 | D26 | The bottom tab labels stop growing at 130% text size; everything else grows to 200% | Four tabs do not fit otherwise, and Android shows a large label on long press |
 | D27 | Push uses Firebase Installation IDs (`fid`), not registration tokens | Google's documentation lists tokens as deprecated (read 2026-12-24) |
+| D28 | After approval, organizers cannot change type, faculty, registration method, walk-ins, check-in distance or check-in times. The database refuses it too | These were part of what the admin approved |
+| D29 | The app restarts with empty state whenever the signed-in person changes | Two students can share a phone |
+| D30 | Students can edit their name, faculty and interests in the profile; the university number is fixed | A typo in a name ends up on the attendance list |

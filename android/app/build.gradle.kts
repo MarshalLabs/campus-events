@@ -24,6 +24,8 @@ android {
     }
 
     defaultConfig {
+        // Only to try a release build against the local server: flutter build apk --release -P allowHttp=true
+        manifestPlaceholders["allowHttp"] = (project.findProperty("allowHttp") ?: "false").toString()
         // Cannot change after the first upload to Google Play.
         applicationId = "dev.campusevents.campus_events"
         // You can update the following values to match your application needs.
@@ -48,6 +50,9 @@ android {
     }
 
     buildTypes {
+        debug {
+            manifestPlaceholders["allowHttp"] = "true" // The local Supabase has no HTTPS.
+        }
         release {
             // Without key.properties the build uses debug keys. Google Play refuses those.
             signingConfig = signingConfigs.getByName(if (keys.isNotEmpty()) "release" else "debug")

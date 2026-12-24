@@ -1,5 +1,5 @@
 name: campus_events
-description: "A new Flutter project."
+description: "Find campus events, register, get there, check in and keep the record."
 publish_to: 'none'
 version: 0.1.0+1
 
@@ -7,14 +7,61 @@ environment:
   sdk: ^3.14.4
 
 dependencies:
+  cached_network_image: ^4.1.2
+  file_picker: ^13.6.3
+  firebase_core: ^5.3.0
+  firebase_messaging: ^17.2.0
   flutter:
     sdk: flutter
+  flutter_local_notifications: ^23.2.0
+  flutter_localizations:
+    sdk: flutter
+  flutter_map: ^8.4.0
+  flutter_riverpod: ^3.5.0
+  geolocator: ^14.2.0
+  go_router: ^18.2.1
+  http: ^1.7.0
+  image_picker: ^1.2.4
+  intl: ^0.20.3
+  latlong2: ^0.10.1
   material_ui: ^1.1.0
+  mobile_scanner: ^7.5.1
+  pdf: ^3.14.0
+  printing: ^6.0.0
+  qr_flutter: ^4.1.0
+  share_plus: ^13.3.1
+  shared_preferences: ^2.5.6
+  supabase_flutter: ^2.18.6
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  mocktail: ^1.0.5
+  integration_test:
+    sdk: flutter
 
 flutter:
   uses-material-design: true
+  generate: true
+  assets:
+    - assets/brand/
+    - assets/legal/
+    - assets/fonts/IBMPlexSansArabic-Regular.ttf
+    - assets/fonts/IBMPlexSansArabic-SemiBold.ttf
+  fonts:
+    - family: Zain
+      fonts:
+        - asset: assets/fonts/Zain-Regular.ttf
+        - asset: assets/fonts/Zain-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Zain-ExtraBold.ttf
+          weight: 800
+    - family: IBMPlexSansArabic
+      fonts:
+        - asset: assets/fonts/IBMPlexSansArabic-Regular.ttf
+        - asset: assets/fonts/IBMPlexSansArabic-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/IBMPlexSansArabic-SemiBold.ttf
+          weight: 600

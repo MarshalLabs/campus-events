@@ -120,7 +120,7 @@ StatefulShellRoute _workspace(WorkspaceKind kind, Map<String, Widget> tabs) => S
       builder: (_, _, shell) => AppShell(shell: shell, kind: kind),
       branches: [
         for (final MapEntry(key: path, value: screen) in tabs.entries)
-          StatefulShellBranch(routes: [GoRoute(path: path, builder: (_, s) => path == '/my' ? MyEventsScreen(key: ValueKey(s.uri.query), attended: s.uri.queryParameters['show'] == 'attended') : screen)]),
+          StatefulShellBranch(routes: [GoRoute(path: path, builder: (_, s) => path == '/my' ? MyEventsScreen(attended: s.uri.queryParameters['show'] == 'attended') : screen)]),
       ],
     );
 

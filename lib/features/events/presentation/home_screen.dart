@@ -167,8 +167,10 @@ class _MainEvent extends StatelessWidget {
             children: [
               _grow(context, card.canCheckIn
                   ? CardButton(key: const Key('home-check-in'), label: l.checkIn, icon: GateIcon.scan, onPressed: () => context.push('/scan'))
-                  : CardButton(label: l.details, onPressed: open)),
-              if (e.point != null) ...[const SizedBox(width: 10, height: 10), CardButton(label: l.directions, icon: GateIcon.walk, strong: false, onPressed: directions)],
+                  : e.point != null
+                      ? CardButton(label: l.directions, icon: GateIcon.walk, onPressed: directions)
+                      : CardButton(label: l.details, onPressed: open)),
+              if (card.canCheckIn && e.point != null) ...[const SizedBox(width: 10, height: 10), CardButton(label: l.directions, icon: GateIcon.walk, strong: false, onPressed: directions)],
             ],
           ),
         ),

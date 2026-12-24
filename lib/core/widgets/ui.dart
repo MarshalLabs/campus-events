@@ -31,7 +31,8 @@ extension ContextX on BuildContext {
 }
 
 /// Keeps emails, links and numbers left to right inside Arabic text.
-String ltr(String s) => '\u2066$s\u2069';
+/// A long email may break before the @, and not inside a word.
+String ltr(String s) => '\u2066${s.replaceFirst('@', '\u200b@')}\u2069';
 
 /// Light system icons over a dark picture or a full blue screen.
 class OnDark extends StatelessWidget {
@@ -431,6 +432,18 @@ class RefreshList extends StatelessWidget {
   final List<Widget> children;
   final EdgeInsetsGeometry? padding;
   @override
+  Widget build(BuildContext context) => PullToRefresh(
+        onRefresh: onRefresh,
+        child: ListView(padding: padding ?? const EdgeInsets.fromLTRB(Space.edge, 0, Space.edge, Space.huge), children: children),
+      );
+}
+
+/// Pull down on the list inside to load again. A failure is said, not thrown.
+class PullToRefresh extends StatelessWidget {
+  const PullToRefresh({super.key, required this.onRefresh, required this.child});
+  final Future<void> Function() onRefresh;
+  final Widget child;
+  @override
   Widget build(BuildContext context) => RefreshIndicator(
         onRefresh: () async {
           try {
@@ -439,6 +452,6 @@ class RefreshList extends StatelessWidget {
             if (context.mounted) context.sayError(e);
           }
         },
-        child: ListView(padding: padding ?? const EdgeInsets.fromLTRB(Space.edge, 0, Space.edge, Space.huge), children: children),
+        child: child,
       );
 }

@@ -180,7 +180,7 @@ class L10nEn extends L10n {
   String get cameraFailed => 'The camera could not start';
 
   @override
-  String get campusMap => 'Campus map';
+  String get campusMap => 'Map';
 
   @override
   String get cancelEvent => 'Cancel event';
@@ -716,7 +716,7 @@ class L10nEn extends L10n {
   String get formReason => 'Reason for absence';
 
   @override
-  String get formSubmitted => 'Form handed in';
+  String get formSubmitted => 'I handed in the form';
 
   @override
   String get formSubmittedNote => 'A note for yourself only.';
@@ -872,7 +872,7 @@ class L10nEn extends L10n {
   String get markAllRead => 'Mark all as read';
 
   @override
-  String get markSubmitted => 'Submitted on paper';
+  String get markSubmitted => 'Mark as handed in';
 
   @override
   String get message => 'Message';
@@ -1283,7 +1283,8 @@ class L10nEn extends L10n {
   String get removeFile => 'Remove file';
 
   @override
-  String get removeLeaderBody => 'They lose access to the club tools at once.';
+  String get removeLeaderBody =>
+      'They lose access to the club workspace at once.';
 
   @override
   String removeLeaderTitle(String name) {
@@ -1584,7 +1585,7 @@ class L10nEn extends L10n {
   String get typeWorkshop => 'Workshop';
 
   @override
-  String get undoSubmitted => 'Undo submitted';
+  String get undoSubmitted => 'Undo handed in';
 
   @override
   String get universityLogo => 'University logo';
@@ -1872,7 +1873,7 @@ class L10nEn extends L10n {
 
   @override
   String wayTo(String place) {
-    return 'The way to $place';
+    return 'Directions to $place';
   }
 
   @override
@@ -2160,4 +2161,18 @@ class L10nEn extends L10n {
   String nextRequestIs(String title) {
     return 'Next request: $title';
   }
+
+  @override
+  String cameAndSeats(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n seats',
+      one: '1 seat',
+    );
+    return 'checked in, $_temp0';
+  }
+
+  @override
+  String get pointsFromLast => 'From your last approval';
 }

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/providers.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/layout.dart';
+import '../../../core/widgets/fields.dart';
 import '../../../core/widgets/ui.dart';
 import '../../events/domain/event.dart';
 import '../../events/presentation/event_labels.dart';
@@ -64,8 +65,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           TextField(key: const Key('name'), controller: _name, textCapitalization: TextCapitalization.words, maxLength: 120, decoration: InputDecoration(labelText: l.fullName, helperText: l.fullNameHelp, errorText: _nameError, counterText: '')),
           const SizedBox(height: Space.lg),
           DropdownButtonFormField<String>(
-            key: const Key('faculty'), isExpanded: true, style: context.text.bodyLarge, initialValue: _faculty, decoration: InputDecoration(labelText: l.faculty, errorText: _facultyError),
-            items: [for (final f in faculties) DropdownMenuItem(value: f.id, child: Text(f.name(context.lang), overflow: TextOverflow.ellipsis))],
+            key: const Key('faculty'), isExpanded: true, itemHeight: null, isDense: !context.largeText, selectedItemBuilder: (context) => chosenTexts(context, faculties.map((f) => f.name(context.lang))), style: context.text.bodyLarge, initialValue: _faculty, decoration: InputDecoration(labelText: l.faculty, errorText: _facultyError),
+            items: [for (final f in faculties) DropdownMenuItem(value: f.id, child: Padding(padding: const EdgeInsets.symmetric(vertical: Space.sm), child: Text(f.name(context.lang))))],
             onChanged: (v) => setState(() => _faculty = v),
           ),
           SectionTitle(l.interests),

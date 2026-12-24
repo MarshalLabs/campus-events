@@ -138,7 +138,8 @@ class CardButton extends StatelessWidget {
   Widget build(BuildContext context) => FilledButton(
         onPressed: onPressed,
         style: ButtonStyle(
-          backgroundColor: WidgetStatePropertyAll(strong ? AppColors.onNight : background ?? context.colors.cardButton), foregroundColor: WidgetStatePropertyAll(strong ? AppColors.night : AppColors.onNight),
+          backgroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.disabled) ? Colors.transparent : strong ? AppColors.onNight : background ?? context.colors.cardButton),
+          foregroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.disabled) ? AppColors.onNightOff : strong ? AppColors.night : AppColors.onNight),
           padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: Space.lg, vertical: Space.sm)),
           side: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.focused) ? const BorderSide(color: AppColors.nightAccent, width: 3) : BorderSide.none),
         ),
@@ -220,7 +221,7 @@ class FactLine extends StatelessWidget {
     final l = Text(label, style: context.text.bodyLarge!.copyWith(color: context.colors.muted)), v = Text(value, style: context.text.bodyLarge);
     return MergeSemantics(child: Padding(
       padding: const EdgeInsets.symmetric(vertical: 9),
-      child: context.largeText ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [l, v]) : Row(crossAxisAlignment: CrossAxisAlignment.start, children: [SizedBox(width: 84, child: l), Expanded(child: v)]),
+      child: context.largeText ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [l, v]) : Row(crossAxisAlignment: CrossAxisAlignment.start, children: [SizedBox(width: 104, child: l), Expanded(child: v)]),
     ));
   }
 }
@@ -245,7 +246,11 @@ class LinkRow extends StatelessWidget {
 
 /// The arch with the first letter of a name.
 class LetterArch extends StatelessWidget {
-  const LetterArch(this.name, {super.key, this.size = Sizes.touch, this.image});
+  const LetterArch(this.name, {super.key, this.size = Sizes.touch}) : image = null, _arch = true;
+
+  /// A club or a report. The arch is kept for people, and it would cut the corners of a logo.
+  const LetterArch.square(this.name, {super.key, this.size = Sizes.touch, this.image}) : _arch = false;
+  final bool _arch;
   final String name;
   final String? image;
   final double size;
@@ -253,15 +258,15 @@ class LetterArch extends StatelessWidget {
   /// "نادي" starts the Arabic name of every club, so it says nothing.
   String get _letter => name.trim().replaceFirst(RegExp(r'^نادي\s+(ال)?'), '').characters.firstOrNull ?? '';
   @override
-  Widget build(BuildContext context) => Arch(
-        width: size, height: size, foot: Corner.sm,
-        child: ColoredBox(
+  Widget build(BuildContext context) {
+    final inside = ColoredBox(
           color: context.colors.tint,
           child: image != null
               ? Image.network(image!, fit: BoxFit.cover, excludeFromSemantics: true, errorBuilder: (_, _, _) => const SizedBox.shrink())
               : Center(child: ExcludeSemantics(child: MediaQuery.withNoTextScaling(child: Text(_letter, style: context.text.titleLarge!.copyWith(fontSize: size * .46, height: 1.2, color: context.colors.onTint))))),
-        ),
-      );
+    );
+    return _arch ? Arch(width: size, height: size, foot: Corner.sm, child: inside) : ClipRRect(borderRadius: BorderRadius.circular(size / 4), child: SizedBox.square(dimension: size, child: inside));
+  }
 }
 
 /// The back button over a picture that fills the top of a screen.

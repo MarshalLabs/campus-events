@@ -35,7 +35,8 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
   Future<void> _onCode(String code) async {
     if (_busy || _result != null || _error != null) return;
     setState(() => _busy = true);
-    final repo = ref.read(checkInRepositoryProvider);
+    // The student may go back before the server answers. Home must still hear about it.
+    final repo = ref.read(checkInRepositoryProvider), box = ProviderScope.containerOf(context, listen: false);
     try {
       CheckInResult r;
       try {
@@ -49,8 +50,8 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
         _at = p;
         r = await repo.scan(code, lat: p.lat, lng: p.lng);
       }
-      refreshEvent(ref, r.eventId);
-      ref.invalidate(activitiesProvider);
+      refreshEventIn(box, r.eventId);
+      box.invalidate(activitiesProvider);
       HapticFeedback.mediumImpact().ignore(); // The result never waits for the vibration.
       if (mounted) {
         setState(() {
@@ -59,6 +60,11 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
         });
       }
     } catch (e) {
+      if (e is Failure && e.kind == FailureKind.alreadyCheckedIn) {
+        box.invalidate(eventProvider);
+        box.invalidate(myEventsProvider);
+        box.invalidate(activitiesProvider);
+      }
       if (mounted) setState(() => _error = e);
     } finally {
       if (mounted) setState(() => _busy = false);

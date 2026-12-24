@@ -36,6 +36,15 @@ class Dates {
     return days == 0 ? (_ar ? 'اليوم' : 'Today') : days > 0 && days < 7 ? '${_ar ? weekday(t) : shortDay(t)} ${amman(t).day}' : date(t);
   }
 
+  /// Like [near], with the year for a date further away.
+  String nearFull(DateTime t, DateTime now) {
+    final days = dayStart(t).difference(dayStart(now)).inDays;
+    return days >= 0 && days < 7 ? near(t, now) : fullDate(t);
+  }
+
+  /// "3 January", or "3 January 2027" when it is not this year.
+  String dayMonthOf(DateTime t, DateTime now) => amman(t).year == amman(now).year ? dayMonth(t) : '${dayMonth(t)} ${amman(t).year}';
+
   String dayMonth(DateTime t) => '${amman(t).day} ${month(t)}';
 
   /// 10:30 ص / 10:30 AM

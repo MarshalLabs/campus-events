@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/art/art.dart';
+import '../../../core/format/dates.dart';
 import '../../../core/providers.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/layout.dart';
@@ -67,6 +68,7 @@ class ExternalScreen extends ConsumerWidget {
                 value: value, onRetry: () => ref.invalidate(externalEventProvider(id)),
                 builder: (e) => SceneSheet(scene: EventScene(externalArt(e.type)), height: 280, children: [
                   ExternalFacts(e),
+                  if (context.largeText && !closed) Padding(padding: const EdgeInsets.only(top: Space.md), child: Text(l.registerOnSite, style: context.text.bodyMedium!.copyWith(color: context.colors.muted))),
                   if (student) Padding(padding: const EdgeInsets.only(top: Space.lg), child: TextButton.icon(onPressed: () => _report(context, ref), icon: const Icon(Icons.flag_outlined), label: Text(l.reportListing))),
                 ]),
               ),
@@ -78,7 +80,7 @@ class ExternalScreen extends ConsumerWidget {
       bottomNavigationBar: e == null
           ? null
           : BottomAction(
-              note: closed ? null : l.registerOnSite,
+              note: closed || context.largeText ? null : l.registerOnSite,
               child: closed ? Notice(l.registrationClosed, icon: Icons.lock_clock_outlined, tone: Tone.danger) : BusyButton(label: l.openOfficialSite, icon: Icons.open_in_new_rounded, onPressed: () => openOfficialSite(context, e))),
     );
   }
@@ -98,7 +100,17 @@ class ExternalFacts extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l, d = context.dates, lang = context.lang, now = ref.watch(clockProvider);
-    final closed = e.registrationClosed(now);
+    final closed = e.registrationClosed(now), quiet = context.text.bodyMedium!.copyWith(color: context.colors.muted);
+    final place = e.isOnline ? l.online : e.place ?? e.city ?? l.notSetYet, sameDay = Dates.sameDay(e.startsAt, e.endsAt);
+    Widget fact(String big, String small, {bool link = false}) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(big, style: context.text.titleLarge),
+          if (small.isNotEmpty) Text(small, style: quiet),
+          if (link) Text(l.showOnMap, style: context.text.labelLarge!.copyWith(color: context.colors.primary)),
+        ]);
+    final facts = [
+      MergeSemantics(child: fact('${d.weekday(e.startsAt)}${context.comma}${d.dayMonthOf(e.startsAt, now)}', sameDay ? d.range(e.startsAt, e.endsAt) : '${d.time(e.startsAt)}${context.comma}${l.untilTime('${d.dayMonth(e.endsAt)}${context.comma}${d.time(e.endsAt)}')}')),
+      if (e.isOnline) MergeSemantics(child: fact(place, '')) else MergeSemantics(child: Semantics(button: true, child: InkWell(onTap: () => _openPlace(context, e), child: fact(place, e.place == null ? '' : e.city ?? '', link: true)))),
+    ];
     return Apart(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Semantics(header: true, headingLevel: 1, container: true, child: Text(e.title(lang), style: context.text.displaySmall)),
       const SizedBox(height: Space.xs),
@@ -106,12 +118,14 @@ class ExternalFacts extends ConsumerWidget {
       const SizedBox(height: Space.md),
       Notice(l.outsideNote),
       const SizedBox(height: Space.sm),
-      InfoLine(icon: Icons.business_rounded, text: e.organizer, sub: l.organizer),
-      InfoLine(icon: Icons.schedule_rounded, text: d.fullDate(e.startsAt), sub: d.range(e.startsAt, e.endsAt)),
-      InfoLine(icon: Icons.timer_outlined, text: '${d.fullDate(e.deadline)}${context.comma}${d.time(e.deadline)}', sub: closed ? l.registrationClosed : '${l.deadline}${context.comma}${l.daysLeft(e.daysLeft(now))}'),
-      InfoLine(icon: e.isOnline ? Icons.videocam_outlined : Icons.place_outlined, text: e.isOnline ? l.online : [e.place, e.city].nonNulls.join(context.comma),
-          sub: e.isOnline ? null : l.showOnMap, tapIcon: Icons.open_in_new_rounded, onTap: e.isOnline ? null : () => _openPlace(context, e)),
-      InfoLine(icon: Icons.payments_outlined, text: feeLabel(l, e.fee), sub: l.fee),
+      if (context.largeText)
+        for (final f in facts) Padding(padding: const EdgeInsets.only(bottom: Space.md), child: f)
+      else
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [for (final (i, f) in facts.indexed) ...[if (i > 0) const SizedBox(width: Space.lg), Expanded(child: f)]]),
+      const SizedBox(height: Space.sm),
+      FactLine(l.deadline, '${d.dayMonthOf(e.deadline, now)}${context.comma}${d.time(e.deadline)}${context.comma}${closed ? l.registrationClosed : l.daysLeftShort(e.daysLeft(now))}'),
+      FactLine(l.fee, feeLabel(l, e.fee)),
+      FactLine(l.organizer, e.organizer),
       if (e.eligibility != null) InfoLine(icon: Icons.people_outline_rounded, text: e.eligibility!, sub: l.whoCanJoin),
       if (e.teamSize != null) InfoLine(icon: Icons.group_add_outlined, text: e.teamSize!, sub: l.teamSize),
       InfoLine(icon: Icons.link_rounded, text: ltr(e.host), sub: l.officialSite),

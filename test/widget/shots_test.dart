@@ -54,7 +54,7 @@ void main() {
   for (final MapEntry(key: name, value: (route, world, lang, dark, act)) in target.entries) {
     testWidgets('target $name', (t) async {
       const size = Size(390, 844);
-      final a = await startApp(t, world: world(), lang: lang, size: size, brightness: dark ? Brightness.dark : Brightness.light, prefs: {'last-points': 5, if (name == 'club') 'workspace:u2': 'club:c1'});
+      final a = await startApp(t, world: world(), lang: lang, size: size, brightness: dark ? Brightness.dark : Brightness.light, prefs: {'last-points:${world().me.id}': 5, if (name == 'club') 'workspace:u2': 'club:c1'});
       await a.push(route);
       if (!route.startsWith('/event') && route != '/scan') await a.go(route);
       if (act != null) await act(a);

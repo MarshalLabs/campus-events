@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/format/dates.dart';
 import '../../../core/theme/tokens.dart';
+import '../../../core/widgets/fields.dart';
 import '../../../core/widgets/ui.dart';
 import '../../auth/presentation/providers.dart';
 import '../../external_events/domain/external_event.dart';
@@ -99,8 +100,8 @@ class _FilterSheetState extends ConsumerState<_FilterSheet> {
   Widget build(BuildContext context) {
     final l = context.l, d = context.dates;
     DropdownButtonFormField<String?> drop(String label, String? v, List<(String, String)> items, ValueChanged<String?> f) => DropdownButtonFormField(
-        isExpanded: true, initialValue: v, decoration: InputDecoration(labelText: label), onChanged: f,
-        items: [DropdownMenuItem(child: Text(l.all)), for (final i in items) DropdownMenuItem(value: i.$1, child: Text(i.$2, overflow: TextOverflow.ellipsis))]);
+        isExpanded: true, itemHeight: null, isDense: !context.largeText, selectedItemBuilder: (context) => chosenTexts(context, [l.all, for (final i in items) i.$2]), initialValue: v, decoration: InputDecoration(labelText: label), onChanged: f,
+        items: [DropdownMenuItem(child: Text(l.all)), for (final i in items) DropdownMenuItem(value: i.$1, child: Padding(padding: const EdgeInsets.symmetric(vertical: Space.sm), child: Text(i.$2)))]);
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(Space.edge, 0, Space.edge, Space.edge + MediaQuery.viewInsetsOf(context).bottom),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [

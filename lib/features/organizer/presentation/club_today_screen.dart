@@ -84,13 +84,14 @@ class _Door extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l, d = context.dates, live = e.isLive(now), open = e.checkInIsOpen(now), white = context.text.bodyMedium!.copyWith(color: AppColors.onNightMuted);
-    final came = open ? ref.watch(checkInCountProvider(e.id)).value ?? 0 : null, total = e.capacity ?? e.registeredCount, place = e.placeName(context.lang);
+    final came = open ? ref.watch(checkInCountProvider(e.id)).value ?? 0 : null, // Who came out of those who registered. Before that, who registered out of the seats.
+        total = open ? e.registeredCount : e.capacity ?? e.registeredCount, place = e.placeName(context.lang);
     final facts = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(open ? l.cameWord : l.registeredWord, style: context.text.titleLarge!.copyWith(fontSize: 20, color: AppColors.onNight)),
       if (place.isNotEmpty) Text(place, style: white),
       Text(live ? l.untilTime(d.time(e.endsAt)) : '${d.near(e.startsAt, now)}${context.comma}${d.time(e.startsAt)}', style: white),
     ]);
-    final arch = ExcludeSemantics(child: ArchProgress(value: total == 0 ? 0 : (came ?? e.registeredCount) / total, label: '${came ?? e.registeredCount}', sub: total == 0 || (came == null && e.capacity == null) ? null : l.outOf(total)));
+    final arch = ExcludeSemantics(child: ArchProgress(value: total == 0 ? 0 : ((came ?? e.registeredCount) / total).clamp(0, 1).toDouble(), label: '${came ?? e.registeredCount}', sub: total == 0 || (came == null && e.capacity == null) ? null : l.outOf(total)));
     return MainCard(
       child: InkWell(
         onTap: () => context.push('/organizer/event/${e.id}'),

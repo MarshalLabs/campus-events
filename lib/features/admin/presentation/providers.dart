@@ -29,6 +29,9 @@ class Request {
 /// Everything waiting, the most urgent first.
 final requestsProvider = Provider.autoDispose<AsyncValue<List<Request>>>((ref) {
   final events = ref.watch(waitingEventsProvider), outside = ref.watch(waitingExternalProvider), reports = ref.watch(openReportsProvider);
+  // All three together, so that a late one never moves the page under someone's finger.
+  bool waits(AsyncValue<Object?> v) => !v.hasValue && !v.hasError;
+  if (events.hasValue && (waits(outside) || waits(reports))) return const AsyncLoading();
   final seen = <String>{};
   return events.whenData((list) => [
         for (final r in reports.value ?? const <ExternalReport>[]) if (seen.add(r.eventId)) Request.report(r),

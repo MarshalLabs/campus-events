@@ -123,7 +123,7 @@ class L10nAr extends L10n {
 
   @override
   String get alwaysInInbox =>
-      'تصل تغييرات الوقت والمكان والإلغاء إلى صندوق الإشعارات دائماً.';
+      'تصل تغييرات الوقت والمكان والإلغاء إلى الوارد دائماً.';
 
   @override
   String get anyDate => 'أي تاريخ';
@@ -156,7 +156,7 @@ class L10nAr extends L10n {
   String get attachFile => 'إرفاق ملف أو صورة';
 
   @override
-  String get attended => 'تم الحضور';
+  String get attended => 'حضر';
 
   @override
   String attendedOf(int came, int total) {
@@ -183,7 +183,7 @@ class L10nAr extends L10n {
   String get cameraFailed => 'تعذّر تشغيل الكاميرا';
 
   @override
-  String get campusMap => 'خريطة الجامعة';
+  String get campusMap => 'الخريطة';
 
   @override
   String get cancelEvent => 'إلغاء الفعالية';
@@ -368,11 +368,11 @@ class L10nAr extends L10n {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: 'باقي $n يوم للتسجيل',
-      many: 'باقي $n يوماً للتسجيل',
-      few: 'باقي $n أيام للتسجيل',
-      two: 'باقي يومان للتسجيل',
-      one: 'باقي يوم واحد للتسجيل',
+      other: 'بقي $n يوم للتسجيل',
+      many: 'بقي $n يوماً للتسجيل',
+      few: 'بقيت $n أيام للتسجيل',
+      two: 'بقي يومان للتسجيل',
+      one: 'بقي يوم واحد للتسجيل',
       zero: 'ينتهي التسجيل اليوم',
     );
     return '$_temp0';
@@ -715,7 +715,7 @@ class L10nAr extends L10n {
   String get formReason => 'سبب الغياب';
 
   @override
-  String get formSubmitted => 'سُلّم النموذج';
+  String get formSubmitted => 'سلّمتُ النموذج';
 
   @override
   String get formSubmittedNote => 'ملاحظة شخصية لك فقط.';
@@ -868,7 +868,7 @@ class L10nAr extends L10n {
   String get markAllRead => 'تحديد الكل كمقروء';
 
   @override
-  String get markSubmitted => 'سُلّم النموذج الورقي';
+  String get markSubmitted => 'تأكيد تسليم النموذج';
 
   @override
   String get message => 'رسالة';
@@ -1220,7 +1220,7 @@ class L10nAr extends L10n {
       'هذه النقاط مسجّلة في التطبيق فقط. تُحتسب في الجامعة بعد تسليم النموذج الورقي وقبوله.';
 
   @override
-  String get register => 'التسجيل في الفعالية';
+  String get register => 'سجّل في الفعالية';
 
   @override
   String get registered => 'مسجّل';
@@ -1712,7 +1712,7 @@ class L10nAr extends L10n {
   String get appearance => 'المظهر';
 
   @override
-  String get themeSystem => 'مثل الهاتف';
+  String get themeSystem => 'حسب إعدادات الهاتف';
 
   @override
   String get themeLight => 'فاتح';
@@ -2163,11 +2163,11 @@ class L10nAr extends L10n {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: 'باقي $n يوم',
-      many: 'باقي $n يوماً',
-      few: 'باقي $n أيام',
-      two: 'باقي يومان',
-      one: 'باقي يوم',
+      other: 'بقي $n يوم',
+      many: 'بقي $n يوماً',
+      few: 'بقيت $n أيام',
+      two: 'بقي يومان',
+      one: 'بقي يوم',
       zero: 'آخر يوم',
     );
     return '$_temp0';
@@ -2177,4 +2177,12 @@ class L10nAr extends L10n {
   String nextRequestIs(String title) {
     return 'الطلب التالي: $title';
   }
+
+  @override
+  String cameAndSeats(int n) {
+    return 'حضروا، وعدد المقاعد $n';
+  }
+
+  @override
+  String get pointsFromLast => 'من آخر طلب وافقت عليه';
 }

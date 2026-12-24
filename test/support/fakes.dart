@@ -99,6 +99,10 @@ class World {
   Failure? scanError;
   bool pushAllowed = true, stopFails = false, submitFails = false;
   int count = 7;
+  bool hallHasRoute = true;
+
+  /// Holds the answer to a scan until it completes.
+  Completer<void>? scanGate;
   void join(String id, RegistrationStatus s, {bool attended = false}) => mine[id] = MyEvent(event: events.firstWhere((e) => e.id == id), status: s, attended: attended);
   void attend(String id) {
     join(id, RegistrationStatus.registered, attended: true);
@@ -214,7 +218,7 @@ class FakePlaces implements PlacesRepository, MapsLauncher {
   @override
   Future<List<Place>> places() async => w.ok(const [library, hall]);
   @override
-  Future<WalkRoutes> routes(String placeId) async => w.ok(WalkRoutes(placeId == hall.id || placeId == library.id ? w.steps : const []));
+  Future<WalkRoutes> routes(String placeId) async => w.ok(WalkRoutes(placeId == hall.id && w.hallHasRoute || placeId == library.id ? w.steps : const []));
   @override
   Future<bool> walkTo(double lat, double lng) async {
     w.calls.add('walk $lat,$lng');
@@ -251,6 +255,7 @@ class FakeCheckIn implements CheckInRepository {
   int tokens = 0;
   @override
   Future<CheckInResult> scan(String token, {double? lat, double? lng}) async {
+    await w.scanGate?.future;
     if (w.scanError != null && lat == null) throw w.scanError!;
     w.calls.add('scan $token ${lat ?? ''}'.trim());
     final e = w.events.first;

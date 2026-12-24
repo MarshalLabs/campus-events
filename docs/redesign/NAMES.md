@@ -23,6 +23,10 @@ One thing, one name, in both languages. The title of a screen matches the button
 | Messages for an event | قناة الفعالية | Channel | |
 | University events | داخل الجامعة | On campus | |
 | Other events | خارج الجامعة | Outside ASU | |
+| The way to a place | الطريق | Directions | احصل على الاتجاهات / Get directions |
+| One step at a time | ابدأ المشي | Start walking | |
+| Way without stairs | طريق بلا درج | Step-free route | |
+| Paper form given to the faculty | سُلّمت، لم تُسلّم | Handed in, Not handed in | سُلّم ورقياً / Submitted on paper |
 | Paper form help | بيانات نموذج الغياب | Absence form details | |
 | Settings | الإعدادات | Settings | الحساب / Profile |
 

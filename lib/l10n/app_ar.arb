@@ -45,7 +45,7 @@
   "all": "الكل",
   "allowNotifications": "تفعيل الإشعارات",
   "alreadyIn": "حضورك مسجّل",
-  "alwaysInInbox": "تصل تغييرات الوقت والمكان والإلغاء إلى صندوق الإشعارات دائماً.",
+  "alwaysInInbox": "تصل تغييرات الوقت والمكان والإلغاء إلى الوارد دائماً.",
   "anyDate": "أي تاريخ",
   "approve": "موافقة",
   "approveAndPublish": "موافقة ونشر",
@@ -62,7 +62,7 @@
     }
   },
   "attachFile": "إرفاق ملف أو صورة",
-  "attended": "تم الحضور",
+  "attended": "حضر",
   "attendedOf": "حضر {came} من {total}",
   "@attendedOf": {
     "placeholders": {
@@ -80,7 +80,7 @@
   "browseEvents": "تصفّح الفعاليات",
   "cameraDenied": "يحتاج مسح الرمز إلى الكاميرا. يمكن السماح بها من الإعدادات، أو طلب التسجيل اليدوي من المنظّم.",
   "cameraFailed": "تعذّر تشغيل الكاميرا",
-  "campusMap": "خريطة الجامعة",
+  "campusMap": "الخريطة",
   "cancelEvent": "إلغاء الفعالية",
   "cancelEventBody": "{n, plural, zero{لم يسجّل أحد بعد.} one{سيصل إشعار إلى طالب واحد مسجّل.} two{سيصل إشعار إلى طالبين مسجّلين.} few{سيصل إشعار إلى {n} طلاب مسجّلين.} many{سيصل إشعار إلى {n} طالباً مسجّلاً.} other{سيصل إشعار إلى {n} طالب مسجّل.}} لا يمكن التراجع عن الإلغاء.",
   "@cancelEventBody": {
@@ -170,14 +170,7 @@
   "courseName": "اسم المادة",
   "courseNumber": "رقم المادة",
   "createEvent": "إنشاء فعالية",
-  "daysLeft": "{n, plural, =0{ينتهي التسجيل اليوم} one{باقي يوم واحد للتسجيل} two{باقي يومان للتسجيل} few{باقي {n} أيام للتسجيل} many{باقي {n} يوماً للتسجيل} other{باقي {n} يوم للتسجيل}}",
-  "@daysLeft": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
+  "daysLeft": "{n, plural, =0{ينتهي التسجيل اليوم} one{بقي يوم واحد للتسجيل} two{بقي يومان للتسجيل} few{بقيت {n} أيام للتسجيل} many{بقي {n} يوماً للتسجيل} other{بقي {n} يوم للتسجيل}}",
   "deadline": "آخر موعد للتسجيل",
   "deadlineBeforeEnd": "يجب أن يكون آخر موعد للتسجيل قبل نهاية الفعالية",
   "delete": "حذف",
@@ -296,7 +289,7 @@
   "formFinishedTitle": "هل اكتمل التسجيل؟",
   "formLink": "رابط نموذج Google",
   "formReason": "سبب الغياب",
-  "formSubmitted": "سُلّم النموذج",
+  "formSubmitted": "سلّمتُ النموذج",
   "formSubmittedNote": "ملاحظة شخصية لك فقط.",
   "formTime": "الوقت",
   "forYou": "حسب اهتماماتي",
@@ -365,7 +358,7 @@
     }
   },
   "markAllRead": "تحديد الكل كمقروء",
-  "markSubmitted": "سُلّم النموذج الورقي",
+  "markSubmitted": "تأكيد تسليم النموذج",
   "message": "رسالة",
   "messageHelp": "إشعار عادي للمشاركين.",
   "meters": "{n} متر",
@@ -524,7 +517,7 @@
   },
   "recordedInApp": "مسجّلة في التطبيق",
   "recordedInAppNote": "هذه النقاط مسجّلة في التطبيق فقط. تُحتسب في الجامعة بعد تسليم النموذج الورقي وقبوله.",
-  "register": "التسجيل في الفعالية",
+  "register": "سجّل في الفعالية",
   "registered": "مسجّل",
   "registeredCount": "{n, plural, zero{لا يوجد مسجّلون} one{مسجّل واحد} two{مسجّلان} few{{n} مسجّلين} many{{n} مسجّلاً} other{{n} مسجّل}}",
   "@registeredCount": {
@@ -739,7 +732,7 @@
   "account": "الحساب",
   "switchTo": "التبديل إلى",
   "appearance": "المظهر",
-  "themeSystem": "مثل الهاتف",
+  "themeSystem": "حسب إعدادات الهاتف",
   "themeLight": "فاتح",
   "themeDark": "داكن",
   "yourData": "بياناتك",
@@ -821,13 +814,6 @@
     }
   },
   "wayTo": "الطريق إلى {place}",
-  "@wayTo": {
-    "placeholders": {
-      "place": {
-        "type": "String"
-      }
-    }
-  },
   "walkMinutes": "{place}، نحو {n, plural, zero{0 دقيقة} one{دقيقة} two{دقيقتين} few{{n} دقائق} many{{n} دقيقة} other{{n} دقيقة}} مشياً",
   "@walkMinutes": {
     "placeholders": {
@@ -989,14 +975,7 @@
     }
   },
   "fromGate": "البوابة الرئيسية",
-  "daysLeftShort": "{n, plural, =0{آخر يوم} one{باقي يوم} two{باقي يومان} few{باقي {n} أيام} many{باقي {n} يوماً} other{باقي {n} يوم}}",
-  "@daysLeftShort": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
+  "daysLeftShort": "{n, plural, =0{آخر يوم} one{بقي يوم} two{بقي يومان} few{بقيت {n} أيام} many{بقي {n} يوماً} other{بقي {n} يوم}}",
   "nextRequestIs": "الطلب التالي: {title}",
   "@nextRequestIs": {
     "placeholders": {
@@ -1004,5 +983,35 @@
         "type": "String"
       }
     }
-  }
+  },
+  "@wayTo": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "@daysLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@daysLeftShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "cameAndSeats": "حضروا، وعدد المقاعد {n}",
+  "@cameAndSeats": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pointsFromLast": "من آخر طلب وافقت عليه"
 }

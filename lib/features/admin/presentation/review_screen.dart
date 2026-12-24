@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/art/art.dart';
 import '../../../core/art/icons.dart';
@@ -9,6 +10,7 @@ import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/layout.dart';
 import '../../../core/widgets/ui.dart';
 import '../../auth/domain/auth.dart' show normalizeDigits;
+import '../../auth/presentation/providers.dart';
 import '../../events/domain/event.dart';
 import '../../events/presentation/event_labels.dart';
 import '../../events/presentation/providers.dart';
@@ -123,7 +125,9 @@ class EventReview extends ConsumerStatefulWidget {
 }
 
 class _EventReviewState extends ConsumerState<EventReview> {
-  static const _lastPoints = 'last-points';
+
+  /// One per admin: two people may share a phone.
+  late final _lastPoints = 'last-points:${ref.read(profileProvider).value?.id}';
   Event get e => widget.event;
 
   /// Starts at what this admin gave last time. Never guessed the first time.
@@ -131,6 +135,13 @@ class _EventReviewState extends ConsumerState<EventReview> {
   late bool _excused = e.excusesAbsence;
   bool _missing = false, _touched = false;
   final _pointsKey = GlobalKey();
+
+  /// The admin approves this link, so all of it can be read and opened.
+  Future<void> _openForm() async {
+    final l = context.l, uri = Uri.parse(e.registrationUrl!);
+    if (!await confirm(context, title: l.openSiteTitle, body: l.openSiteBody(ltr(uri.host)), yes: l.openSite)) return;
+    if (!await launchUrl(uri, mode: LaunchMode.externalApplication) && mounted) context.say(l.linkFailed);
+  }
 
   void _done(String message) {
     ref.invalidate(waitingEventsProvider);
@@ -167,9 +178,11 @@ class _EventReviewState extends ConsumerState<EventReview> {
           const SizedBox(height: 14),
           if (!pending) Align(alignment: AlignmentDirectional.centerStart, child: statusTag(l, e.status)),
           if (e.status == EventStatus.rejected && e.rejectionReason != null) Padding(padding: const EdgeInsets.only(top: Space.sm), child: Notice(l.rejectedBecause(e.rejectionReason!), tone: Tone.danger)),
-          FactLine(l.dateLabel, '${d.near(e.startsAt, now)}${context.comma}${d.range(e.startsAt, e.endsAt)}'),
+          FactLine(l.type, eventTypeLabel(l, e.type)),
+          if (e.faculty != null) FactLine(l.faculty, e.faculty!.name(lang)),
+          FactLine(l.dateLabel, '${d.nearFull(e.startsAt, now)}${context.comma}${d.range(e.startsAt, e.endsAt)}'),
           FactLine(l.place, place.isEmpty ? l.notSetYet : place),
-          FactLine(l.seatsWord, e.usesGoogleForm ? ltr(Uri.parse(e.registrationUrl!).host) : (e.capacity == null ? l.unlimited : '${e.capacity}')),
+          if (e.usesGoogleForm) LinkRow(icon: Icons.link_rounded, label: l.formLink, sub: ltr(e.registrationUrl!), trailing: Icon(Icons.open_in_new_rounded, color: context.colors.muted), onTap: _openForm) else FactLine(l.seatsWord, e.capacity == null ? l.unlimited : '${e.capacity}'),
           for (final c in placeClashes(e, others)) Padding(padding: const EdgeInsets.only(top: Space.sm), child: Notice(l.placeClash(c.title(lang), d.time(c.endsAt)), icon: Icons.warning_amber_rounded, tone: Tone.warning)),
           if (pending) ...[
             const SizedBox(height: Space.md),
@@ -178,6 +191,7 @@ class _EventReviewState extends ConsumerState<EventReview> {
               _missing = false;
               _touched = true;
             })),
+            if (!_touched && e.points == null && _points != null) Text(l.pointsFromLast, style: quiet),
             if (_missing) Semantics(liveRegion: true, child: Text(l.setPointsFirst, style: context.text.bodyMedium!.copyWith(color: context.colors.danger))),
             SwitchListTile(contentPadding: EdgeInsets.zero, title: Text(l.absenceExcused, style: context.text.titleMedium), value: _excused, onChanged: (v) => setState(() => _excused = v)),
           ],
@@ -299,17 +313,18 @@ class ExternalReview extends ConsumerWidget {
           ),
         ExternalStatus.published => BottomAction(
             child: Builder(builder: (context) {
-              final remove = BusyButton(label: l.removeListing, danger: true, onPressed: () async {
+              // Removing is never the loudest button.
+              final remove = BusyButton(label: l.removeListing, danger: true, outlined: true, onPressed: () async {
                 if (!await confirm(context, title: l.removeListingTitle, yes: l.removeListing, danger: true)) return;
                 await repo.remove(id);
                 done(l.listingRemoved);
               });
               return reports.isEmpty
                   ? remove
-                  : ButtonPair(first: BusyButton(label: l.keepListing, outlined: true, onPressed: () async {
+                  : ButtonPair(secondFlex: 2, first: remove, second: BusyButton(label: l.keepListing, onPressed: () async {
                       await repo.resolveReports(id);
                       done(l.reportClosed);
-                    }), second: remove);
+                    }));
             }),
           ),
         _ => null,

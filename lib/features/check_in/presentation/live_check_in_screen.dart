@@ -146,7 +146,7 @@ class _CountState extends State<_Count> {
       liveRegion: true, label: _spoken == null && n == null ? l.loading : said(_spoken ?? n!), excludeSemantics: true,
       child: Column(children: [
         Text(n == null ? '…' : '$n', key: const Key('count'), style: context.text.displayLarge),
-        Text(cap == null ? l.cameWord : '${l.cameWord} ${l.outOf(cap)}', style: context.text.bodyLarge!.copyWith(color: context.colors.muted)),
+        Text(cap == null ? l.cameWord : l.cameAndSeats(cap), style: context.text.bodyLarge!.copyWith(color: context.colors.muted)),
       ]),
     );
   }

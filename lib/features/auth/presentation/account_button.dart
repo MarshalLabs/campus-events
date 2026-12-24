@@ -30,18 +30,21 @@ class AccountButton extends ConsumerWidget {
     final unread = w.kind == WorkspaceKind.student ? 0 : ref.watch(unreadInboxProvider);
     return Semantics(
       button: true, label: [l.account, name, if (unread > 0) l.unreadCount(unread)].join(context.comma), excludeSemantics: true,
-      onTap: () => _open(context),
+      onTap: () => _open(context, ref),
       child: Tooltip(
         message: l.account, excludeFromSemantics: true,
         child: InkWell(
-          key: const Key('account'), onTap: () => _open(context), customBorder: RoundedRectangleBorder(borderRadius: archRadius(Sizes.touch, foot: Corner.sm)),
+          key: const Key('account'), onTap: () => _open(context, ref), customBorder: RoundedRectangleBorder(borderRadius: archRadius(Sizes.touch, foot: Corner.sm)),
           child: Badge(isLabelVisible: unread > 0, smallSize: 14, backgroundColor: context.colors.badge, child: LetterArch(name)),
         ),
       ),
     );
   }
 
-  void _open(BuildContext context) => showModalBottomSheet<void>(context: context, isScrollControlled: true, useSafeArea: true, useRootNavigator: true, builder: (_) => const _AccountSheet());
+  void _open(BuildContext context, WidgetRef ref) {
+    ref.invalidate(profileProvider); // A new role, such as club president, shows here without a restart.
+    showModalBottomSheet<void>(context: context, isScrollControlled: true, useSafeArea: true, useRootNavigator: true, builder: (_) => const _AccountSheet());
+  }
 }
 
 class _AccountSheet extends ConsumerWidget {

@@ -37,6 +37,8 @@ Back always returns to where the person came from. If the screen was opened from
 | S8 | Check in | Scan the code | Scan | Next up, S3 | Where it was opened |
 | S9 | Channel | Read updates | Open an attachment | S3, Inbox | S3 |
 | S10 | Absence form details | Fill in the paper form | Copy | S3 | S3 |
+| S12 | Directions | See the whole way, choose where to start | Start walking | Home, S3, S5 | Where it was opened |
+| S13 | Step by step | Follow one instruction while walking | Next | S12 | S12 |
 | S11 | Inbox | See what changed | Open an item | Tab | Home |
 
 ### Club
@@ -87,9 +89,9 @@ Counted from the screen the app opens on, to the end of the task.
 | Student: open the scanner when check-in is open | 1 (small icon) | 1 (main button) | 1 |
 | Student: see points | 2 | 2 | |
 | Club: open the check-in code on the day | 5 with the Profile tab | 1 | 1 |
-| Admin: decide on the first item | 5 | 3: open, Approve, confirm points | 3 or fewer |
+| Admin: decide on the first item | 5 | 2: set the points, Approve | 3 or fewer |
 
-"After" is the design. It is counted again on the finished app in step 9.
+Counted again on the finished app: all targets are met. The journey tests press the same buttons. If the admin approved something before, the points are already filled in and the decision takes 1 press.
 
 ## Links that must keep working
 Notifications point to these, so they stay: `/event/:id`, `/event/:id/channel`, `/event/:id/absence`, `/external/:id`, `/admin/event/:id`, `/admin/external/:id`, `/organizer/event/:id`, `/inbox`.

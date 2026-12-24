@@ -283,7 +283,7 @@ abstract class L10n {
   /// No description provided for @alwaysInInbox.
   ///
   /// In ar, this message translates to:
-  /// **'تصل تغييرات الوقت والمكان والإلغاء إلى صندوق الإشعارات دائماً.'**
+  /// **'تصل تغييرات الوقت والمكان والإلغاء إلى الوارد دائماً.'**
   String get alwaysInInbox;
 
   /// No description provided for @anyDate.
@@ -343,7 +343,7 @@ abstract class L10n {
   /// No description provided for @attended.
   ///
   /// In ar, this message translates to:
-  /// **'تم الحضور'**
+  /// **'حضر'**
   String get attended;
 
   /// No description provided for @attendedOf.
@@ -391,7 +391,7 @@ abstract class L10n {
   /// No description provided for @campusMap.
   ///
   /// In ar, this message translates to:
-  /// **'خريطة الجامعة'**
+  /// **'الخريطة'**
   String get campusMap;
 
   /// No description provided for @cancelEvent.
@@ -679,7 +679,7 @@ abstract class L10n {
   /// No description provided for @daysLeft.
   ///
   /// In ar, this message translates to:
-  /// **'{n, plural, =0{ينتهي التسجيل اليوم} one{باقي يوم واحد للتسجيل} two{باقي يومان للتسجيل} few{باقي {n} أيام للتسجيل} many{باقي {n} يوماً للتسجيل} other{باقي {n} يوم للتسجيل}}'**
+  /// **'{n, plural, =0{ينتهي التسجيل اليوم} one{بقي يوم واحد للتسجيل} two{بقي يومان للتسجيل} few{بقيت {n} أيام للتسجيل} many{بقي {n} يوماً للتسجيل} other{بقي {n} يوم للتسجيل}}'**
   String daysLeft(int n);
 
   /// No description provided for @deadline.
@@ -1309,7 +1309,7 @@ abstract class L10n {
   /// No description provided for @formSubmitted.
   ///
   /// In ar, this message translates to:
-  /// **'سُلّم النموذج'**
+  /// **'سلّمتُ النموذج'**
   String get formSubmitted;
 
   /// No description provided for @formSubmittedNote.
@@ -1597,7 +1597,7 @@ abstract class L10n {
   /// No description provided for @markSubmitted.
   ///
   /// In ar, this message translates to:
-  /// **'سُلّم النموذج الورقي'**
+  /// **'تأكيد تسليم النموذج'**
   String get markSubmitted;
 
   /// No description provided for @message.
@@ -2215,7 +2215,7 @@ abstract class L10n {
   /// No description provided for @register.
   ///
   /// In ar, this message translates to:
-  /// **'التسجيل في الفعالية'**
+  /// **'سجّل في الفعالية'**
   String get register;
 
   /// No description provided for @registered.
@@ -3085,7 +3085,7 @@ abstract class L10n {
   /// No description provided for @themeSystem.
   ///
   /// In ar, this message translates to:
-  /// **'مثل الهاتف'**
+  /// **'حسب إعدادات الهاتف'**
   String get themeSystem;
 
   /// No description provided for @themeLight.
@@ -3763,7 +3763,7 @@ abstract class L10n {
   /// No description provided for @daysLeftShort.
   ///
   /// In ar, this message translates to:
-  /// **'{n, plural, =0{آخر يوم} one{باقي يوم} two{باقي يومان} few{باقي {n} أيام} many{باقي {n} يوماً} other{باقي {n} يوم}}'**
+  /// **'{n, plural, =0{آخر يوم} one{بقي يوم} two{بقي يومان} few{بقيت {n} أيام} many{بقي {n} يوماً} other{بقي {n} يوم}}'**
   String daysLeftShort(int n);
 
   /// No description provided for @nextRequestIs.
@@ -3771,6 +3771,18 @@ abstract class L10n {
   /// In ar, this message translates to:
   /// **'الطلب التالي: {title}'**
   String nextRequestIs(String title);
+
+  /// No description provided for @cameAndSeats.
+  ///
+  /// In ar, this message translates to:
+  /// **'حضروا، وعدد المقاعد {n}'**
+  String cameAndSeats(int n);
+
+  /// No description provided for @pointsFromLast.
+  ///
+  /// In ar, this message translates to:
+  /// **'من آخر طلب وافقت عليه'**
+  String get pointsFromLast;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

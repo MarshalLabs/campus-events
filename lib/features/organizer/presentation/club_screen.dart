@@ -30,7 +30,7 @@ class ClubScreen extends ConsumerWidget {
               if (club == null) return EmptyState(icon: Icons.groups_outlined, title: l.notAvailable);
               return ListView(padding: const EdgeInsets.fromLTRB(Space.edge, 0, Space.edge, Space.huge), children: [
                 Row(children: [
-                  LetterArch(club.name(context.lang), size: 88, image: club.logoUrl),
+                  LetterArch.square(club.name(context.lang), size: 88, image: club.logoUrl),
                   const SizedBox(width: Space.lg),
                   Expanded(child: Semantics(header: true, headingLevel: 1, container: true, child: Text(club.name(context.lang), style: context.text.headlineMedium))),
                 ]),
@@ -48,6 +48,17 @@ class ClubScreen extends ConsumerWidget {
       ]),
     );
   }
+}
+
+/// Uploads a new logo and returns its address, or null when nothing was chosen.
+Future<String?> pickClubLogo(BuildContext context, WidgetRef ref, String clubId) async {
+  final repo = ref.read(organizerRepositoryProvider), f = await ref.read(filePickerProvider)();
+  if (f == null || !context.mounted) return null;
+  if (!f.isImage || f.size > 2 * 1024 * 1024) {
+    context.say(f.isImage ? context.l.logoTooBig : context.l.imageTypes);
+    return null;
+  }
+  return repo.uploadImage(clubId, await f.read(), f.mime!);
 }
 
 class _ClubSheet extends ConsumerStatefulWidget {
@@ -68,12 +79,8 @@ class _ClubSheetState extends ConsumerState<_ClubSheet> {
   }
 
   Future<void> _pickLogo() async {
-    final f = await ref.read(filePickerProvider)();
-    if (f == null || !mounted) return;
-    if (!f.isImage) return context.say(context.l.imageTypes);
-    if (f.size > 2 * 1024 * 1024) return context.say(context.l.logoTooBig);
-    final url = await ref.read(organizerRepositoryProvider).uploadImage(widget.club.id, await f.read(), f.mime!);
-    if (mounted) setState(() => _logo = url);
+    final url = await pickClubLogo(context, ref, widget.club.id);
+    if (url != null && mounted) setState(() => _logo = url);
   }
 
   @override
@@ -85,7 +92,7 @@ class _ClubSheetState extends ConsumerState<_ClubSheet> {
         Semantics(header: true, headingLevel: 1, container: true, child: Text(l.editClub, style: context.text.titleLarge)),
         const SizedBox(height: Space.md),
         Row(children: [
-          LetterArch(widget.club.name(context.lang), size: 64, image: _logo),
+          LetterArch.square(widget.club.name(context.lang), size: 64, image: _logo),
           const SizedBox(width: Space.md),
           Expanded(child: BusyButton(label: l.changeLogo, outlined: true, onPressed: _pickLogo)),
         ]),

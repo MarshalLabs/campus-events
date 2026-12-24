@@ -12,6 +12,8 @@ import '../../auth/presentation/account_button.dart';
 import '../../auth/presentation/providers.dart';
 import '../../events/domain/event.dart';
 import '../../events/presentation/providers.dart';
+import '../../organizer/presentation/club_screen.dart' show pickClubLogo;
+import '../../organizer/presentation/providers.dart';
 import '../domain/admin.dart';
 import 'providers.dart';
 
@@ -37,7 +39,7 @@ class ClubsAdminScreen extends ConsumerWidget {
               if (list.isEmpty) EmptyState(icon: Icons.groups_outlined, title: l.noClubs),
               for (final c in list)
                 ExpansionTile(
-                      shape: const Border(), tilePadding: const EdgeInsets.symmetric(vertical: Space.xs), leading: LetterArch(c.name(context.lang), size: 56, image: c.logoUrl), title: Text(c.name(context.lang), style: context.text.titleMedium),
+                      shape: const Border(), tilePadding: const EdgeInsets.symmetric(vertical: Space.xs), leading: LetterArch.square(c.name(context.lang), size: 56, image: c.logoUrl), title: Text(c.name(context.lang), style: context.text.titleMedium),
                       subtitle: Text([faculties.where((f) => f.id == c.facultyId).firstOrNull?.name(context.lang) ?? l.universityWide, if (!c.isActive) l.inactive].join(context.comma)),
                       childrenPadding: const EdgeInsets.only(bottom: Space.lg),
                       children: [
@@ -116,12 +118,16 @@ class _ClubSheet extends ConsumerStatefulWidget {
 class _ClubSheetState extends ConsumerState<_ClubSheet> {
   final _key = GlobalKey<FormState>();
   late final _ar = TextEditingController(text: widget.club?.nameAr), _en = TextEditingController(text: widget.club?.nameEn);
+  late final _about = TextEditingController(text: widget.club?.description), _contact = TextEditingController(text: widget.club?.contact);
+  late String? _logo = widget.club?.logoUrl;
   late String? _faculty = widget.club?.facultyId;
   late bool _active = widget.club?.isActive ?? true;
   @override
   void dispose() {
     _ar.dispose();
     _en.dispose();
+    _about.dispose();
+    _contact.dispose();
     super.dispose();
   }
 
@@ -140,12 +146,29 @@ class _ClubSheetState extends ConsumerState<_ClubSheet> {
           FormText(controller: _ar, label: l.nameAr, max: 120),
           FormText(controller: _en, label: l.nameEn, max: 120),
           FormChoice<String>(label: l.faculty, required: !p.isSuperAdmin, value: _faculty, items: [for (final f in faculties) (f.id, f.name(context.lang))], onChanged: canChoose ? (v) => _faculty = v : null),
+          // A new club gets these after it is saved, here or from its president.
+          if (widget.club case final club?) ...[
+            FormText(controller: _about, label: l.aboutClub, required: false, lines: 3, max: 1000),
+            FormText(controller: _contact, label: l.contact, help: l.contactHelp, required: false, max: 200),
+            const SizedBox(height: Space.lg),
+            Row(children: [
+              LetterArch.square(club.name(context.lang), size: 64, image: _logo),
+              const SizedBox(width: Space.md),
+              Expanded(child: BusyButton(label: l.changeLogo, outlined: true, onPressed: () async {
+                final url = await pickClubLogo(context, ref, club.id);
+                if (url != null && mounted) setState(() => _logo = url);
+              })),
+            ]),
+          ],
           SwitchListTile(contentPadding: EdgeInsets.zero, title: Text(l.activeClub), subtitle: Text(l.activeClubHelp), value: _active, onChanged: (v) => setState(() => _active = v)),
           const SizedBox(height: Space.lg),
           BusyButton(
             label: l.save,
             onPressed: () async {
               if (!_key.currentState!.validate()) return;
+              final details = ref.read(organizerRepositoryProvider), club = widget.club;
+              if (club != null) await details.saveClub(club.id, description: _about.text.trim(), contact: _contact.text.trim(), logoUrl: _logo);
+              if (!context.mounted) return;
               await ref.read(adminRepositoryProvider).saveClub(id: widget.club?.id, nameAr: _ar.text.trim(), nameEn: _en.text.trim(), facultyId: _faculty, isActive: _active);
               ref.invalidate(clubsProvider);
               if (context.mounted) Navigator.pop(context);

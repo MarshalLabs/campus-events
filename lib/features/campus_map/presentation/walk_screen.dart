@@ -66,7 +66,9 @@ class _WalkScreenState extends ConsumerState<WalkScreen> {
       );
     }
 
-    final i = _i.clamp(0, steps.length - 1), s = steps[i], isLast = i == steps.length - 1, e = to.event, now = ref.watch(clockProvider);
+    final i = _i.clamp(0, steps.length - 1), s = steps[i], isLast = i == steps.length - 1,
+        // The route ends at the building, so the last step also says how to reach the hall.
+        hall = isLast && routes!.value!.toBuilding ? p!.steps(lang) : const <String>[], e = to.event, now = ref.watch(clockProvider);
     final mine = e == null ? null : ref.watch(myEventsProvider).value?.where((m) => m.event.id == e.id).firstOrNull;
     final joined = mine?.status == RegistrationStatus.registered;
     final canCheckIn = e != null && !(mine?.attended ?? false) && e.checkInIsOpen(now) && (joined || e.allowsWalkIns);
@@ -97,7 +99,7 @@ class _WalkScreenState extends ConsumerState<WalkScreen> {
             ),
             Expanded(
               child: LayoutBuilder(builder: (context, box) {
-                final height = (box.maxHeight - 236).clamp(170.0, 396.0), width = height * 322 / 396;
+                final height = context.largeText ? 170.0 : (box.maxHeight - 236).clamp(170.0, 396.0), width = height * 322 / 396;
                 return SingleChildScrollView(
                   key: ValueKey(i), padding: const EdgeInsets.symmetric(horizontal: 28),
                   child: Column(children: [
@@ -106,16 +108,17 @@ class _WalkScreenState extends ConsumerState<WalkScreen> {
                     // Read out once when the step changes.
                     Semantics(
                       header: true, headingLevel: 1, liveRegion: true, container: true, excludeSemantics: true,
-                      label: [l.stepOf(i + 1, steps.length), s.title(lang), s.text(lang), s.landmark(lang) ?? ''].where((t) => t.isNotEmpty).join('. '),
+                      label: [l.stepOf(i + 1, steps.length), s.title(lang), s.text(lang), s.landmark(lang) ?? '', ...hall].where((t) => t.isNotEmpty).join('. '),
                       child: ExcludeSemantics(
                         child: Column(children: [
                           Text(s.title(lang), style: context.text.displaySmall!.copyWith(fontSize: 30, color: AppColors.onNight), textAlign: TextAlign.center),
                           if (s.text(lang).isNotEmpty) Padding(padding: const EdgeInsets.only(top: Space.sm), child: Text(s.text(lang), style: context.text.bodyLarge!.copyWith(fontSize: 18, color: AppColors.onNight), textAlign: TextAlign.center)),
                           if (s.landmark(lang)?.isNotEmpty ?? false) Padding(padding: const EdgeInsets.only(top: Space.md), child: Text(s.landmark(lang)!, style: context.text.bodyLarge!.copyWith(color: AppColors.onNightMuted), textAlign: TextAlign.center)),
+                          for (final h in hall) Padding(padding: const EdgeInsets.only(top: Space.sm), child: Text(h, style: context.text.bodyLarge!.copyWith(fontSize: 18, color: AppColors.onNight), textAlign: TextAlign.center)),
                         ]),
                       ),
                     ),
-                    TextButton(onPressed: lost, style: TextButton.styleFrom(foregroundColor: AppColors.onNight, textStyle: context.text.bodyMedium!.copyWith(decoration: TextDecoration.underline)), child: Text(l.cantFind)),
+                    TextButton(onPressed: lost, style: TextButton.styleFrom(foregroundColor: AppColors.onNight, textStyle: context.text.bodyMedium!.copyWith(decoration: TextDecoration.underline, decorationColor: AppColors.onNight)), child: Text(l.cantFind)),
                   ]),
                 );
               }),

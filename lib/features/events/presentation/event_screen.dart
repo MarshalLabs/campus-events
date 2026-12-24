@@ -64,9 +64,9 @@ class _EventScreenState extends ConsumerState<EventScreen> with WidgetsBindingOb
   }
 
   Future<void> _register({bool external = false}) async {
-    final e = ref.read(eventProvider(widget.id)).value!;
+    final e = ref.read(eventProvider(widget.id)).value!, box = ProviderScope.containerOf(context, listen: false);
     final result = await ref.read(registrationRepositoryProvider).register(e.id, external: external);
-    refreshEvent(ref, e.id);
+    refreshEventIn(box, e.id);
     if (mounted) await showConfirmation(context, e, result);
   }
 
@@ -80,9 +80,11 @@ class _EventScreenState extends ConsumerState<EventScreen> with WidgetsBindingOb
   Future<void> _cancel(Event e, bool waitlisted) async {
     final l = context.l;
     if (!await confirm(context, title: waitlisted ? l.leaveWaitlistTitle : l.cancelRegistrationTitle, body: waitlisted ? null : (e.usesGoogleForm ? l.cancelFormBody : l.cancelRegistrationBody), yes: waitlisted ? l.leaveWaitlist : l.cancelRegistration, danger: true)) return;
+    if (!mounted) return;
+    final box = ProviderScope.containerOf(context, listen: false);
     await ref.read(registrationRepositoryProvider).cancel(e.id);
-    refreshEvent(ref, e.id);
-    ref.invalidate(unreadProvider);
+    refreshEventIn(box, e.id);
+    box.invalidate(unreadProvider);
     if (mounted) context.say(waitlisted ? l.leftWaitlist : l.registrationCancelled);
   }
 
@@ -105,16 +107,13 @@ class _EventScreenState extends ConsumerState<EventScreen> with WidgetsBindingOb
   }
 
   Widget? _action(Event e, EventAction a) {
-    final l = context.l, left = e.seatsLeft;
-    final facts = Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-      Text(e.points == null ? l.pointsNotSet : l.pointsCount(e.points!), style: context.text.titleLarge),
-      if (left != null) Text(l.seatsLeft(left), style: context.text.bodySmall!.copyWith(color: context.colors.muted)),
-    ]);
+    // With large text these move into the page, so the button does not cover the event.
+    final l = context.l, large = context.largeText, facts = large ? null : _PointsAndSeats(e);
     const key = Key('main-action');
     return switch (a) {
       EventAction.register => BottomAction(beside: facts, child: BusyButton(key: key, label: l.register, onPressed: _register)),
-      EventAction.joinWaitlist => BottomAction(note: l.waitlistNote, beside: facts, child: BusyButton(key: key, label: l.joinWaitlist, onPressed: _register)),
-      EventAction.openForm => BottomAction(note: l.googleFormNote, child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      EventAction.joinWaitlist => BottomAction(note: large ? null : l.waitlistNote, beside: facts, child: BusyButton(key: key, label: l.joinWaitlist, onPressed: _register)),
+      EventAction.openForm => BottomAction(note: large ? null : l.googleFormNote, child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           BusyButton(key: key, label: l.register, icon: Icons.open_in_new_rounded, onPressed: () => _openForm(e)),
           // Stays here, so "Not yet" or a closed app is never a dead end.
           TextButton(onPressed: _askIfFinished, child: Text(l.formSent)),
@@ -141,13 +140,20 @@ class _Details extends ConsumerWidget {
     final joined = mine?.status == RegistrationStatus.registered || (mine?.attended ?? false), waiting = mine?.status == RegistrationStatus.waitlisted;
     final unread = ref.watch(unreadProvider).value?[e.id] ?? 0, runs = ref.watch(profileProvider).value;
     final canRun = runs != null && (runs.leads(e.club.id) || runs.canManage(e.club.facultyId));
+    final action = eventAction(e, registration: mine?.status, attended: mine?.attended ?? false, now: now);
+    final hasButton = (runs?.isStudent ?? true) && e.status != EventStatus.draft && e.status != EventStatus.pending && e.status != EventStatus.rejected;
+    // Points sit beside these buttons. Everywhere else they are in the page.
+    final besideButton = hasButton && const {EventAction.register, EventAction.joinWaitlist, EventAction.getDirections, EventAction.checkIn}.contains(action);
     return EventPage(
       event: e, status: markTag(l, eventMark(e, registration: mine?.status, attended: mine?.attended ?? false, now: now)),
       onRefresh: () async {
         refreshEvent(ref, e.id);
         await ref.read(eventProvider(e.id).future);
       },
-      onDirections: e.point == null ? null : () => context.push('/event/${e.id}/directions'),
+      showPoints: !besideButton,
+      note: switch (action) { EventAction.joinWaitlist => l.waitlistNote, EventAction.openForm => l.googleFormNote, _ => null },
+      // The main button already leads there.
+      onDirections: e.point == null || action == EventAction.getDirections ? null : () => context.push('/event/${e.id}/directions'),
       links: [
         if (joined || canRun) LinkRow(icon: Icons.campaign_outlined, label: l.channel, sub: unread > 0 ? l.unreadCount(unread) : null, onTap: () => context.push('/event/${e.id}/channel')),
         if (e.excusesAbsence && mine?.status == RegistrationStatus.registered) LinkRow(icon: Icons.description_outlined, label: l.absenceDetails, onTap: () => context.push('/event/${e.id}/absence')),
@@ -160,12 +166,29 @@ class _Details extends ConsumerWidget {
   }
 }
 
+class _PointsAndSeats extends StatelessWidget {
+  const _PointsAndSeats(this.e, {this.seats = true});
+  final Event e;
+  final bool seats;
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l, left = e.seatsLeft;
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+      Text(e.points == null ? l.pointsNotSet : l.pointsCount(e.points!), style: context.text.titleLarge),
+      if (seats && left != null) Text(l.seatsLeft(left), style: context.text.bodySmall!.copyWith(color: context.colors.muted)),
+    ]);
+  }
+}
+
 /// What everyone sees about an event. The preview before sending uses the same page.
 class EventPage extends ConsumerWidget {
-  const EventPage({super.key, required this.event, this.status, this.onRefresh, this.onDirections, this.links = const [], this.preview = false});
+  const EventPage({super.key, required this.event, this.status, this.onRefresh, this.onDirections, this.links = const [], this.preview = false, this.showPoints = false, this.note});
   final Event event;
   final Widget? status;
-  final bool preview;
+
+  /// What to know before pressing the main button. Shown here only with large text.
+  final String? note;
+  final bool preview, showPoints;
   final Future<void> Function()? onRefresh;
   final VoidCallback? onDirections;
   final List<Widget> links;
@@ -177,7 +200,7 @@ class EventPage extends ConsumerWidget {
     final place = e.booth?.name ?? e.place?.name(lang), near = e.booth != null ? e.place?.name(lang) : [e.place?.parent?.name(lang), if (e.place?.floor != null) l.floor(e.place!.floor!)].nonNulls.join(context.comma);
     // Today needs no date. Another day says its date under it, and an event over several days says when it ends.
     final today = Dates.sameDay(e.startsAt, now), lastDay = Dates.sameDay(e.startsAt, e.endsAt) ? '' : '${d.dayMonth(e.endsAt)}${context.comma}';
-    final when = '${today ? l.today : d.weekday(e.startsAt)}${context.comma}${d.time(e.startsAt)}', ends = '${today ? '' : '${d.dayMonth(e.startsAt)}${context.comma}'}${l.endsAtTime('$lastDay${d.time(e.endsAt)}')}';
+    final when = '${today ? l.today : d.weekday(e.startsAt)}${context.comma}${d.time(e.startsAt)}', ends = '${today ? '' : '${d.dayMonth(e.startsAt)}${context.comma}'}${today ? l.endsAtTime('$lastDay${d.time(e.endsAt)}') : l.untilTime('$lastDay${d.time(e.endsAt)}')}';
     final facts = [fact(when, ends), if (place != null) fact(place, near ?? '')];
     return SceneSheet(
       scene: EventScene(e.type, cover: e.coverUrl), height: preview ? 220 : 330, onRefresh: onRefresh,
@@ -185,9 +208,11 @@ class EventPage extends ConsumerWidget {
         if (status != null) Padding(padding: const EdgeInsets.only(bottom: Space.sm), child: Align(alignment: AlignmentDirectional.centerStart, child: status)),
         Semantics(header: true, headingLevel: 1, container: true, child: Text(e.title(lang), style: context.text.displaySmall)),
         const SizedBox(height: Space.xs),
-        Text([e.club.name(lang), ?e.faculty?.name(lang)].join(context.comma), style: quiet),
+        Text([e.club.name(lang), ?e.faculty?.name(lang), eventTypeLabel(l, e.type)].join(context.comma), style: quiet),
         const SizedBox(height: 14),
         if (context.largeText) for (final f in facts) Padding(padding: const EdgeInsets.only(bottom: Space.md), child: f) else Row(crossAxisAlignment: CrossAxisAlignment.start, children: [for (final (i, f) in facts.indexed) ...[if (i > 0) const SizedBox(width: Space.lg), Expanded(child: f)]]),
+        if (showPoints || context.largeText) Padding(padding: EdgeInsets.only(top: context.largeText ? 0 : 14), child: _PointsAndSeats(e, seats: !e.hasEnded(now) && e.status != EventStatus.cancelled)),
+        if (context.largeText) ...[if (note != null) Padding(padding: const EdgeInsets.only(top: Space.xs), child: Text(note!, style: quiet))],
         if (onDirections != null) Padding(padding: const EdgeInsets.only(top: 14), child: _WayThere(e, onDirections!)),
         if (e.description(lang).isNotEmpty) Padding(padding: const EdgeInsets.only(top: 14), child: UserText(e.description(lang), style: context.text.bodyLarge)),
         const SizedBox(height: Space.md),

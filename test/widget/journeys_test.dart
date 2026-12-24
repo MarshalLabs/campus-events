@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:campus_events/core/error/failure.dart';
@@ -157,9 +158,9 @@ void main() {
     expect(labels, [...labels]..sort());
     await a.tap(find.byTooltip('Copy Date'));
     expect(find.text('Copied'), findsOneWidget);
-    await a.tap(find.widgetWithText(FilledButton, 'Submitted on paper'));
-    expect(find.text('Undo submitted'), findsOneWidget);
-    await a.tap('Undo submitted');
+    await a.tap(find.widgetWithText(FilledButton, 'Mark as handed in'));
+    expect(find.text('Undo handed in'), findsOneWidget);
+    await a.tap('Undo handed in');
     expect(find.text('Not handed in'), findsWidgets);
   });
 
@@ -504,7 +505,7 @@ void main() {
 
   testWidgets('admin: a decision takes 2 taps after the first time, then the next request appears', (t) async {
     final w = World(me: facultyAdmin)..external = []..events = [event('one', status: EventStatus.pending, points: null), event('two', en: 'Second workshop', starts: at(9), status: EventStatus.pending, points: null)];
-    final a = await startApp(t, lang: en, world: w, prefs: {'last-points': 5});
+    final a = await startApp(t, lang: en, world: w, prefs: {'last-points:u3': 5});
     expect(find.text('Git basics workshop'), findsOneWidget);
     expect(find.bySemanticsLabel('Request 1 of 2'), findsOneWidget);
     expect(find.textContaining('until'), findsNothing);
@@ -529,5 +530,150 @@ void main() {
     addTearDown(t.view.resetViewInsets);
     await a.settle();
     expect(t.getBottomLeft(find.byType(BusyButton)).dy, lessThan(850 - 330));
+  });
+
+  testWidgets('organizer: a wrong seat number on another step is never saved as "no limit"', (t) async {
+    final a = await startApp(t, lang: en, world: World(me: president));
+    await a.push('/organizer/event/today/edit');
+    await a.tap(find.widgetWithText(ChoiceChip, 'Registration'));
+    await a.type('Seats (optional)', '1,000');
+    await a.tap(find.byType(ChoiceChip).first);
+    await a.tap('Save changes');
+    expect(a.world.calls.where((c) => c.startsWith('save')), isEmpty);
+    expect(find.widgetWithText(TextFormField, '1,000'), findsOneWidget, reason: 'the step with the mistake opens');
+    expect(find.text('Enter a valid number'), findsOneWidget);
+    await a.type('Seats (optional)', '40');
+    await a.tap(find.byType(ChoiceChip).first);
+    await a.tap('Save changes');
+    expect(a.organizer.draft!.capacity, 40);
+  });
+
+  testWidgets('organizer: a booth without a pin on another step does not reach the preview', (t) async {
+    final a = await startApp(t, lang: en, world: World(me: president));
+    a.world.events = [event('d1', status: EventStatus.draft, points: null), ...a.world.events];
+    await a.push('/organizer/event/d1/edit');
+    await a.tap(find.byType(ChoiceChip).at(1));
+    await a.tap(find.byType(SwitchListTile));
+    await a.tap(find.byType(ChoiceChip).first);
+    t.widget<ChoiceChip>(find.byType(ChoiceChip).at(2)).onSelected!(true);
+    await a.settle();
+    await a.tap(const Key('continue'));
+    expect(t.takeException(), isNull);
+    expect(find.text('Send for approval'), findsNothing);
+  });
+
+  testWidgets('organizer: when sending fails, the phone copy keeps its draft', (t) async {
+    final a = await startApp(t, lang: en, world: World(me: president)..submitFails = true, prefs: {
+      'event-draft:u2:c1': jsonEncode({'titleAr': 'ورشة', 'titleEn': 'Kept workshop', 'type': 'workshop', 'starts': at(30).toIso8601String(), 'ends': at(32).toIso8601String(), 'place': 'p2'}),
+    });
+    await a.push('/organizer/new?club=c1');
+    for (var i = 0; i < 3; i++) {
+      await a.tap(const Key('continue'));
+    }
+    await a.tap('Send for approval');
+    final prefs = a.box.read(prefsProvider);
+    expect(jsonDecode(prefs.getString('event-draft:u2:c1')!)['id'], 'new');
+    a.world.submitFails = false;
+    await a.tap('Send for approval');
+    expect(a.world.calls.where((c) => c.startsWith('save')), ['save new', 'save new']);
+    expect(prefs.getString('event-draft:u2:c1'), isNull);
+  });
+
+  testWidgets('admin: a more urgent request does not change the page on screen', (t) async {
+    final w = World(me: facultyAdmin)..external = []..events = [event('one', status: EventStatus.pending, points: null)];
+    final a = await startApp(t, lang: en, world: w);
+    w.events = [event('urgent', en: 'Urgent talk', starts: at(1), status: EventStatus.pending, points: null), ...w.events];
+    a.box.invalidate(waitingEventsProvider);
+    await a.settle();
+    expect(find.bySemanticsLabel('Request 2 of 2'), findsOneWidget);
+    expect(find.text('Git basics workshop'), findsOneWidget);
+    expect(find.text('Urgent talk'), findsNothing);
+  });
+
+  testWidgets('admin: the last decision is still confirmed, and points belong to one admin', (t) async {
+    final w = World(me: facultyAdmin)..external = []..events = [event('one', status: EventStatus.pending, points: null)];
+    final a = await startApp(t, lang: en, world: w, prefs: {'last-points:u4': 10});
+    expect(find.text('From your last approval'), findsNothing);
+    await a.tap(find.byTooltip('More points'));
+    final waiting = w.events;
+    w.events = [];
+    await a.tap(const Key('approve'));
+    expect(w.calls, ['approve ${waiting.single.id} 1 false']);
+    expect(find.text('Nothing is waiting'), findsOneWidget);
+    expect(find.text('Event published'), findsOneWidget);
+  });
+
+  testWidgets('faculty admin can still change what a club says about itself', (t) async {
+    final a = await startApp(t, lang: en, world: World(me: facultyAdmin));
+    await a.go('/admin/clubs');
+    await a.tap('Software Engineering Club');
+    await a.tap('Edit club');
+    await a.type('About the club (optional)', 'We build things');
+    await a.tap('Save');
+    expect(a.world.calls, ['club We build things', 'save club Software Engineering Club f1']);
+  });
+
+  testWidgets('directions: a route to the building goes on with how to find the hall', (t) async {
+    final a = await startApp(t, lang: en, world: World()..hallHasRoute = false);
+    await a.push('/place/p2/directions');
+    expect(find.text('Go up the stairs'), findsOneWidget);
+    await a.tap('The hall is on the left.');
+    expect(find.text('Go up to the second floor.'), findsOneWidget);
+    await a.push('/place/p2/directions/walk?from=gate');
+    expect(find.text('Go up to the second floor.'), findsNothing);
+    await a.tap(const Key('next-step'));
+    await a.tap(const Key('next-step'));
+    expect(find.text('Go up to the second floor.'), findsOneWidget);
+  });
+
+  testWidgets('scan: going back before the server answers still updates the app', (t) async {
+    final w = World()..scanGate = Completer<void>();
+    final a = await startApp(t, lang: en, world: w);
+    await a.go('/my?show=attended');
+    expect(find.byKey(const Key('points')), findsNothing);
+    await a.push('/scan');
+    a.camera!('good');
+    await t.pump();
+    await t.binding.handlePopRoute();
+    await a.settle();
+    w.scanGate!.complete();
+    await a.settle();
+    expect(find.text('Graduation projects fair'), findsOneWidget);
+  });
+
+  testWidgets('My Events: "Show My Events" opens Attended again after leaving it', (t) async {
+    final a = await startApp(t, lang: en, world: World()..attend('now'));
+    await a.go('/my?show=attended');
+    expect(find.byKey(const Key('points')), findsOneWidget);
+    await a.tap('Upcoming');
+    expect(find.byKey(const Key('points')), findsNothing);
+    await a.go('/my?show=attended');
+    expect(find.byKey(const Key('points')), findsOneWidget);
+  });
+
+  testWidgets('points are shown when no button has them: Google Form, attended, staff', (t) async {
+    final a = await startApp(t, lang: en, world: World()..attend('now'));
+    await a.push('/event/form');
+    expect(find.text('10 points'), findsOneWidget);
+    await a.push('/event/now');
+    expect(find.text('5 points'), findsOneWidget);
+    await a.push('/event/today');
+    expect(find.text('5 points'), findsOneWidget, reason: 'once, beside the button');
+  });
+
+  testWidgets('deleting the account also removes drafts from the phone', (t) async {
+    final a = await startApp(t, lang: en, prefs: {'event-draft:u1:c1': '{"titleEn":"Mine"}'});
+    final prefs = a.box.read(prefsProvider);
+    await a.push('/settings');
+    await a.tap('Delete account');
+    await a.tap(find.descendant(of: find.byType(AlertDialog), matching: find.text('Delete account')));
+    expect(prefs.getString('event-draft:u1:c1'), isNull);
+  });
+
+  testWidgets('a long choice is never cut at 200% text', (t) async {
+    await startApp(t, textScale: 2).then((a) => a.push('/edit-details'));
+    final box = t.getRect(find.byKey(const Key('faculty'))), text = t.getRect(find.descendant(of: find.byKey(const Key('faculty')), matching: find.text(itFaculty.nameAr)).first);
+    expect(text.height, greaterThan(60), reason: 'it wraps');
+    expect(box.top <= text.top && text.bottom <= box.bottom, isTrue, reason: '$text in $box');
   });
 }

@@ -75,12 +75,12 @@ class _EventFormState extends ConsumerState<EventForm> {
   late bool _hasBooth = e == null ? _kept['hasBooth'] ?? false : e!.booth != null, _form = e == null ? _kept['form'] ?? false : e!.usesGoogleForm;
   late bool _walkIns = e == null ? _kept['walkIns'] ?? false : e!.allowsWalkIns, _distance = e == null ? _kept['distance'] ?? false : e!.checkInRadius != null;
   late bool _restored = _kept.isNotEmpty;
-  bool _tried = false;
+  bool _tried = false, _sent = false, _needsFaculty = false;
   int _step = 0;
   Timer? _timer;
 
   /// Set after the first save, so a second try updates the same draft.
-  late String? _id = e?.id;
+  late String? _id = e?.id ?? _kept['id'];
 
   /// After approval only time, place, description, cover and seats can change.
   bool get _published => e?.status == EventStatus.published;
@@ -98,13 +98,14 @@ class _EventFormState extends ConsumerState<EventForm> {
   }
 
   void _keep() {
-    if (e != null || _id != null) return;
+    if (e != null || _sent) return;
     _timer?.cancel();
     _timer = Timer(const Duration(milliseconds: 400), _write);
   }
 
   void _write() {
     final v = {
+      'id': ?_id,
       for (final c in _c.entries) if (c.value.text.isNotEmpty) c.key: c.value.text,
       'type': ?_type?.name, 'starts': ?_starts?.toIso8601String(), 'ends': ?_ends?.toIso8601String(), 'place': ?_place, 'faculty': ?_faculty, 'cover': ?_cover,
       if (_pin != null) ...{'lat': _pin!.latitude, 'lng': _pin!.longitude}, if (_hasBooth) 'hasBooth': true, if (_form) 'form': true, if (_walkIns) 'walkIns': true, if (_distance) 'distance': true,
@@ -129,6 +130,7 @@ class _EventFormState extends ConsumerState<EventForm> {
       _starts = _ends = _place = _faculty = _cover = _pin = null;
       _hasBooth = _form = _walkIns = _distance = _restored = _tried = false;
       _step = 0;
+      _id = null;
     });
   }
 
@@ -172,20 +174,57 @@ class _EventFormState extends ConsumerState<EventForm> {
     return false;
   }
 
+  /// The first step with a mistake. It reads the data, because only the step on
+  /// screen has a form: a wrong number left on another step must never be saved
+  /// as "no limit".
+  int? _firstBad() {
+    final radius = _int('radius'), url = _v('url');
+    if (!_published && (_v('titleAr').isEmpty || _v('titleEn').isEmpty || _type == null)) return 0;
+    if (_starts == null || _ends == null || !_ends!.isAfter(_starts!)) return 1;
+    if (_hasBooth ? _pin == null || _v('booth').isEmpty : !widget.places.any((p) => p.id == _place)) return 1;
+    if (!_form && _v('capacity').isNotEmpty && (_int('capacity') ?? 0) < 1) return 2;
+    if (_published) return null; // The rest is locked.
+    if (_form && (url.isEmpty || httpsError(context, url) != null)) return 2;
+    if (_distance && (radius == null || radius < 30 || radius > 2000)) return 2;
+    return _needsFaculty && _faculty == null ? 2 : null;
+  }
+
+  /// True when every step is right. If not, opens the first one that is not.
+  bool _ready() {
+    if (!_check()) return false;
+    final bad = _firstBad();
+    if (bad == null) return true;
+    _show(bad, tried: true);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _keys[bad].currentState?.validate());
+    context.say(context.l.checkForm);
+    return false;
+  }
+
   void _open(int step) {
-    if (step > _step && !_check()) return;
+    if (step > _step && !(step == _preview ? _ready() : _check())) return;
+    _show(step);
+  }
+
+  void _show(int step, {bool tried = false}) {
     FocusScope.of(context).unfocus();
     setState(() {
       _step = step;
-      _tried = false;
+      _tried = tried;
     });
     if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
   Future<void> _save({required bool submit}) async {
     final l = context.l;
-    if (!_check()) return;
-    final repo = ref.read(organizerRepositoryProvider);
+    if (!_ready()) return;
+    // The leader may leave before the server answers, so nothing below needs this screen.
+    final repo = ref.read(organizerRepositoryProvider), box = ProviderScope.containerOf(context, listen: false), prefs = _prefs, key = _key, clubId = widget.clubId;
+    void refresh(String id) {
+      box.invalidate(clubEventsProvider(clubId));
+      box.invalidate(eventProvider(id));
+      box.invalidate(upcomingEventsProvider);
+    }
+
     final id = await repo.saveEvent(
         EventDraft(clubId: widget.clubId, titleAr: _v('titleAr'), titleEn: _v('titleEn'), descriptionAr: _v('descAr'), descriptionEn: _v('descEn'), type: _type!, startsAt: _starts!, endsAt: _ends!,
             facultyId: _faculty, placeId: _place, boothName: _hasBooth ? _v('booth') : null, boothLat: _hasBooth ? _pin!.latitude : null, boothLng: _hasBooth ? _pin!.longitude : null, coverUrl: _cover,
@@ -193,11 +232,16 @@ class _EventFormState extends ConsumerState<EventForm> {
         id: _id);
     _id = id;
     _timer?.cancel();
-    await _prefs.remove(_key); // The server has it now.
-    if (submit) await repo.submit(id);
-    ref.invalidate(clubEventsProvider(widget.clubId));
-    ref.invalidate(eventProvider(id));
-    ref.invalidate(upcomingEventsProvider);
+    refresh(id);
+    if (submit) {
+      // If sending fails, the copy on the phone knows its draft, so nothing is lost or made twice.
+      if (e == null) _write();
+      await repo.submit(id);
+      refresh(id);
+    }
+    _sent = true;
+    _timer?.cancel();
+    if (e == null || _readKept()['id'] == id) await prefs.remove(key); // The server has it now.
     if (!mounted) return;
     context.say(submit ? l.sentForApproval : (_published ? l.changesLive : _pending ? l.changesSavedPending : l.draftSaved));
     e == null ? context.pushReplacement('/organizer/event/$id') : context.pop();
@@ -206,7 +250,9 @@ class _EventFormState extends ConsumerState<EventForm> {
   @override
   Widget build(BuildContext context) {
     final l = context.l, names = [l.stepWhat, l.stepWhen, l.stepRegistration];
-    final onlySave = _published || _pending, preview = _step == _preview;
+    final onlySave = _published || _pending, preview = _step == _preview, club = _club;
+    // A club without a faculty has no default, and the server needs one.
+    _needsFaculty = club != null && club.facultyId == null;
     return PopScope(
       canPop: _step == 0,
       onPopInvokedWithResult: (done, _) => done ? null : _open(_step - 1),
@@ -295,8 +341,6 @@ class _EventFormState extends ConsumerState<EventForm> {
 
   List<Widget> _registration() {
     final l = context.l, faculties = ref.watch(facultiesProvider).value ?? const <Faculty>[];
-    // A club without a faculty has no default, and the server needs one.
-    final needsFaculty = _club != null && _club!.facultyId == null;
     String? number(String v) => (int.tryParse(normalizeDigits(v)) ?? 0) < 1 ? l.numberNeeded : null;
     return [
       SwitchListTile(contentPadding: EdgeInsets.zero, title: Text(l.useGoogleForm), subtitle: Text(l.useGoogleFormHelp), value: _form, onChanged: _published ? null : (v) => _set(() => _form = v)),
@@ -311,7 +355,7 @@ class _EventFormState extends ConsumerState<EventForm> {
         if (v && _v('radius').isEmpty) _c['radius']!.text = '150';
       })),
       if (_distance) FormText(controller: _c['radius']!, label: l.distanceMeters, type: TextInputType.number, enabled: !_published, validator: (v) => (_int('radius') ?? 0) < 30 || _int('radius')! > 2000 ? l.distanceRange : null),
-      FormChoice<String>(label: l.facultyOnForm, required: needsFaculty, value: _faculty, items: [for (final f in faculties) (f.id, f.name(context.lang))], onChanged: _published ? null : (v) => _set(() => _faculty = v)),
+      FormChoice<String>(label: l.facultyOnForm, required: _needsFaculty, value: _faculty, items: [for (final f in faculties) (f.id, f.name(context.lang))], onChanged: _published ? null : (v) => _set(() => _faculty = v)),
       const SizedBox(height: Space.lg),
       Notice(l.pointsByAdmin),
     ];

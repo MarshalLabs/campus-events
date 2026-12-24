@@ -75,4 +75,4 @@ Until this is done, notifications appear only while the app is open.
 
 ## 6. The official logo
 
-When the university sends the file, put it in `assets/brand/` as a PNG and change two lines in `lib/core/config/brand.dart`: `logoAsset` and `logoIsOfficial = true`. After written approval, also set `approvedByUniversity = true`, which removes "Student project, pilot version". Do not redraw or recolour the logo.
+When the university sends the file, put it in `assets/brand/` as a PNG, add `- assets/brand/` under `assets:` in `pubspec.yaml`, and set `logoAsset` in `lib/core/config/brand.dart`. After written approval, set `approvedByUniversity = true`. Only then the app shows the logo, and this also removes "Student project, pilot version". Do not redraw or recolour the logo.

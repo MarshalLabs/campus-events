@@ -6,7 +6,11 @@ All ten phases are built. What is left needs people, accounts or a real phone.
 
 ## Redesign (branch `redesign`)
 
-The brief is in `REDESIGN_BRIEF.md`. Steps 1 to 4 are done: baseline, research, structure, and three directions with three app icons. **Waiting for the founder to choose** on `docs/redesign/directions/index.html`. The app itself has not changed yet.
+The brief is in `REDESIGN_BRIEF.md`. All nine steps are done. The founder chose "The Gate" on 24 December 2026, and every student, club and admin screen now uses it. See [DESIGN.md](DESIGN.md), the [sitemap](redesign/IA.md), the [accessibility check](redesign/ACCESSIBILITY.md) and the pictures [before](redesign/before/) and [after](redesign/after/). The branch is not merged into `main`.
+
+A design review found 20 problems and a code review found 15. All were checked. The two not changed are in the picture the founder chose: gold for walking progress, and the short label "لم تُسلّم". The most serious one is fixed and tested: a wrong seat number could be saved as "no limit", which would have registered the whole waitlist.
+
+Not checked again on the emulator after those last fixes: TalkBack. Tests and screenshots cover them.
 
 ## Needs founder
 
@@ -34,7 +38,7 @@ Questions for the university: Which email domain do staff use? Who will be super
 | 1. Discovery | University facts, interview questions, assumptions | Real interviews |
 | 2. Requirements | A story and criteria for each feature | |
 | 3. Design | Design system, flows, all screens in Arabic and English | Usability test |
-| 4. Foundation | Database, access rules, sign-in by code, CI file | A real inbox. CI has never run, because the project is not on GitHub |
+| 4. Foundation | Database, access rules, sign-in by code, CI file | A real inbox |
 | 5. Discover and register | Home, search, details, seats, waitlist, Google Form | |
 | 6. Organizer, admin, Outside ASU | Event form, approval, attendance list, outside events | |
 | 7. Map and directions | Campus map, booth pins, directions, hall steps | Real positions |
@@ -46,10 +50,9 @@ Questions for the university: Which email domain do staff use? Who will be super
 
 | Check | Result |
 |---|---|
-| Database rules, every must-pass case that lives there | 181 checks pass |
-| The API used directly, as an attacker would, with 8 students racing for the last seat | 12 tests pass |
-| App: rules and full user journeys, with a fake server | 55 tests pass |
-| Every screen: Arabic and English, light and dark, normal and 200% text, contrast, 48 dp targets, failed loading | 331 tests pass |
+| Database rules, every must-pass case that lives there | 193 checks pass |
+| The API used directly, as an attacker would, with 8 students racing for the last seat | 14 tests pass |
+| App: rules, full user journeys and every screen (Arabic and English, light and dark, normal and 200% text, contrast, 48 dp targets, headings, reading order, failed loading), with a fake server | 598 tests pass |
 | Push function, against the local database and a fake Google server | Passes |
 | Core loop on an Android 15 emulator with the local server: code by email, sign-up, search, register, check in, activity saved | Passes, in 24 seconds. The test hands the QR code to the app in place of the camera |
 | By hand on the emulator, in Arabic: map tiles, Google Maps opens for one place, a notification arrives and opens its event, offline start shows saved data | Works |

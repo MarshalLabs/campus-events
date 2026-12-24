@@ -11,8 +11,11 @@ final myEventsProvider = FutureProvider<List<MyEvent>>((ref) {
 });
 
 /// After joining or leaving, seats and lists change together.
-void refreshEvent(WidgetRef ref, String eventId) {
-  ref.invalidate(eventProvider(eventId));
-  ref.invalidate(upcomingEventsProvider);
-  ref.invalidate(myEventsProvider);
+void refreshEvent(WidgetRef ref, String eventId) => refreshEventIn(ProviderScope.containerOf(ref.context, listen: false), eventId);
+
+/// The same after waiting for the server, when the screen may already be closed.
+void refreshEventIn(ProviderContainer box, String eventId) {
+  box.invalidate(eventProvider(eventId));
+  box.invalidate(upcomingEventsProvider);
+  box.invalidate(myEventsProvider);
 }

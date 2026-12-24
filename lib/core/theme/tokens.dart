@@ -67,7 +67,7 @@ class AppColors extends ThemeExtension<AppColors> {
 
   /// The same in both themes: text and buttons on the main card, and the full
   /// blue screens (step by step, check-in result).
-  static const night = Color(0xFF1B3262), nightButton = Color(0xFF2B4680), onNight = Color(0xFFFFFFFF), onNightMuted = Color(0xFFD3DEF4), nightAccent = Color(0xFFF0B557);
+  static const night = Color(0xFF1B3262), nightButton = Color(0xFF2B4680), onNight = Color(0xFFFFFFFF), onNightMuted = Color(0xFFD3DEF4), nightAccent = Color(0xFFF0B557), onNightOff = Color(0xFF8FA0C8);
 
   static const light = AppColors(
     background: Color(0xFFFFFFFF), surface: Color(0xFFFFFFFF), soft: Color(0xFFF4F5F7), line: Color(0xFFD9DDE5),

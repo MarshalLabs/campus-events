@@ -17,9 +17,11 @@ class SettingsScreen extends ConsumerWidget {
     final l = context.l;
     if (!await confirm(context, title: l.deleteAccountTitle, body: l.deleteAccountBody, yes: l.deleteAccount, danger: true)) return;
     try {
-      final auth = ref.read(authRepositoryProvider);
+      final auth = ref.read(authRepositoryProvider), prefs = ref.read(prefsProvider), id = ref.read(profileProvider).value?.id;
       await stopPush(ref);
       await auth.deleteAccount();
+      // Event drafts and the last workspace are also theirs. Signing out keeps them.
+      if (id != null) await Future.wait([for (final k in prefs.getKeys().where((k) => k.contains(id)).toList()) prefs.remove(k)]);
     } catch (e) {
       if (context.mounted) context.sayError(e);
     }

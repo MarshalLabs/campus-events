@@ -27,8 +27,6 @@ class MyEventsScreen extends ConsumerStatefulWidget {
 }
 
 class _MyEventsScreenState extends ConsumerState<MyEventsScreen> {
-  late bool _attended = widget.attended;
-
   Future<void> _refresh() async {
     ref.invalidate(savedExternalProvider);
     ref.invalidate(unreadProvider);
@@ -44,12 +42,12 @@ class _MyEventsScreenState extends ConsumerState<MyEventsScreen> {
     return Scaffold(
       body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         TabHeader(leading: const AccountButton(), title: l.tabMyEvents),
-        WordTabs(labels: [l.upcoming, l.attendedTab], selected: _attended ? 1 : 0, onChanged: (i) => setState(() => _attended = i == 1)),
+        WordTabs(labels: [l.upcoming, l.attendedTab], selected: widget.attended ? 1 : 0, onChanged: (i) => context.go(i == 1 ? '/my?show=attended' : '/my')),
         const SizedBox(height: Space.sm),
         Expanded(
           child: AsyncView(
             value: ref.watch(myEventsProvider), onRetry: () => ref.invalidate(myEventsProvider),
-            builder: (all) => _attended
+            builder: (all) => widget.attended
                 ? AsyncView(
                     value: ref.watch(activitiesProvider), onRetry: () => ref.invalidate(activitiesProvider),
                     builder: (done) => _done(done, all.where((m) => past(m) && !m.attended).toList(), saved.where((e) => e.hasEnded(now)).toList()),

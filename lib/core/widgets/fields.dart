@@ -34,6 +34,11 @@ class FormText extends StatelessWidget {
       );
 }
 
+/// The chosen value in a closed dropdown: one line, or the whole text when the text is large.
+List<Widget> chosenTexts(BuildContext context, Iterable<String> names) => [
+      for (final n in names) Align(alignment: AlignmentDirectional.centerStart, child: Text(n, maxLines: context.largeText ? null : 1, overflow: context.largeText ? null : TextOverflow.ellipsis)),
+    ];
+
 class FormChoice<T> extends StatelessWidget {
   const FormChoice({super.key, required this.label, required this.value, required this.items, required this.onChanged, this.required = true});
   final String label;
@@ -45,9 +50,9 @@ class FormChoice<T> extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(top: Space.lg),
         child: DropdownButtonFormField<T>(
-          isExpanded: true, style: context.text.bodyLarge, initialValue: items.any((i) => i.$1 == value) ? value : null, onChanged: onChanged, autovalidateMode: AutovalidateMode.onUserInteraction,
+          isExpanded: true, itemHeight: null, isDense: !context.largeText, selectedItemBuilder: (context) => chosenTexts(context, [if (!required) context.l.none, for (final i in items) i.$2]), style: context.text.bodyLarge, initialValue: items.any((i) => i.$1 == value) ? value : null, onChanged: onChanged, autovalidateMode: AutovalidateMode.onUserInteraction,
           decoration: InputDecoration(labelText: required ? label : context.l.optionalLabel(label)),
-          items: [if (!required) DropdownMenuItem<T>(child: Text(context.l.none)), for (final i in items) DropdownMenuItem(value: i.$1, child: Text(i.$2, overflow: TextOverflow.ellipsis))],
+          items: [if (!required) DropdownMenuItem<T>(child: Text(context.l.none)), for (final i in items) DropdownMenuItem(value: i.$1, child: Padding(padding: const EdgeInsets.symmetric(vertical: Space.sm), child: Text(i.$2)))],
           validator: (v) => required && v == null ? context.l.requiredField : null,
         ),
       );

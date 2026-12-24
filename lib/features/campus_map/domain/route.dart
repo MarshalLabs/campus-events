@@ -21,8 +21,11 @@ class RouteStep {
 
 /// Every written route to one place. A choice without steps is never offered.
 class WalkRoutes {
-  const WalkRoutes(this.all);
+  const WalkRoutes(this.all, {this.toBuilding = false});
   final List<RouteStep> all;
+
+  /// They end at the door of the building, and the hall is still to be found.
+  final bool toBuilding;
   bool get isEmpty => all.isEmpty;
   List<StartPoint> get starts => [for (final s in StartPoint.values) if (all.any((x) => x.start == s)) s];
   bool hasStepFree(StartPoint start) => all.any((x) => x.start == start && x.isStepFree);

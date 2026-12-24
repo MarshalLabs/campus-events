@@ -98,6 +98,7 @@ class _DirectionsScreenState extends ConsumerState<DirectionsScreen> {
               for (final (i, s) in steps.indexed) _StepRow(s, isLast: i == steps.length - 1),
               if (canChoose) SwitchListTile(contentPadding: EdgeInsets.zero, title: Text(l.stepFree, style: context.text.titleMedium), value: _stepFree, onChanged: (v) => setState(() => _stepFree = v)),
               if (!canChoose && free) Padding(padding: const EdgeInsets.only(top: Space.sm), child: Text(l.stepFree, style: context.text.bodyMedium!.copyWith(color: c.muted))),
+              if (p != null) ..._inside(p, written: routes.toBuilding),
               if (steps.any((s) => !s.isVerified)) Padding(padding: const EdgeInsets.only(top: Space.sm), child: Notice(l.stepsUnverified, icon: Icons.report_gmailerrorred_rounded, tone: Tone.warning)),
             ],
           ]),
@@ -121,7 +122,7 @@ class _DirectionsScreenState extends ConsumerState<DirectionsScreen> {
 
   /// No route yet: what the building's page says, and where it is.
   List<Widget> _withoutSteps(Destination to) {
-    final l = context.l, at = LatLng(to.point.lat, to.point.lng), written = to.place?.steps(context.lang) ?? const <String>[];
+    final l = context.l, at = LatLng(to.point.lat, to.point.lng);
     return [
       Notice(l.noStepsUseMap, icon: Icons.map_outlined),
       const SizedBox(height: Space.lg),
@@ -144,10 +145,20 @@ class _DirectionsScreenState extends ConsumerState<DirectionsScreen> {
           ),
         ),
       ),
-      if (written.isNotEmpty) SectionTitle(l.howToFind),
-      for (final (i, s) in written.indexed)
+      if (to.place != null) ..._inside(to.place!, written: true),
+    ];
+  }
+
+  /// The place itself: its photo, and what is written about finding it.
+  List<Widget> _inside(Place p, {required bool written}) {
+    final l = context.l, lines = written ? p.steps(context.lang) : const <String>[];
+    return [
+      if (lines.isNotEmpty) SectionTitle(l.howToFind) else if (p.photoUrl != null) const SizedBox(height: Space.lg),
+      if (written && p.floor != null) Padding(padding: const EdgeInsets.only(bottom: Space.sm), child: Text([p.name(context.lang), l.floor(p.floor!)].join(context.comma), style: context.text.titleMedium)),
+      if (p.photoUrl != null) Padding(padding: const EdgeInsets.only(bottom: Space.md), child: Semantics(label: p.name(context.lang), image: true, child: PlaceArt(PlaceKind.door, photo: p.photoUrl, width: 132, height: 156))),
+      for (final (i, s) in lines.indexed)
         Padding(padding: const EdgeInsets.only(bottom: Space.sm), child: MergeSemantics(child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('${i + 1}', style: context.text.titleMedium), const SizedBox(width: Space.md), Expanded(child: Text(s, style: context.text.bodyLarge))]))),
-      if (!(to.place?.isVerified ?? true)) Padding(padding: const EdgeInsets.only(top: Space.sm), child: Notice(l.placeUnverified, icon: Icons.report_gmailerrorred_rounded, tone: Tone.warning)),
+      if (written && !p.isVerified) Padding(padding: const EdgeInsets.only(top: Space.sm), child: Notice(l.placeUnverified, icon: Icons.report_gmailerrorred_rounded, tone: Tone.warning)),
     ];
   }
 }

@@ -1,54 +1,57 @@
-# Design
+# Design: The Gate
 
-Screens drawn by the real app with fake data are in [screens/](screens/): Arabic in light mode, English in dark mode. Redraw them with
+Chosen by the founder on 24 December 2026. The source is [redesign/target/TARGET.md](redesign/target/TARGET.md). Screens drawn by the real app with fake data are in [screens/](screens/): Arabic in light mode, English in dark mode, and Arabic at 200% text in [screens/large-text/](screens/large-text/). Redraw them with
 `flutter test test/widget/shots_test.dart --run-skipped`.
 
 ## Idea
 
-Home is a day's timetable. Times stand on a rail at the start edge, as on a lecture schedule, and a gold dot marks what is happening now. My Activities and the absence details look like a ruled paper form, in the same order as the real one, because students copy from them.
+One shape carries the identity: an arch, like a campus gate with light inside. It is used for event pictures, the selected day, the account button, the share of people who came, the check-in result, the pictures of the way, and the app icon. Nowhere else.
 
 ## Colours
 
-Tokens are in `lib/core/theme/tokens.dart`. The blues and the gold come from the university website (see UNIVERSITY.md). Widgets use roles, never hex values.
+Tokens are in `lib/core/theme/tokens.dart`. Widgets use roles, never hex values.
 
 | Role | Light | Dark | Used for |
 |---|---|---|---|
-| background / surface | `#F5F7FB` / `#FFFFFF` | `#0F1A30` / `#182544` | Page, cards |
-| header | `#25427A` | `#152347` | Home header, sign-in, check-in success |
-| primary | `#25427A` | `#A9C1F0` | Main button, times, links |
-| accent (gold) | `#E7A33C` | `#F0B557` | Only "now", new items and the scan frame. Always a fill with dark text |
-| success, warning, danger | green, brown, red | light versions | Status, always with an icon and words |
+| background | `#FFFFFF` | `#0E0F12` | The page |
+| soft | `#F4F5F7` | `#1F2228` | Quiet buttons and notes |
+| card | `#1B3262` | `#203765` | The main card, at most one per screen |
+| primary | `#25427A` | `#A9C1F0` | Main button, selected tab |
+| tint | `#E6EDFA` | `#24324F` | Second button, points panel |
+| accent (gold) | `#F0B557` | `#F0B557` | "Happening now" only, with dark text. On the dark blue walking screens it also marks progress, as in the target |
+| success, warning, danger | green, brown, red | light versions | Status, always with words |
 
-Every text pair is tested at 4.5:1 or more.
+Text is tested at 4.5:1 or more, icons, borders and focus rings at 3:1.
 
 ## Type and space
 
-Zain for titles (18 to 34), IBM Plex Sans Arabic for text (12 to 16). Spacing is 4, 8, 12, 16, 24, 32, 48. Touch targets are at least 48 dp.
+Zain ExtraBold for titles (18 to 40), IBM Plex Sans Arabic for text (14 to 17). Spacing is 4, 8, 12, 16, 20, 24, 32, 48. Touch targets are at least 48 dp, main buttons 56.
+
+## Parts
+
+| Part | File | Use |
+|---|---|---|
+| `EventArt`, `EventScene`, `PlaceArt` | `lib/core/art/` | Seven event pictures, their banner scenes, five pictures of the way. Drawn by the app, no image files. TalkBack skips them |
+| `MainCard`, `CardButton` | `layout.dart` | The one blue card of a screen and its white button |
+| `PictureRow` | `layout.dart` | Every list: picture, title, time and place, one quiet line, at most one status |
+| `TabHeader`, `PageHeader`, `PlainPage` | `layout.dart` | The top of a tab, and of a page with a back button |
+| `SceneSheet` | `layout.dart` | Event details: the scene with the facts on a sheet over it |
+| `ArchProgress` | `layout.dart` | The share of people who came. Fills once in 250 ms |
+| `Apart` | `ui.dart` | Keeps texts and headings apart for TalkBack |
+
+A club's own cover photo replaces the drawing, in the same arch.
 
 ## Rules
 
-- One main button, fixed at the bottom. It changes with the event: Register, Join the waitlist, Get directions, Check in, Attended.
-- Each screen has loading, empty, error and offline states from the same few widgets (`lib/core/widgets/ui.dart`).
-- At large text sizes the time moves above the title, so cards keep their full width.
-- Points are "Recorded in app". The word "official" is never used for them.
-- "Submitted on paper" is described as the student's own note.
+- One main button per screen, near the thumb. It changes with the event: Register, Join the waitlist, Directions, Check in.
+- No borders around cards and no shadows. Space separates things.
+- A list row shows at most one status.
+- Every heading has a level (`headingLevel`). Without it Android does not tell TalkBack that it is a heading.
+- Movement takes 150 to 250 ms and stops when the phone asks for less movement.
+- At 200% text the main card puts its picture above the text, and rows grow.
+- Points are "recorded in app". The word "official" is never used for them.
+- A route that nobody walked on campus says so.
 
-## Screens
+## Adding things
 
-| Brief | Route | Image |
-|---|---|---|
-| 1 Sign in, code, onboarding | `/signin`, `/code`, `/onboarding` | signin, code, onboarding |
-| 2 Home | `/home` | home |
-| 3 Search and filters | `/search` | search |
-| 4 Event details | `/event/:id` | event, event-new |
-| 5 Confirmation | sheet on event details | |
-| 6 Map | `/map`, `/event/:id/map` | map, event-map |
-| 7 My Events | `/my` | my-events |
-| 8 Scan and result | `/scan` | scan |
-| 9 My Activities | `/activities` | activities |
-| 10 Organizer | `/organizer/…` | club, manage, event-form, live-check-in, roster |
-| 11 Admin | `/admin/…` | admin, admin-event, admin-external, admin-clubs, admin-people |
-| 12 Channel | `/event/:id/channel` | channel, channel-organizer |
-| 13 Inbox and settings | `/inbox`, `/notification-settings` | inbox, notification-settings |
-| 14 Absence details | `/event/:id/absence` | absence |
-| 15 Outside ASU | Home tab, `/external/:id`, `/external-form` | external, suggest, external-form |
+A new event type needs a picture and a scene in `lib/core/art/`. The art test draws each one, so a missing or broken drawing fails the tests.

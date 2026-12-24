@@ -86,7 +86,7 @@ class _Success extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l, c = context.colors;
-    return Scaffold(
+    return OnHeader(child: Scaffold(
       backgroundColor: c.header,
       body: SafeArea(
         child: Center(
@@ -110,6 +110,6 @@ class _Success extends StatelessWidget {
         ),
       ),
       bottomNavigationBar: BottomAction(child: FilledButton(key: const Key('to-activities'), onPressed: () => context.pushReplacement('/activities'), child: Text(l.myActivities))),
-    );
+    ));
   }
 }

@@ -91,7 +91,7 @@ class _Header extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l, c = context.colors, unread = ref.watch(unreadInboxProvider);
-    return Material(
+    return OnHeader(child: Material(
       color: c.header,
       child: SafeArea(
         bottom: false,
@@ -122,7 +122,7 @@ class _Header extends ConsumerWidget {
           ]),
         ),
       ),
-    );
+    ));
   }
 }
 

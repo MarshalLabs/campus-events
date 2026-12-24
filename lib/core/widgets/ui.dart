@@ -29,6 +29,15 @@ extension ContextX on BuildContext {
 /// Keeps emails, links and numbers left to right inside Arabic text.
 String ltr(String s) => '\u2066$s\u2069';
 
+/// The dark header colour behind the system status bar, with light system icons on it.
+class OnHeader extends StatelessWidget {
+  const OnHeader({super.key, required this.child});
+  final Widget child;
+  @override
+  Widget build(BuildContext context) => AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light.copyWith(statusBarColor: Colors.transparent), child: child);
+}
+
 /// Text written by people. An Arabic message keeps its own direction inside the
 /// English app, and the other way round, but starts at the same side as the rest.
 class UserText extends StatelessWidget {

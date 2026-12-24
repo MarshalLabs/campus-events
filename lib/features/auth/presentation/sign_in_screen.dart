@@ -42,7 +42,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Container(
+          OnHeader(child: Container(
             color: c.header,
             child: SafeArea(
               bottom: false,
@@ -58,7 +58,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                 ]),
               ),
             ),
-          ),
+          )),
           Padding(
             padding: const EdgeInsets.all(Space.xl),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [

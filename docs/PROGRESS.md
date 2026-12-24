@@ -4,6 +4,10 @@ Last updated: 2026-12-24
 
 All ten phases are built. What is left needs people, accounts or a real phone.
 
+## Redesign (branch `redesign`)
+
+The brief is in `REDESIGN_BRIEF.md`. Steps 1 to 4 are done: baseline, research, structure, and three directions with three app icons. **Waiting for the founder to choose** on `docs/redesign/directions/index.html`. The app itself has not changed yet.
+
 ## Needs founder
 
 In this order. The first three unblock the rest.

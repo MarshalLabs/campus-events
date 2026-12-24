@@ -50,6 +50,10 @@ ThemeData buildTheme(Brightness brightness) {
     dialogTheme: DialogThemeData(backgroundColor: c.surface, shape: RoundedRectangleBorder(borderRadius: Corner.large), titleTextStyle: text.titleLarge, contentTextStyle: text.bodyMedium),
     snackBarTheme: SnackBarThemeData(backgroundColor: c.text, contentTextStyle: text.bodyMedium!.copyWith(color: c.background), behavior: SnackBarBehavior.floating),
     listTileTheme: ListTileThemeData(iconColor: c.muted, titleTextStyle: text.bodyLarge, subtitleTextStyle: text.bodySmall!.copyWith(color: c.muted), minVerticalPadding: Space.md),
+    switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? c.onPrimary : c.muted),
+        trackColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? c.primary : c.surface),
+        trackOutlineColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? c.primary : c.muted)),
     progressIndicatorTheme: ProgressIndicatorThemeData(color: c.primary),
   );
 }

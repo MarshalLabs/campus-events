@@ -1,0 +1,29 @@
+Campus Events is a student project in a pilot version. It is not an official university service. This policy explains what the app keeps about you and why.
+
+# What the app keeps
+
+Your university number and email, your name, your faculty, your language and the interests you choose. The events you register for, your attendance and the points recorded in the app. For events that excuse absence, the course name, course number and lecturer's name you type in.
+
+# Who can see it
+
+Club organizers and the admins of their faculty see the names and university numbers of students registered for their events, and who attended. Nobody else can see your absence form details: not other students, not organizers and not admins.
+
+# Camera and location
+
+The camera is used only to scan the check-in code. No photos are saved. The map shows your position only if you ask for it, and it stays on your phone. A few events check that you are near the place. In that case your location is sent once, at check-in, and is not stored.
+
+# Notifications
+
+If you turn on notifications, the app keeps an identifier for your phone so that reminders and changes can reach it. The identifier is deleted when you sign out.
+
+# Other services
+
+The map pictures come from OpenStreetMap, which receives your internet address like any website you open. Directions open in your phone's maps app. Google Forms and outside event websites have their own privacy policies.
+
+# Delete your data
+
+Open Profile, then Delete account. Your account, registrations, attendance, points and absence details are deleted at once. The app does not sell data and has no advertising.
+
+# Contact
+
+Contact details for privacy questions will be added here before the pilot starts.

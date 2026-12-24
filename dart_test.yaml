@@ -1,2 +1,4 @@
 tags:
   backend: # needs the local Supabase stack
+  shots:
+    skip: "Draws images for docs/screens. Run with --run-skipped."

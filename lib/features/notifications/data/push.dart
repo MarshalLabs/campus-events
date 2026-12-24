@@ -29,6 +29,9 @@ class LocalPush implements PushGateway {
       settings: const InitializationSettings(android: AndroidInitializationSettings('@mipmap/ic_launcher')),
       onDidReceiveNotificationResponse: (r) => r.payload == null ? null : onOpen(r.payload!),
     );
+    // Firebase shows messages in this channel while the app is closed, so it must exist beforehand.
+    await _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+        ?.createNotificationChannel(const AndroidNotificationChannel('campus', 'Campus Events', importance: Importance.high));
     await _sub?.cancel();
     _sub = _inbox.arrivals().listen((n) => show(n.id.hashCode, n.title, n.body, routeFor(n.targetType, n.targetId)));
   }

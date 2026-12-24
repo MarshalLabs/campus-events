@@ -1,0 +1,34 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+concurrency: { group: "ci-${{ github.ref }}", cancel-in-progress: true }
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: 3.50.4, cache: true }
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test test/unit test/widget
+
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with: { version: 3.8.0 }
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: 3.50.4, cache: true }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: supabase start -x studio,imgproxy,logflare,vector,postgres-meta,supavisor,edge-runtime
+      - run: tool/test_db.sh
+      - run: flutter test test/backend
+      - run: SERVICE_KEY=$(supabase status -o env | grep '^SERVICE_ROLE_KEY' | cut -d'"' -f2) node --experimental-strip-types test/push_dispatch_test.mjs

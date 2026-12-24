@@ -32,3 +32,15 @@
 | D13 | Deleting an account removes the profile, registrations, attendance, points and absence details. The audit log keeps the action without the person | The brief leaves attendance retention to the university; until it decides, delete everything personal |
 | D14 | The map uses OpenStreetMap tiles in development only | OSM's tile policy does not suit a published app. The tile URL is a build setting |
 | D15 | Material comes from the `material_ui` package | Flutter 3.50 ships it separately |
+| D16 | Digits are 0-9 in Arabic too, with Jordanian month names (كانون الأول) | Students copy them beside their university number on paper forms |
+| D17 | Automatic channel alerts store an Arabic and an English line; the app shows the reader's language | One post serves both languages |
+| D18 | One booth pin per event | The simplest option that fits section 4 |
+| D19 | Outside-event fees are in Jordanian dinars, and 0 means free | One currency is enough for the MVP |
+| D20 | Interests are the event types. They only drive the "For you" filter on Home | Onboarding asks for interests, and the brief names no other use |
+| D21 | The first super admin is created directly in the database | Nobody should be able to become super admin from the app |
+| D22 | Staff cannot register or check in | Points belong to students |
+| D23 | Check-in by hand works until one day after the event ends | Phones fail at the door; the reason is logged |
+| D24 | Fake data is in its own file, `seed_demo.sql` | The hosted project must not load it |
+| D25 | Fonts: Zain for titles, IBM Plex Sans Arabic for text | Zain is the university website's typeface; Plex reads better at small sizes |
+| D26 | The bottom tab labels stop growing at 130% text size; everything else grows to 200% | Four tabs do not fit otherwise, and Android shows a large label on long press |
+| D27 | Push uses Firebase Installation IDs (`fid`), not registration tokens | Google's documentation lists tokens as deprecated (read 2026-12-24) |

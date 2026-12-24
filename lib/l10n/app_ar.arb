@@ -1,1 +1,772 @@
-{"@@locale":"ar","appTitle":"Campus Events"}
+{
+  "@@locale": "ar",
+  "appTitle": "Campus Events",
+  "about": "عن التطبيق",
+  "aboutBody": "يجمع التطبيق فعاليات الجامعة في مكان واحد: التسجيل، والوصول إلى المكان، وتسجيل الحضور، وحفظ بيانات النشاط لتعبئة النموذج الورقي.",
+  "aboutClub": "نبذة عن النادي",
+  "aboutEvent": "التفاصيل",
+  "absenceDetails": "بيانات نموذج الغياب",
+  "absenceExcused": "غياب بعذر",
+  "absenceExcusedHelp": "تتيح للطلبة تجهيز بيانات نموذج الغياب.",
+  "absenceNotAvailable": "لا تشمل هذه الفعالية عذر غياب",
+  "absenceNote": "هذه البيانات لمساعدتك في تعبئة النموذج الورقي. لا يُحتسب الغياب بعذر إلا بعد أن تقبل الجامعة النموذج الموقّع.",
+  "absenceStep1": "انسخ البيانات إلى نموذج الغياب الورقي.",
+  "absenceStep2": "اطلب توقيع الجهة المسؤولة عن الفعالية.",
+  "absenceStep3": "سلّم النموذج الموقّع إلى مدرّس المادة.",
+  "activeClub": "النادي فعّال",
+  "activeClubHelp": "لا يستطيع النادي غير الفعّال إضافة فعاليات.",
+  "add": "إضافة",
+  "addAdmin": "إضافة مسؤول",
+  "addAdminFor": "إضافة مسؤول: {name}",
+  "@addAdminFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addAdminHelp": "يجب أن يكون الشخص قد دخل إلى التطبيق مرة واحدة على الأقل.",
+  "addClub": "إضافة نادٍ",
+  "addFaculty": "إضافة كلية",
+  "addLecture": "إضافة محاضرة",
+  "addOutside": "إضافة فعالية خارج الجامعة",
+  "addStaff": "إضافة موظف",
+  "addStaffHelp": "يستطيع صاحب هذا البريد الدخول إلى التطبيق.",
+  "adminCount": "{n, plural, zero{لا يوجد مسؤول} one{مسؤول واحد} two{مسؤولان} few{{n} مسؤولين} many{{n} مسؤولاً} other{{n} مسؤول}}",
+  "@adminCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adminTools": "أدوات الإدارة",
+  "alert": "تنبيه",
+  "alertHelp": "لتغيير مهم مثل القاعة أو الإلغاء. يصل إلى الجميع حتى من أوقف رسائل القناة.",
+  "all": "الكل",
+  "allowNotifications": "تفعيل الإشعارات",
+  "alreadyIn": "حضورك مسجّل",
+  "alwaysInInbox": "تصل تغييرات الوقت والمكان والإلغاء إلى صندوق الإشعارات دائماً.",
+  "anyDate": "أي تاريخ",
+  "approvals": "طلبات الموافقة",
+  "approve": "موافقة",
+  "approveAndPublish": "موافقة ونشر",
+  "approveEvent": "الموافقة على الفعالية",
+  "approveOutsideTitle": "نشر هذه الفعالية؟",
+  "askOrganizer": "يستطيع المنظّم تسجيل حضورك يدوياً.",
+  "assign": "تعيين",
+  "assignHelp": "يجب أن يكون الطالب قد دخل إلى التطبيق مرة واحدة على الأقل.",
+  "assignRole": "تعيين {role}",
+  "@assignRole": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "attachFile": "إرفاق ملف أو صورة",
+  "attended": "تم الحضور",
+  "attendedAction": "تم الحضور. عرض سجل الأنشطة",
+  "attendedOf": "حضر {came} من {total}",
+  "@attendedOf": {
+    "placeholders": {
+      "came": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "back": "رجوع",
+  "boothName": "اسم الركن",
+  "boothPin": "موقع الركن",
+  "browseEvents": "تصفّح الفعاليات",
+  "byOrganizer": "تنظيم: {name}",
+  "@byOrganizer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cameraDenied": "يحتاج مسح الرمز إلى الكاميرا. يمكن السماح بها من الإعدادات، أو طلب التسجيل اليدوي من المنظّم.",
+  "cameraFailed": "تعذّر تشغيل الكاميرا",
+  "campusMap": "خريطة الجامعة",
+  "cancelEvent": "إلغاء الفعالية",
+  "cancelEventBody": "{n, plural, zero{لم يسجّل أحد بعد.} one{سيصل إشعار إلى طالب واحد مسجّل.} two{سيصل إشعار إلى طالبين مسجّلين.} few{سيصل إشعار إلى {n} طلاب مسجّلين.} many{سيصل إشعار إلى {n} طالباً مسجّلاً.} other{سيصل إشعار إلى {n} طالب مسجّل.}} لا يمكن التراجع عن الإلغاء.",
+  "@cancelEventBody": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "cancelEventTitle": "إلغاء هذه الفعالية؟",
+  "cancelRegistration": "إلغاء التسجيل",
+  "cancelRegistrationBody": "سيذهب المقعد إلى أول اسم في قائمة الانتظار، ولن تظهر لك قناة الفعالية.",
+  "cancelRegistrationTitle": "إلغاء التسجيل؟",
+  "changeLogo": "تغيير الشعار",
+  "changePoints": "تعديل النقاط",
+  "changesLive": "حُفظت التغييرات وظهرت للطلبة",
+  "channel": "قناة الفعالية",
+  "channelMessages": "رسائل القنوات",
+  "channelMessagesHelp": "الرسائل العادية من منظّمي فعالياتك.",
+  "checkDistance": "التحقق من القرب من المكان",
+  "checkDistanceHelp": "يُطلب موقع الهاتف مرة واحدة عند تسجيل الحضور، ولا يُحفظ.",
+  "checkedIn": "تم تسجيل الحضور",
+  "checkedInCount": "{n, plural, zero{لا يوجد حضور بعد} one{حضر طالب واحد} two{حضر طالبان} few{حضر {n} طلاب} many{حضر {n} طالباً} other{حضر {n} طالب}}",
+  "@checkedInCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "checkForm": "بعض الحقول تحتاج إلى مراجعة",
+  "checkIn": "تسجيل الحضور",
+  "checkInFailed": "لم يُسجَّل الحضور",
+  "checkInHours": "تسجيل الحضور: {range}",
+  "@checkInHours": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "checkInStudent": "تسجيل حضور الطالب",
+  "checkInTime": "وقت الحضور",
+  "checkOrganizer": "قبل النشر، تأكّد أن الجهة المنظّمة حقيقية وأن الرابط هو الرابط الرسمي.",
+  "city": "المدينة",
+  "clearFilters": "مسح التصفية",
+  "club": "النادي",
+  "clubEvents": "فعاليات الأندية",
+  "clubs": "الأندية",
+  "clubTools": "أدوات النادي",
+  "codeGoesTo": "سيصل الرمز إلى {email}",
+  "@codeGoesTo": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "codeHelp": "لم يصل الرمز؟ قد يكون في البريد غير المرغوب فيه. تنتهي صلاحية الرمز بعد 10 دقائق.",
+  "codeInvalid": "الرمز مكوّن من 6 أرقام",
+  "codeLabel": "رمز الدخول",
+  "codeSentAgain": "أُرسل رمز جديد",
+  "codeSentTo": "أُرسل رمز من 6 أرقام إلى {email}",
+  "@codeSentTo": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "codeTitle": "رمز الدخول",
+  "contact": "وسيلة التواصل",
+  "contactClub": "للتواصل مع النادي",
+  "contactHelp": "بريد أو حساب النادي. يظهر للطلبة، فلا تكتب رقماً شخصياً.",
+  "continueAction": "متابعة",
+  "copied": "تم النسخ",
+  "copyAll": "نسخ الكل",
+  "copyField": "نسخ {field}",
+  "@copyField": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "copyLocation": "نسخ الموقع",
+  "copyToForm": "انقل هذه البيانات إلى النموذج الورقي",
+  "courseName": "اسم المادة",
+  "courseNumber": "رقم المادة",
+  "createEvent": "إنشاء فعالية",
+  "daysLeft": "{n, plural, zero{انتهى التسجيل} one{باقي يوم واحد للتسجيل} two{باقي يومان للتسجيل} few{باقي {n} أيام للتسجيل} many{باقي {n} يوماً للتسجيل} other{باقي {n} يوم للتسجيل}}",
+  "@daysLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "deadline": "آخر موعد للتسجيل",
+  "deadlineBeforeEnd": "يجب أن يكون آخر موعد للتسجيل قبل نهاية الفعالية",
+  "delete": "حذف",
+  "deleteAccount": "حذف الحساب",
+  "deleteAccountBody": "سيُحذف حسابك وتسجيلاتك وسجل أنشطتك نهائياً. لا يمكن التراجع عن ذلك.",
+  "deleteAccountTitle": "حذف الحساب؟",
+  "deleteFacultyBody": "لا يمكن حذف كلية مرتبطة بأندية أو فعاليات.",
+  "deleteFacultyTitle": "حذف هذه الكلية؟",
+  "deleteLectureTitle": "حذف بيانات هذه المحاضرة؟",
+  "deletePostTitle": "حذف هذا المنشور؟",
+  "deputy": "نائب الرئيس",
+  "descriptionAr": "الوصف بالعربية",
+  "descriptionEn": "الوصف بالإنجليزية",
+  "distanceMeters": "المسافة المسموحة (متر)",
+  "distanceRange": "أدخل رقماً من 20 إلى 2000",
+  "doctorName": "اسم الدكتور",
+  "done": "تم",
+  "draftSaved": "حُفظت المسودة",
+  "dropPin": "تحديد موقع الركن",
+  "dropPinHelp": "اضغط على الخريطة في مكان الركن.",
+  "edit": "تعديل",
+  "editClub": "تعديل النادي",
+  "edited": "معدّل",
+  "editEvent": "تعديل الفعالية",
+  "editListing": "تعديل الفعالية",
+  "editPost": "تعديل المنشور",
+  "emailInvalid": "أدخل بريداً صحيحاً، مثل name@example.com",
+  "endAfterStart": "يجب أن تكون النهاية بعد البداية",
+  "ends": "النهاية",
+  "errAlreadyAttended": "حضورك مسجّل، فلا يمكن إلغاء التسجيل.",
+  "errAlreadyCheckedIn": "الحضور مسجّل سابقاً، والنقاط محفوظة.",
+  "errAlreadyReversed": "سُحبت هذه النقاط سابقاً.",
+  "errCannotCheckInSelf": "لا يمكنك تسجيل حضورك بنفسك. اطلب ذلك من منظّم آخر.",
+  "errCannotRemoveSelf": "لا يمكنك إزالة حسابك من هنا.",
+  "errCannotReviewOwnEvent": "لا يمكنك الموافقة على فعالية أضفتها. يراجعها مسؤول آخر.",
+  "errCapacityBelowRegistered": "عدد المسجّلين أكبر من عدد المقاعد الجديد. أدخل رقماً أكبر.",
+  "errCheckInClosed": "انتهى وقت تسجيل الحضور لهذه الفعالية.",
+  "errCheckInNotOpen": "لم يبدأ تسجيل الحضور بعد. جرّب عند بداية الفعالية.",
+  "errCodeWrong": "الرمز غير صحيح أو انتهت صلاحيته. راجع الرمز أو اطلب رمزاً جديداً.",
+  "errDuplicate": "هذه البيانات موجودة سابقاً.",
+  "errEmailNotAllowed": "هذا البريد غير مسموح به. يلزم بريد الجامعة، أو بريد أضافته الإدارة للموظفين.",
+  "errEventEnded": "انتهت هذه الفعالية.",
+  "errEventHasAttendance": "سُجّل حضور في هذه الفعالية، فلا يمكن إلغاؤها.",
+  "errEventInPast": "وقت الفعالية في الماضي. اختر وقتاً قادماً.",
+  "errEventIsClosed": "انتهت الفعالية أو أُلغيت، فلا يمكن تعديلها.",
+  "errEventNotOpen": "التسجيل غير متاح لهذه الفعالية.",
+  "errFacultyRequired": "يجب اختيار الكلية.",
+  "errLocationRequired": "تتحقق هذه الفعالية من القرب من المكان. اسمح بالموقع ثم أعد المسح.",
+  "errNotAllowed": "لا يملك حسابك صلاحية لذلك.",
+  "errNotRegistered": "لم تسجّل في هذه الفعالية، ولا تقبل حضوراً بلا تسجيل.",
+  "errOffline": "لا يوجد اتصال. تحقّق من الإنترنت ثم حاول مرة أخرى.",
+  "errOnlySuperAdminMovesClubs": "المسؤول العام وحده ينقل النادي إلى كلية أخرى.",
+  "errorTitle": "تعذّر عرض الصفحة",
+  "errPlaceRequired": "يجب اختيار مكان أو تحديد موقع ركن.",
+  "errPointsLocked": "بدأ تسجيل الحضور، فلا يمكن تعديل النقاط.",
+  "errPointsRequired": "يجب تحديد النقاط قبل الموافقة. يمكن أن تكون 0.",
+  "errProfileIncomplete": "أكمل بياناتك أولاً: الاسم والكلية.",
+  "errReasonRequired": "يجب كتابة السبب.",
+  "errRegistrationTypeLocked": "لا يمكن تغيير طريقة التسجيل بعد النشر.",
+  "errSignedOut": "انتهت الجلسة. سجّل الدخول من جديد.",
+  "errStudentNotFound": "لا يوجد حساب بهذا الرقم الجامعي. يجب أن يدخل الطالب إلى التطبيق أولاً.",
+  "errStudentsOnly": "هذه الخطوة للطلبة فقط.",
+  "errTokenExpired": "انتهت صلاحية الرمز. امسح الرمز الظاهر الآن.",
+  "errTokenInvalid": "هذا ليس رمز حضور صالحاً. امسح الرمز الظاهر على شاشة المنظّم.",
+  "errTooFar": "موقعك بعيد عن مكان الفعالية. اقترب ثم أعد المسح.",
+  "errTooManyTries": "محاولات كثيرة. انتظر دقيقة ثم حاول مرة أخرى.",
+  "errUnknown": "حدث خطأ غير متوقع. حاول مرة أخرى.",
+  "errUserNotFound": "لا يوجد حساب بهذه البيانات. يجب أن يدخل الشخص إلى التطبيق أولاً.",
+  "errWrongSource": "تستخدم هذه الفعالية طريقة تسجيل أخرى. حدّث الصفحة.",
+  "errWrongStatus": "تغيّرت حالة هذا الطلب. حدّث الصفحة.",
+  "eventCancelled": "أُلغيت هذه الفعالية",
+  "eventDetails": "تفاصيل الفعالية",
+  "eventEnded": "انتهت هذه الفعالية",
+  "eventPublished": "نُشرت الفعالية",
+  "eventRejected": "رُفض الطلب وأُرسل السبب",
+  "exportCsv": "تصدير CSV",
+  "exportNote": "يحتوي الملف على أسماء وأرقام جامعية. لا تشاركه إلا مع الجهة المسؤولة.",
+  "faculties": "الكليات",
+  "facultiesAndAdmins": "الكليات والمسؤولون",
+  "faculty": "الكلية",
+  "facultyOnForm": "الكلية المنظّمة",
+  "facultyRequired": "اختر الكلية",
+  "fee": "رسوم المشاركة",
+  "feeHelp": "بالدينار الأردني. اتركه فارغاً إذا كانت مجانية.",
+  "feeJod": "{amount} دينار",
+  "@feeJod": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "field": "المجال",
+  "fieldBusiness": "الأعمال",
+  "fieldDesign": "التصميم",
+  "fieldEngineering": "الهندسة",
+  "fieldHealth": "الصحة",
+  "fieldHumanities": "العلوم الإنسانية",
+  "fieldLaw": "القانون",
+  "fieldScience": "العلوم",
+  "fieldTechnology": "التكنولوجيا",
+  "fileTooBig": "حجم الملف أكبر من 10 ميغابايت. اختر ملفاً أصغر.",
+  "fileTypes": "يمكن إرفاق PDF أو صورة فقط (JPG أو PNG أو WebP).",
+  "filters": "تصفية",
+  "floor": "الطابق {floor}",
+  "@floor": {
+    "placeholders": {
+      "floor": {
+        "type": "String"
+      }
+    }
+  },
+  "formActivity": "اسم النشاط",
+  "formClub": "النادي",
+  "formDate": "التاريخ",
+  "formFaculty": "الكلية المنظّمة",
+  "formFinishedBody": "إذا أرسلت نموذج النادي، تظهر الفعالية في قائمة فعالياتك وتصلك تذكيراتها.",
+  "formFinishedTitle": "هل اكتمل التسجيل؟",
+  "formLink": "رابط نموذج Google",
+  "formReason": "سبب الغياب",
+  "formSubmitted": "سُلّم النموذج",
+  "formSubmittedNote": "ملاحظة شخصية لك فقط.",
+  "formTime": "الوقت",
+  "forYou": "حسب اهتماماتي",
+  "free": "مجانية",
+  "full": "اكتمل العدد",
+  "fullName": "الاسم الكامل",
+  "fullNameHelp": "كما تكتبه على النماذج الورقية.",
+  "getDirections": "الاتجاهات إلى المكان",
+  "googleFormBody": "سيفتح نموذج النادي على {host}. بعد إرساله، ارجع إلى التطبيق لإضافة الفعالية إلى قائمتك.",
+  "@googleFormBody": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "googleFormNote": "يدير النادي التسجيل والمقاعد من خلال نموذج Google.",
+  "googleFormTitle": "التسجيل من خلال نموذج Google",
+  "halls": "القاعات",
+  "happeningNow": "يحدث الآن",
+  "hasBooth": "للفعالية ركن مؤقت",
+  "hasBoothHelp": "حدّد مكانه على الخريطة.",
+  "howToFind": "كيفية الوصول إلى المكان",
+  "httpsNeeded": "أدخل رابطاً كاملاً يبدأ بـ https://",
+  "imageTypes": "اختر صورة PNG أو JPG أو WebP.",
+  "inactive": "غير فعّال",
+  "inbox": "الإشعارات",
+  "inPerson": "حضورياً",
+  "interests": "الاهتمامات",
+  "interestsHelp": "اختياري. تساعد في عرض الفعاليات المناسبة.",
+  "isOnline": "الفعالية عبر الإنترنت",
+  "joinWaitlist": "الانضمام إلى قائمة الانتظار",
+  "keepListing": "إبقاء الفعالية",
+  "language": "اللغة",
+  "later": "لاحقاً",
+  "leaveWaitlist": "مغادرة قائمة الانتظار",
+  "leaveWaitlistTitle": "مغادرة قائمة الانتظار؟",
+  "licenses": "تراخيص البرمجيات",
+  "link": "رابط",
+  "linkFailed": "تعذّر فتح الرابط",
+  "listingRemoved": "أُزيلت الفعالية",
+  "liveCheckIn": "تسجيل الحضور المباشر",
+  "liveNow": "الآن",
+  "loading": "جارٍ التحميل",
+  "locationDenied": "لا يمكن عرض موقعك. اسمح بالموقع من إعدادات الهاتف.",
+  "locationNeededBody": "تتحقق هذه الفعالية من قربك من المكان. يُستخدم موقعك مرة واحدة الآن، ولا يُحفظ.",
+  "locationNeededTitle": "يلزم الموقع لتسجيل الحضور",
+  "loginLabel": "البريد أو الرقم الجامعي",
+  "logoTooBig": "حجم الشعار أكبر من 2 ميغابايت. اختر صورة أصغر.",
+  "manageEvent": "إدارة الفعالية",
+  "manualCheckIn": "تسجيل يدوي",
+  "manualCheckInTag": "تسجيل يدوي",
+  "manualNote": "للطالب الذي لا تعمل كاميرته أو اتصاله.",
+  "manualReasonHelp": "يُحفظ السبب مع اسم من سجّل الحضور.",
+  "mapCredit": "بيانات الخريطة: {credit}",
+  "@mapCredit": {
+    "placeholders": {
+      "credit": {
+        "type": "String"
+      }
+    }
+  },
+  "markAllRead": "تحديد الكل كمقروء",
+  "markSubmitted": "سُلّم على الورق",
+  "message": "رسالة",
+  "messageHelp": "إشعار عادي للمشاركين.",
+  "meters": "{n} متر",
+  "@meters": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "movePin": "تغيير موقع الركن",
+  "mute": "كتم القناة",
+  "mutedNote": "كُتمت الرسائل. تصل التنبيهات المهمة دائماً.",
+  "myActivities": "سجل الأنشطة",
+  "nameAr": "الاسم بالعربية",
+  "nameEn": "الاسم بالإنجليزية",
+  "nameRequired": "أدخل الاسم الكامل",
+  "newLabel": "جديد",
+  "newPost": "منشور جديد",
+  "nextSteps": "الخطوات التالية",
+  "noActivities": "لا توجد أنشطة بعد",
+  "noActivitiesBody": "بعد تسجيل حضورك في فعالية، تُحفظ بياناتها هنا.",
+  "noClubEvents": "لا توجد فعاليات بعد",
+  "noClubEventsBody": "أنشئ أول فعالية وأرسلها للموافقة.",
+  "noClubs": "لا توجد أندية",
+  "noEvents": "لا توجد فعاليات قادمة",
+  "noEventsBody": "تظهر الفعاليات هنا بعد أن تنشرها الأندية.",
+  "noLectures": "لا توجد محاضرات بعد",
+  "noLecturesBody": "أضف كل محاضرة تتعارض مع وقت الفعالية.",
+  "noMapsApp": "لا يوجد تطبيق خرائط",
+  "noMapsAppBody": "ثبّت تطبيق خرائط، أو استخدم هذا الموقع: {point}",
+  "@noMapsAppBody": {
+    "placeholders": {
+      "point": {
+        "type": "String"
+      }
+    }
+  },
+  "none": "بدون",
+  "noNotifications": "لا توجد إشعارات",
+  "noNotificationsBody": "تظهر هنا التذكيرات وتغييرات فعالياتك.",
+  "noOutside": "لا توجد فعاليات خارج الجامعة حالياً",
+  "noOutsideBody": "تضيف الإدارة هنا المسابقات والورش والمؤتمرات.",
+  "noPast": "لا توجد فعاليات سابقة",
+  "noPlaceYet": "لم يُحدَّد المكان بعد",
+  "noPosts": "لا توجد رسائل بعد",
+  "noPostsOrganizer": "أرسل أول رسالة إلى المسجّلين.",
+  "noPostsStudent": "تظهر هنا رسائل المنظّمين وتنبيهاتهم.",
+  "noRegistrations": "لم يسجّل أحد بعد",
+  "noResults": "لا توجد نتائج",
+  "noResultsBody": "جرّب كلمة أخرى أو تصفية أقل.",
+  "noSeatLimit": "عدد المقاعد غير محدود",
+  "noSteps": "لم تُكتب خطوات الوصول إلى هذه القاعة بعد.",
+  "notAssigned": "غير معيّن",
+  "notAvailable": "غير متوفر",
+  "nothingNow": "لا توجد فعالية الآن",
+  "nothingThisWeek": "لا توجد فعاليات أخرى هذا الأسبوع",
+  "nothingToday": "لا توجد فعاليات أخرى اليوم",
+  "nothingWaiting": "لا توجد طلبات",
+  "nothingWaitingBody": "تظهر هنا فعاليات الأندية واقتراحاتها.",
+  "notificationSettings": "إعدادات الإشعارات",
+  "notificationsOff": "الإشعارات متوقفة. يمكن تفعيلها من إعدادات الهاتف.",
+  "notificationsOn": "تم تفعيل الإشعارات",
+  "notNow": "ليس الآن",
+  "notOnForm": "المكان. غير مطلوب في النموذج الورقي.",
+  "notSubmitted": "لم يُسلَّم على الورق",
+  "notSubmittedCount": "{n, plural, zero{} one{نشاط واحد لم يُسلَّم على الورق} two{نشاطان لم يُسلَّما على الورق} few{{n} أنشطة لم تُسلَّم على الورق} many{{n} نشاطاً لم يُسلَّم على الورق} other{{n} نشاط لم يُسلَّم على الورق}}",
+  "@notSubmittedCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "notYet": "ليس بعد",
+  "noUpcoming": "لا توجد فعاليات قادمة",
+  "noUpcomingBody": "تظهر هنا الفعاليات بعد التسجيل فيها.",
+  "noWaitlisted": "لا توجد فعاليات في الانتظار",
+  "numberFromEmail": "مأخوذ من بريد الجامعة، ولا يمكن تغييره.",
+  "numberNeeded": "أدخل رقماً صحيحاً",
+  "ofCapacity": "من {n, plural, one{مقعد واحد} two{مقعدين} few{{n} مقاعد} many{{n} مقعداً} other{{n} مقعد}}",
+  "@ofCapacity": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "officialSite": "الموقع الرسمي",
+  "officialSiteHelp": "رابط الجهة المنظّمة نفسها، ويبدأ بـ https://",
+  "offlineBanner": "لا يوجد اتصال. تُعرض آخر بيانات محفوظة.",
+  "offlineTitle": "لا يوجد اتصال",
+  "onboardingTitle": "بيانات الحساب",
+  "onCampus": "داخل الجامعة",
+  "online": "عبر الإنترنت",
+  "onWaitlist": "اسمك في قائمة الانتظار. سيصلك إشعار عند توفر مقعد.",
+  "openForm": "فتح النموذج",
+  "openOfficialSite": "فتح الموقع الرسمي",
+  "openSettings": "فتح الإعدادات",
+  "openSite": "فتح الموقع",
+  "openSiteBody": "سيفتح الموقع {host} في المتصفح. لا تديره الجامعة ولا هذا التطبيق.",
+  "@openSiteBody": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "openSiteTitle": "الانتقال إلى موقع خارجي",
+  "optionalLabel": "{label} (اختياري)",
+  "@optionalLabel": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "organizer": "الجهة المنظّمة",
+  "outsideAsu": "خارج الجامعة",
+  "outsideNote": "تُنظَّم هذه الفعالية خارج الجامعة، ولا تدير الجامعة التسجيل فيها.",
+  "outsideSuggestions": "اقتراحات من خارج الجامعة",
+  "partFailed": "تعذّر تحميل جزء من الصفحة. اسحب للأسفل للتحديث.",
+  "past": "السابقة",
+  "photoOf": "صورة {place}",
+  "@photoOf": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "pilotNote": "مشروع طلابي، نسخة تجريبية",
+  "pin": "تثبيت",
+  "pinned": "مثبّت",
+  "pinNeeded": "حدّد موقع الركن على الخريطة",
+  "place": "المكان",
+  "placeholderLogo": "شعار مؤقت",
+  "placeUnverified": "لم يُتحقَّق من هذا الموقع في الجامعة بعد، وقد لا يكون دقيقاً.",
+  "points": "النقاط",
+  "pointsByAdmin": "يحدد مسؤول الكلية نقاط الفعالية وعذر الغياب عند الموافقة.",
+  "pointsCount": "{n, plural, zero{0 نقطة} one{نقطة واحدة} two{نقطتان} few{{n} نقاط} many{{n} نقطة} other{{n} نقطة}}",
+  "@pointsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pointsHelp": "من 0 إلى 100. لا يمكن تعديلها بعد بدء تسجيل الحضور.",
+  "pointsLockNote": "حتى بدء تسجيل الحضور",
+  "pointsNotSet": "لم تُحدَّد النقاط بعد",
+  "pointsRange": "أدخل رقماً من 0 إلى 100",
+  "pointsRecordedNote": "تُسجَّل في التطبيق بعد الحضور",
+  "pointsReversed": "سُحبت النقاط",
+  "pointsReversedDone": "سُحبت النقاط وحُفظ السبب",
+  "posted": "أُرسل المنشور",
+  "postOptions": "خيارات المنشور",
+  "postText": "نص المنشور",
+  "president": "رئيس النادي",
+  "printPdf": "طباعة PDF",
+  "privacyPolicy": "سياسة الخصوصية",
+  "publish": "نشر",
+  "publishedEditNote": "الفعالية منشورة. يمكن تغيير الوقت والمكان والوصف والمقاعد، ويصل تنبيه إلى المسجّلين عند تغيير الوقت أو المكان.",
+  "qrChanges": "يتغيّر الرمز كل 30 ثانية، فلا تفيد صورته لاحقاً.",
+  "qrLabel": "رمز تسجيل الحضور. يمسحه الطلبة من التطبيق.",
+  "readOnlyChannel": "يكتب المنظّمون فقط في هذه القناة.",
+  "reason": "السبب",
+  "reasonGiven": "السبب: {reason}",
+  "@reasonGiven": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "recordedInApp": "مسجّلة في التطبيق",
+  "recordedInAppNote": "هذه النقاط مسجّلة في التطبيق فقط. تُحتسب في الجامعة بعد تسليم النموذج الورقي وقبوله.",
+  "register": "التسجيل في الفعالية",
+  "registered": "مسجّل",
+  "registeredCount": "{n, plural, zero{لا يوجد مسجّلون} one{مسجّل واحد} two{مسجّلان} few{{n} مسجّلين} many{{n} مسجّلاً} other{{n} مسجّل}}",
+  "@registeredCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "registerOnSite": "يتم التسجيل في موقع الجهة المنظّمة.",
+  "registration": "التسجيل",
+  "registrationCancelled": "أُلغي التسجيل",
+  "registrationClosed": "انتهى التسجيل",
+  "registrationsAndAttendance": "المسجّلون والحضور",
+  "reject": "رفض",
+  "rejectedBecause": "سبب الرفض: {reason}",
+  "@rejectedBecause": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "rejectHelp": "يصل السبب إلى النادي.",
+  "rejectTitle": "رفض الطلب",
+  "reminders": "التذكيرات",
+  "remindersHelp": "قبل الفعالية بيوم وبساعة.",
+  "remove": "إزالة",
+  "removeAdmin": "إزالة المسؤول",
+  "removedFromSaved": "أُزيلت من المحفوظات",
+  "removeFile": "إزالة الملف",
+  "removeLeaderBody": "سيفقد صلاحية إدارة النادي فوراً.",
+  "removeLeaderTitle": "إزالة {name}؟",
+  "@removeLeaderTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "removeListing": "إزالة الفعالية",
+  "removeListingTitle": "إزالة هذه الفعالية من التطبيق؟",
+  "removeRole": "إزالة {role}",
+  "@removeRole": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "removeStaff": "إزالة الموظف",
+  "removeStaffBody": "سيُحذف حسابه وصلاحياته، ولن يستطيع الدخول.",
+  "reportClosed": "أُغلق البلاغ",
+  "reportedBecause": "بلاغ: {reason}",
+  "@reportedBecause": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "reportHelp": "مثال: الرابط لا يعمل، أو الجهة غير معروفة.",
+  "reportListing": "الإبلاغ عن هذه الفعالية",
+  "reportReason": "سبب البلاغ",
+  "reports": "البلاغات",
+  "reportSent": "وصل البلاغ إلى الإدارة. شكراً لك.",
+  "reportTitle": "الإبلاغ عن الفعالية",
+  "requiredField": "هذا الحقل مطلوب",
+  "resendCode": "إرسال رمز جديد",
+  "resendIn": "رمز جديد بعد {n} ث",
+  "@resendIn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "retry": "إعادة المحاولة",
+  "reversedBecause": "سُحبت النقاط. السبب: {reason}",
+  "@reversedBecause": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "reversePoints": "سحب النقاط",
+  "reversePointsTitle": "سحب نقاط {name}",
+  "@reversePointsTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "review": "مراجعة",
+  "rosterPrivacy": "تظهر الأسماء والأرقام الجامعية للمنظّمين والإدارة فقط.",
+  "save": "حفظ",
+  "saveChanges": "حفظ التغييرات",
+  "saved": "تم الحفظ",
+  "savedOutside": "محفوظة من خارج الجامعة",
+  "saveDraft": "حفظ كمسودة",
+  "savedWithReminder": "حُفظت. سيصلك تذكير قبل آخر موعد للتسجيل بيوم.",
+  "scanAgain": "إعادة المسح",
+  "scanCode": "مسح رمز الحضور",
+  "scanHelp": "وجّه الكاميرا نحو الرمز الظاهر على شاشة المنظّم.",
+  "searchHint": "ابحث عن فعالية أو نادٍ",
+  "seatCount": "{n, plural, one{مقعد واحد} two{مقعدان} few{{n} مقاعد} many{{n} مقعداً} other{{n} مقعد}}",
+  "@seatCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "seats": "عدد المقاعد",
+  "seatsByClub": "يدير النادي المقاعد في نموذج Google",
+  "seatsHelp": "اتركه فارغاً إذا كان العدد غير محدود.",
+  "seatsLeft": "{n, plural, zero{لا توجد مقاعد متاحة} one{بقي مقعد واحد} two{بقي مقعدان} few{بقيت {n} مقاعد} many{بقي {n} مقعداً} other{بقي {n} مقعد}}",
+  "@seatsLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "sendAlert": "إرسال التنبيه",
+  "sendCode": "إرسال رمز الدخول",
+  "sendMessage": "إرسال الرسالة",
+  "sendReport": "إرسال البلاغ",
+  "sendSuggestion": "إرسال الاقتراح",
+  "sentForApproval": "أُرسلت الفعالية للموافقة",
+  "settings": "الإعدادات",
+  "showMyPosition": "عرض موقعي",
+  "showOnMap": "عرض على الخريطة",
+  "showResults": "عرض النتائج",
+  "signIn": "تسجيل الدخول",
+  "signInBody": "لا حاجة إلى كلمة مرور. يصلك رمز على بريد الجامعة.",
+  "signInTitle": "تسجيل الدخول",
+  "signOut": "تسجيل الخروج",
+  "signOutTitle": "تسجيل الخروج؟",
+  "signPaperToo": "لا يغني ذلك عن التوقيع على كشف الحضور الورقي إذا طلبه المنظّم.",
+  "staffEmail": "بريد الموظف",
+  "staffSignIn": "دخول الموظفين",
+  "staffWhoCanSignIn": "الموظفون المسموح لهم بالدخول",
+  "start": "بدء الاستخدام",
+  "starts": "البداية",
+  "statusCancelled": "ملغاة",
+  "statusCompleted": "منتهية",
+  "statusDraft": "مسودة",
+  "statusPending": "بانتظار الموافقة",
+  "statusPublished": "منشورة",
+  "statusRejected": "مرفوضة",
+  "studentCheckedIn": "سُجّل حضور الطالب",
+  "studentNumber": "الرقم الجامعي",
+  "studentNumberInvalid": "أدخل الرقم الجامعي بالأرقام فقط",
+  "studentSignIn": "دخول الطلبة",
+  "submitForApproval": "إرسال للموافقة",
+  "submittedNote": "ملاحظة شخصية لتتبّع ما سلّمته. لا تصل إلى الجامعة.",
+  "submittedOnPaper": "سُلّم على الورق",
+  "suggestionSent": "أُرسل الاقتراح للموافقة",
+  "suggestNote": "يراجع مسؤول الكلية الاقتراح قبل أن يظهر للطلبة.",
+  "suggestOutside": "اقتراح فعالية خارج الجامعة",
+  "tabHome": "الرئيسية",
+  "tabMap": "الخريطة",
+  "tabMyEvents": "فعالياتي",
+  "tabProfile": "الحساب",
+  "teamSize": "حجم الفريق",
+  "thisWeek": "هذا الأسبوع",
+  "titleAr": "العنوان بالعربية",
+  "titleEn": "العنوان بالإنجليزية",
+  "today": "اليوم",
+  "type": "النوع",
+  "typeCompetition": "مسابقة",
+  "typeConference": "مؤتمر",
+  "typeCultural": "ثقافية",
+  "typeExhibition": "معرض",
+  "typeHackathon": "هاكاثون",
+  "typeLecture": "محاضرة",
+  "typeOther": "أخرى",
+  "typeSports": "رياضية",
+  "typeVolunteering": "تطوع",
+  "typeWorkshop": "ورشة عمل",
+  "undoSubmitted": "تراجع عن التسليم",
+  "universityLogo": "شعار الجامعة",
+  "universityWide": "على مستوى الجامعة",
+  "unmute": "إلغاء الكتم",
+  "unmuted": "عادت رسائل القناة",
+  "unpin": "إلغاء التثبيت",
+  "unreadCount": "{n, plural, zero{لا جديد} one{رسالة جديدة} two{رسالتان جديدتان} few{{n} رسائل جديدة} many{{n} رسالة جديدة} other{{n} رسالة جديدة}}",
+  "@unreadCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "unsave": "إزالة من المحفوظات",
+  "upcoming": "القادمة",
+  "useGoogleForm": "التسجيل من خلال نموذج Google",
+  "useGoogleFormHelp": "لا يدير التطبيق المقاعد في هذه الحالة.",
+  "usePin": "اعتماد الموقع",
+  "viewAsStudent": "عرض كما يراها الطالب",
+  "waitingForAdmin": "بانتظار موافقة مسؤول الكلية.",
+  "waitlisted": "قائمة الانتظار",
+  "waitlistNote": "عند توفر مقعد، ينتقل إليك تلقائياً ويصلك إشعار.",
+  "walkIns": "قبول الحضور بلا تسجيل",
+  "walkInsAllowed": "يمكن الحضور بلا تسجيل",
+  "walkInsHelp": "يستطيع أي طالب مسح الرمز عند الباب.",
+  "whoCanJoin": "من يستطيع المشاركة",
+  "whyNotifications": "فعّل الإشعارات ليصلك تذكير قبل الفعالية، وتنبيه إذا تغيّر الوقت أو المكان.",
+  "yes": "نعم",
+  "youAreRegistered": "تم تسجيلك",
+  "youAreWaitlisted": "اسمك في قائمة الانتظار",
+  "yourPosition": "موقعك الحالي"
+}

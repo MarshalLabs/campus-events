@@ -6,6 +6,7 @@ import 'package:campus_events/features/absence/domain/absence.dart';
 import 'package:campus_events/features/admin/domain/admin.dart';
 import 'package:campus_events/features/auth/domain/auth.dart';
 import 'package:campus_events/features/campus_map/domain/place.dart';
+import 'package:campus_events/features/campus_map/domain/route.dart';
 import 'package:campus_events/features/channels/domain/channel.dart';
 import 'package:campus_events/features/check_in/domain/check_in.dart';
 import 'package:campus_events/features/events/domain/event.dart';
@@ -22,24 +23,27 @@ DateTime at(int hours, [int minutes = 0]) => now.add(Duration(hours: hours, minu
 
 const itFaculty = Faculty(id: 'f1', nameAr: 'كلية تكنولوجيا المعلومات', nameEn: 'Faculty of Information Technology');
 const artsFaculty = Faculty(id: 'f2', nameAr: 'كلية الفنون والتصميم', nameEn: 'Faculty of Art and Design');
-const club = Club(id: 'c1', nameAr: 'نادي الأمن السيبراني', nameEn: 'Cybersecurity Club', facultyId: 'f1', contact: 'club@example.com');
+const club = Club(id: 'c1', nameAr: 'نادي هندسة البرمجيات', nameEn: 'Software Engineering Club', facultyId: 'f1', contact: 'club@example.com');
 const artClub = Club(id: 'c2', nameAr: 'نادي الفنون', nameEn: 'Art Club', facultyId: 'f2');
 const library = Place(id: 'p1', nameAr: 'المكتبة', nameEn: 'Library', type: 'building', lat: 32.0391, lng: 35.9012);
 const hall = Place(id: 'p2', nameAr: 'قاعة 201', nameEn: 'Hall 201', type: 'hall', lat: 32.0391, lng: 35.9012, parent: library, floor: '2',
     directionsAr: 'ادخل من الباب الرئيسي.\nاصعد إلى الطابق الثاني.\nالقاعة على اليسار.', directionsEn: 'Enter by the main door.\nGo up to the second floor.\nThe hall is on the left.');
 
-Event event(String id, {String ar = 'مقدمة في الأمن السيبراني', String en = 'Introduction to cybersecurity', DateTime? starts, DateTime? ends, Club by = club, int? capacity, int registered = 0, int? points = 5,
-    EventStatus status = EventStatus.published, bool walkIns = false, bool excuses = false, String? form, Booth? booth, Place? place = hall, String? rejection}) {
+Event event(String id, {String ar = 'ورشة أساسيات Git', String en = 'Git basics workshop', EventType type = EventType.workshop, DateTime? created, DateTime? starts, DateTime? ends, Club by = club, int? capacity, int registered = 0, int? points = 5,
+    EventStatus status = EventStatus.published, bool walkIns = false, bool excuses = false, String? form, Booth? booth, Place? place = hall, String? rejection, (String, String)? about}) {
   final s = starts ?? at(3);
-  return Event(id: id, club: by, faculty: by == club ? itFaculty : artsFaculty, titleAr: ar, titleEn: en, type: EventType.workshop, status: status, startsAt: s, endsAt: ends ?? s.add(const Duration(hours: 2)),
+  return Event(id: id, club: by, faculty: by == club ? itFaculty : artsFaculty, titleAr: ar, titleEn: en, type: type, createdAt: created, status: status, startsAt: s, endsAt: ends ?? s.add(const Duration(hours: 2)),
       checkInOpensAt: s.subtract(const Duration(minutes: 15)), checkInClosesAt: (ends ?? s.add(const Duration(hours: 2))).add(const Duration(minutes: 15)), place: place, booth: booth, capacity: capacity, registeredCount: registered,
       points: points, allowsWalkIns: walkIns, excusesAbsence: excuses, registrationUrl: form, rejectionReason: rejection,
-      descriptionAr: 'ورشة عملية للمبتدئين عن حماية الحسابات وكلمات المرور.', descriptionEn: 'A hands-on workshop for beginners about protecting accounts and passwords.');
+      descriptionAr: about?.$1 ?? 'ورشة عملية للمبتدئين عن حفظ نسخ المشروع والعمل عليه مع الفريق.', descriptionEn: about?.$2 ?? 'A hands-on workshop for beginners about saving versions of a project and working on it as a team.');
 }
 
 ExternalEvent outside(String id, {DateTime? deadline, double fee = 0, bool online = false, ExternalStatus status = ExternalStatus.published, String? clubId}) => ExternalEvent(id: id, titleAr: 'هاكاثون المدن الذكية', titleEn: 'Smart cities hackathon',
     descriptionAr: 'مسابقة لمدة يومين لفرق الطلبة.', descriptionEn: 'A two-day contest for student teams.', type: ExternalType.hackathon, field: ExternalField.technology, organizer: 'Example Foundation', startsAt: at(240), endsAt: at(264),
     deadline: deadline ?? at(60), officialUrl: 'https://hackathon.example.org/apply', status: status, isOnline: online, city: 'عمّان', place: 'مركز المعارض', fee: fee, eligibility: 'طلبة الجامعات', teamSize: '3 - 5', clubId: clubId);
+
+RouteStep routeStep(int n, String en, String ar, {StartPoint start = StartPoint.gate, bool stepFree = false, StepPicture picture = StepPicture.path, int? minutes}) =>
+    RouteStep(start: start, isStepFree: stepFree, position: n, titleAr: ar, titleEn: en, picture: picture, minutes: minutes);
 
 const student = Profile(id: 'u1', studentNumber: '900000001', fullName: 'سارة طالبة تجريبية', facultyId: 'f1', interests: ['workshop']);
 const president = Profile(id: 'u2', studentNumber: '900000021', fullName: 'رئيس تجريبي', facultyId: 'f1', clubs: [ClubRole(clubId: 'c1', role: 'president')]);
@@ -78,13 +82,18 @@ class World {
     ChannelPost(id: 'm2', eventId: 'today', kind: PostKind.message, body: 'أحضروا الحاسوب المحمول.', createdAt: at(-3), linkUrl: 'https://example.com/a', attachment: 'today/171_plan.pdf', isEdited: true),
   ];
   List<AppNotification> inbox = [
-    AppNotification(id: 'n1', type: 'channel_alert', title: 'تغيّر المكان', body: 'مقدمة في الأمن السيبراني: قاعة 201', targetType: 'channel', targetId: 'today', createdAt: at(-2), isRead: false),
+    AppNotification(id: 'n1', type: 'channel_alert', title: 'تغيّر المكان', body: 'ورشة أساسيات Git: قاعة 201', targetType: 'channel', targetId: 'today', createdAt: at(-2), isRead: false),
     AppNotification(id: 'n2', type: 'reminder', title: 'تذكير', body: 'تبدأ الفعالية غداً', targetType: 'event', targetId: 'today', createdAt: at(-20), isRead: true),
   ];
   List<Attendee> roster = [
     Attendee(userId: 'a', name: 'طالب تجريبي أول', studentNumber: '900000002', status: 'registered', attendanceId: 'at1', checkedInAt: at(0)),
     Attendee(userId: 'b', name: 'طالب تجريبي ثانٍ', studentNumber: '900000003', status: 'registered', attendanceId: 'at2', checkedInAt: at(0, 5), isManual: true, reason: 'الكاميرا لا تعمل'),
     const Attendee(userId: 'c', name: 'طالب تجريبي ثالث', studentNumber: '900000004', status: 'waitlisted'),
+  ];
+  List<RouteStep> steps = [
+    routeStep(1, 'Enter by the main gate', 'ادخل من البوابة الرئيسية', picture: StepPicture.gate, minutes: 1), routeStep(2, 'Go up the stairs', 'اصعد الدرج', picture: StepPicture.stairs, minutes: 2),
+    routeStep(3, 'The hall is on the left', 'القاعة على اليسار', picture: StepPicture.door, minutes: 1),
+    routeStep(1, 'Take the ramp', 'استخدم المنحدر', stepFree: true, minutes: 3), routeStep(1, 'Leave the parking', 'اخرج من الموقف', start: StartPoint.parking),
   ];
   Map<String, int> unread = {'today': 2};
   Failure? scanError;
@@ -189,7 +198,7 @@ class FakeExternal implements ExternalEventsRepository {
   @override
   Future<List<ExternalEvent>> waiting() async => w.ok(w.external.where((e) => e.status == ExternalStatus.pending).toList());
   @override
-  Future<List<ExternalReport>> openReports() async => w.ok(const [ExternalReport(eventId: 'x1', title: 'هاكاثون المدن الذكية', reason: 'الرابط لا يعمل')]);
+  Future<List<ExternalReport>> openReports() async => w.ok([if (w.external.any((e) => e.id == 'x1')) const ExternalReport(eventId: 'x1', title: 'هاكاثون المدن الذكية', reason: 'الرابط لا يعمل')]);
   @override
   Future<void> review(String id, {required bool approve, String? reason}) async => w.calls.add('review $id $approve $reason');
   @override
@@ -204,6 +213,8 @@ class FakePlaces implements PlacesRepository, MapsLauncher {
   bool hasMaps = true;
   @override
   Future<List<Place>> places() async => w.ok(const [library, hall]);
+  @override
+  Future<WalkRoutes> routes(String placeId) async => w.ok(WalkRoutes(placeId == hall.id || placeId == library.id ? w.steps : const []));
   @override
   Future<bool> walkTo(double lat, double lng) async {
     w.calls.add('walk $lat,$lng');
@@ -333,7 +344,7 @@ class FakeOrganizer implements OrganizerRepository, FileOutput {
   @override
   Future<void> saveClub(String id, {String? description, String? contact, String? logoUrl}) async => w.calls.add('club $description');
   @override
-  Future<String> uploadLogo(String id, Uint8List b, String m) async => 'https://example.com/logo.png';
+  Future<String> uploadImage(String id, Uint8List b, String m, {String name = 'logo'}) async => 'https://example.com/$name.png';
   @override
   Future<void> shareCsv(String name, String content) async => csv = content;
   @override

@@ -13,9 +13,9 @@ class SplashScreen extends ConsumerWidget {
     if (profile.hasError && !profile.isLoading) {
       return Scaffold(body: SafeArea(child: ErrorState(error: profile.error!, onRetry: () => ref.invalidate(profileProvider))));
     }
-    return OnHeader(child: Scaffold(
-      backgroundColor: context.colors.header,
-      body: const SafeArea(child: Padding(padding: EdgeInsets.all(Space.xl), child: Align(alignment: AlignmentDirectional.bottomStart, child: BrandMark(size: 88, onDark: true)))),
+    return OnDark(child: Scaffold(
+      backgroundColor: AppColors.night,
+      body: const SafeArea(child: Padding(padding: EdgeInsets.all(Space.xl), child: Align(alignment: AlignmentDirectional.bottomStart, child: BrandMark(color: AppColors.onNight)))),
     ));
   }
 }

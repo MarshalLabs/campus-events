@@ -4,6 +4,7 @@ import 'package:intl/intl.dart' show Bidi;
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/l10n.dart';
+import '../art/icons.dart';
 import '../config/brand.dart';
 import '../error/failure.dart';
 import '../error/failure_text.dart';
@@ -29,14 +30,18 @@ extension ContextX on BuildContext {
 /// Keeps emails, links and numbers left to right inside Arabic text.
 String ltr(String s) => '\u2066$s\u2069';
 
-/// The dark header colour behind the system status bar, with light system icons on it.
-class OnHeader extends StatelessWidget {
-  const OnHeader({super.key, required this.child});
+/// Light system icons over a dark picture or a full blue screen.
+class OnDark extends StatelessWidget {
+  const OnDark({super.key, required this.child, this.enabled = true});
+  final bool enabled;
   final Widget child;
   @override
-  Widget build(BuildContext context) => AnnotatedRegion<SystemUiOverlayStyle>(
+  Widget build(BuildContext context) => !enabled ? child : AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light.copyWith(statusBarColor: Colors.transparent), child: child);
 }
+
+/// An icon of the design ([GateIcon]) or a Material one.
+Widget iconFor(Object icon, {double? size, Color? color}) => icon is GateIcon ? LineIcon(icon, size: size, color: color) : Icon(icon as IconData, size: size, color: color);
 
 /// Text written by people. An Arabic message keeps its own direction inside the
 /// English app, and the other way round, but starts at the same side as the rest.
@@ -64,26 +69,30 @@ class AsyncView<T> extends StatelessWidget {
       };
 }
 
+/// Grey shapes in the place of a list, so the page does not jump when it arrives.
 class LoadingState extends StatelessWidget {
-  const LoadingState({super.key});
+  const LoadingState({super.key, this.rows = 4});
+  final int rows;
   @override
-  Widget build(BuildContext context) => Semantics(
-        label: context.l.loading,
-        liveRegion: true,
-        child: ExcludeSemantics(
-          child: ListView(
-            shrinkWrap: true, physics: const NeverScrollableScrollPhysics(), padding: const EdgeInsets.all(Space.lg),
-            children: [
-              for (final w in const [0.4, 1.0, 1.0, 1.0])
-                FractionallySizedBox(
-                  alignment: AlignmentDirectional.centerStart, widthFactor: w,
-                  child: Container(height: w < 1 ? 20 : 88, margin: const EdgeInsets.only(bottom: Space.md),
-                      decoration: BoxDecoration(color: context.colors.soft, borderRadius: Corner.medium)),
-                ),
-            ],
-          ),
-        ),
-      );
+  Widget build(BuildContext context) {
+    Widget bar(double w, double h) => FractionallySizedBox(widthFactor: w, child: Container(height: h, margin: const EdgeInsets.only(bottom: Space.sm), decoration: BoxDecoration(color: context.colors.soft, borderRadius: Corner.small)));
+    return Semantics(
+      label: context.l.loading, liveRegion: true,
+      child: ExcludeSemantics(
+        child: ListView(shrinkWrap: true, physics: const NeverScrollableScrollPhysics(), padding: const EdgeInsets.symmetric(horizontal: Space.edge, vertical: Space.md), children: [
+          for (var i = 0; i < rows; i++)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: Space.sm),
+              child: Row(children: [
+                Container(width: 56, height: 68, decoration: BoxDecoration(color: context.colors.soft, borderRadius: const BorderRadius.vertical(top: Radius.circular(28), bottom: Radius.circular(Corner.foot)))),
+                const SizedBox(width: Corner.foot),
+                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [bar(.7, 18), bar(.9, 14), bar(.4, 12)])),
+              ]),
+            ),
+        ]),
+      ),
+    );
+  }
 }
 
 class ErrorState extends StatelessWidget {
@@ -119,32 +128,25 @@ class EmptyState extends StatelessWidget {
       );
 }
 
-enum Tone { neutral, success, warning, danger, accent }
+/// [plain] is white, for a label on a picture. [accent] is only for "Happening now".
+enum Tone { neutral, plain, success, warning, danger, accent }
 
-/// Status with an icon and words, so it never depends on colour alone.
+/// One status in words on a solid label. Lists show at most one.
 class StatusTag extends StatelessWidget {
-  const StatusTag(this.label, {super.key, required this.icon, this.tone = Tone.neutral});
+  const StatusTag(this.label, {super.key, this.tone = Tone.neutral});
   final String label;
-  final IconData icon;
   final Tone tone;
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final (bg, fg) = switch (tone) {
-      Tone.neutral => (c.soft, c.text),
-      Tone.success => (c.successSoft, c.success),
-      Tone.warning => (c.warningSoft, c.warning),
-      Tone.danger => (c.dangerSoft, c.danger),
-      Tone.accent => (c.accent, c.onAccent),
+      Tone.neutral => (c.neutralSoft, c.neutral), Tone.plain => (AppColors.onNight, AppColors.night), Tone.success => (c.successSoft, c.success), Tone.warning => (c.warningSoft, c.warning),
+      Tone.danger => (c.dangerSoft, c.danger), Tone.accent => (c.accent, c.onAccent),
     };
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: Space.sm, vertical: Space.xs),
-      decoration: BoxDecoration(color: bg, borderRadius: Corner.small),
-      child: Row(mainAxisSize: MainAxisSize.min, children: [
-        ExcludeSemantics(child: Icon(icon, size: 15, color: fg)),
-        const SizedBox(width: Space.xs),
-        Flexible(child: Text(label, style: context.text.labelMedium!.copyWith(color: fg))),
-      ]),
+      constraints: const BoxConstraints(minHeight: 28), padding: const EdgeInsets.symmetric(horizontal: Space.md, vertical: 3),
+      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(14)),
+      child: Text(label, style: context.text.labelMedium!.copyWith(color: fg, height: 1.5)),
     );
   }
 }
@@ -188,7 +190,7 @@ class Notice extends StatelessWidget {
     final c = context.colors;
     final (bg, fg) = switch (tone) { Tone.warning => (c.warningSoft, c.warning), Tone.danger => (c.dangerSoft, c.danger), Tone.success => (c.successSoft, c.success), _ => (c.soft, c.text) };
     return Container(
-      width: double.infinity, padding: const EdgeInsets.all(Space.md),
+      width: double.infinity, padding: const EdgeInsets.symmetric(horizontal: 14, vertical: Space.md),
       decoration: BoxDecoration(color: bg, borderRadius: Corner.medium),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         ExcludeSemantics(child: Icon(icon, size: 20, color: fg)),
@@ -199,17 +201,14 @@ class Notice extends StatelessWidget {
   }
 }
 
+/// A plain surface that groups things. No border, no shadow.
 class Panel extends StatelessWidget {
-  const Panel({super.key, required this.child, this.padding = const EdgeInsets.all(Space.lg)});
+  const Panel({super.key, required this.child, this.padding = const EdgeInsets.all(Space.lg), this.color});
   final Widget child;
   final EdgeInsetsGeometry padding;
+  final Color? color;
   @override
-  Widget build(BuildContext context) => Material(
-        color: context.colors.surface,
-        shape: RoundedRectangleBorder(borderRadius: Corner.medium, side: BorderSide(color: context.colors.line)),
-        clipBehavior: Clip.antiAlias,
-        child: Padding(padding: padding, child: child),
-      );
+  Widget build(BuildContext context) => Material(color: color ?? context.colors.soft, borderRadius: BorderRadius.circular(Corner.footLarge), clipBehavior: Clip.antiAlias, child: Padding(padding: padding, child: child));
 }
 
 class SectionTitle extends StatelessWidget {
@@ -219,7 +218,7 @@ class SectionTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(top: Space.xl, bottom: Space.sm),
-        child: Row(children: [Expanded(child: Semantics(header: true, child: Text(text, style: context.text.titleMedium))), ?trailing]),
+        child: Row(children: [Expanded(child: Semantics(header: true, child: Text(text, style: context.text.titleLarge!.copyWith(fontSize: 20)))), ?trailing]),
       );
 }
 
@@ -228,7 +227,9 @@ class BusyButton extends StatefulWidget {
   const BusyButton({super.key, required this.label, required this.onPressed, this.icon, this.outlined = false, this.danger = false, this.expand = true});
   final String label;
   final Future<void> Function()? onPressed;
-  final IconData? icon;
+
+  /// A [GateIcon] or an [IconData].
+  final Object? icon;
   final bool outlined, danger, expand;
   @override
   State<BusyButton> createState() => _BusyButtonState();
@@ -256,34 +257,38 @@ class _BusyButtonState extends State<BusyButton> {
       if (_busy)
         SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: widget.outlined ? c.primary : c.onPrimary, semanticsLabel: context.l.loading))
       else if (widget.icon != null)
-        Icon(widget.icon, size: 20),
+        iconFor(widget.icon!, size: 22),
       if (_busy || widget.icon != null) const SizedBox(width: Space.sm),
       Flexible(child: Text(widget.label, textAlign: TextAlign.center)),
     ]);
     final button = widget.outlined
-        ? OutlinedButton(onPressed: onPressed, style: widget.danger ? OutlinedButton.styleFrom(foregroundColor: c.danger, side: BorderSide(color: c.danger)) : null, child: child)
+        ? OutlinedButton(onPressed: onPressed, style: widget.danger ? OutlinedButton.styleFrom(backgroundColor: c.soft, foregroundColor: c.danger) : null, child: child)
         : FilledButton(onPressed: onPressed, style: widget.danger ? FilledButton.styleFrom(backgroundColor: c.danger, foregroundColor: c.surface) : null, child: child);
     return widget.expand ? SizedBox(width: double.infinity, child: button) : button;
   }
 }
 
-/// The one main action, fixed at the bottom of the screen.
+/// The one main action, fixed at the bottom of the screen. Short facts about it
+/// can sit beside it, as on event details.
 class BottomAction extends StatelessWidget {
-  const BottomAction({super.key, required this.child, this.note});
+  const BottomAction({super.key, required this.child, this.note, this.beside});
   final Widget child;
   final String? note;
+  final Widget? beside;
   @override
-  Widget build(BuildContext context) => Material(
-        color: context.colors.surface,
-        shape: Border(top: BorderSide(color: context.colors.line)),
-        child: SafeArea(
-          top: false, minimum: const EdgeInsets.all(Space.lg),
-          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            if (note != null) Padding(padding: const EdgeInsets.only(bottom: Space.sm), child: Text(note!, style: context.text.bodySmall!.copyWith(color: context.colors.muted), textAlign: TextAlign.center)),
-            child,
-          ]),
-        ),
-      );
+  Widget build(BuildContext context) {
+    final stack = beside != null && context.largeText;
+    return Material(
+      color: context.colors.background,
+      child: SafeArea(
+        top: false, minimum: const EdgeInsets.fromLTRB(Space.edge, 14, Space.edge, Space.edge),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          if (note != null) Padding(padding: const EdgeInsets.only(bottom: Space.sm), child: Text(note!, style: context.text.bodySmall!.copyWith(color: context.colors.muted), textAlign: TextAlign.center)),
+          if (beside == null) child else if (stack) ...[beside!, const SizedBox(height: Space.sm), child] else Row(children: [ConstrainedBox(constraints: const BoxConstraints(maxWidth: 150), child: beside), const SizedBox(width: Space.lg), Expanded(child: child)]),
+        ]),
+      ),
+    );
+  }
 }
 
 /// One line of a paper form: label, value, and a copy button.
@@ -298,7 +303,7 @@ class FormLine extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: Space.sm),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(label, style: context.text.labelSmall!.copyWith(color: context.colors.muted)),
+                Text(label, style: context.text.bodySmall!.copyWith(color: context.colors.muted)),
                 Text(value, style: context.text.bodyLarge),
               ]),
             ),
@@ -358,20 +363,16 @@ class _AskTextState extends State<_AskText> {
       );
 }
 
-/// The university's logo and name.
+/// The university's name. Its logo appears only when the official file is in the
+/// project and the university has approved it.
 class BrandMark extends StatelessWidget {
-  const BrandMark({super.key, this.size = 64, this.onDark = false});
-  final double size;
-  final bool onDark;
+  const BrandMark({super.key, this.color});
+  final Color? color;
   @override
-  Widget build(BuildContext context) {
-    final color = onDark ? context.colors.onHeader : context.colors.text;
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Image.asset(Brand.logoAsset, width: size, height: size, semanticLabel: Brand.logoIsOfficial ? context.l.universityLogo : context.l.placeholderLogo),
-      const SizedBox(height: Space.md),
-      Text(context.lang == 'ar' ? Brand.universityAr : Brand.universityEn, style: context.text.titleMedium!.copyWith(color: color)),
-    ]);
-  }
+  Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        if (Brand.logoAsset case final logo? when Brand.approvedByUniversity) Padding(padding: const EdgeInsets.only(bottom: Space.md), child: Image.asset(logo, width: 64, height: 64, semanticLabel: context.l.universityLogo)),
+        Text(context.lang == 'ar' ? Brand.universityAr : Brand.universityEn, style: context.text.titleSmall!.copyWith(color: color)),
+      ]);
 }
 
 class OfflineBanner extends ConsumerWidget {
@@ -382,7 +383,7 @@ class OfflineBanner extends ConsumerWidget {
     return Semantics(
       liveRegion: true,
       child: Container(
-        width: double.infinity, color: context.colors.warningSoft, padding: const EdgeInsets.symmetric(horizontal: Space.lg, vertical: Space.sm),
+        width: double.infinity, color: context.colors.warningSoft, padding: const EdgeInsets.symmetric(horizontal: Space.edge, vertical: Space.sm),
         child: Row(children: [
           Icon(Icons.wifi_off_rounded, size: 18, color: context.colors.warning),
           const SizedBox(width: Space.sm),
@@ -408,6 +409,6 @@ class RefreshList extends StatelessWidget {
             if (context.mounted) context.sayError(e);
           }
         },
-        child: ListView(padding: padding ?? const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.huge), children: children),
+        child: ListView(padding: padding ?? const EdgeInsets.fromLTRB(Space.edge, 0, Space.edge, Space.huge), children: children),
       );
 }

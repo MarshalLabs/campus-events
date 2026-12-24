@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart' show Brightness;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -34,3 +35,16 @@ class LocaleSetting extends Notifier<String> {
 }
 
 final localeProvider = NotifierProvider<LocaleSetting, String>(LocaleSetting.new);
+
+/// Light, dark, or null to follow the phone.
+class ThemeSetting extends Notifier<Brightness?> {
+  @override
+  Brightness? build() => switch (ref.watch(prefsProvider).getString('theme')) { 'light' => Brightness.light, 'dark' => Brightness.dark, _ => null };
+  Future<void> set(Brightness? b) async {
+    state = b;
+    final p = ref.read(prefsProvider);
+    b == null ? await p.remove('theme') : await p.setString('theme', b.name);
+  }
+}
+
+final themeProvider = NotifierProvider<ThemeSetting, Brightness?>(ThemeSetting.new);

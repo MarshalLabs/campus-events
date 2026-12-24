@@ -3,8 +3,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/fields.dart';
+import '../../../core/widgets/layout.dart';
 import '../../../core/widgets/ui.dart';
 import '../../auth/domain/auth.dart';
+import '../../auth/presentation/account_button.dart';
 import '../../auth/presentation/providers.dart';
 import '../domain/admin.dart';
 import 'providers.dart';
@@ -41,10 +43,11 @@ class PeopleAdminScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l, admins = ref.watch(facultyAdminsProvider), staff = ref.watch(staffProvider);
-    void sheet([Faculty? f]) => showModalBottomSheet<void>(context: context, isScrollControlled: true, useSafeArea: true, builder: (_) => _FacultySheet(f, onSave: (ar, en) => _run(context, ref, (r) => r.saveFaculty(id: f?.id, nameAr: ar, nameEn: en))));
+    void sheet([Faculty? f]) => showModalBottomSheet<void>(context: context, isScrollControlled: true, useSafeArea: true, useRootNavigator: true, builder: (_) => _FacultySheet(f, onSave: (ar, en) => _run(context, ref, (r) => r.saveFaculty(id: f?.id, nameAr: ar, nameEn: en))));
     return Scaffold(
-      appBar: AppBar(title: Text(l.facultiesAndAdmins)),
-      body: AsyncView(
+      body: Column(children: [
+        TabHeader(leading: const AccountButton(), title: l.tabPeople),
+        Expanded(child: AsyncView(
         value: ref.watch(facultiesProvider), onRetry: () => ref.invalidate(facultiesProvider),
         builder: (faculties) => RefreshList(
           onRefresh: () async {
@@ -63,7 +66,7 @@ class PeopleAdminScreen extends ConsumerWidget {
                 children: [
                   for (final a in (admins.value ?? const <FacultyAdmin>[]).where((a) => a.facultyId == f.id))
                     ListTile(title: Text(a.name ?? ltr(a.email)), subtitle: a.name == null ? null : Text(ltr(a.email)), trailing: IconButton(tooltip: l.removeAdmin, icon: const Icon(Icons.person_remove_outlined), onPressed: () async {
-                      if (await confirm(context, title: l.removeLeaderTitle(a.name ?? a.email), yes: l.remove, danger: true) && context.mounted) await _run(context, ref, (r) => r.removeAdmin(a.roleId));
+                      if (await confirm(context, title: l.removeLeaderTitle(a.name ?? ltr(a.email)), body: l.removeAdminBody, yes: l.remove, danger: true) && context.mounted) await _run(context, ref, (r) => r.removeAdmin(a.roleId));
                     })),
                   Wrap(children: [
                     TextButton(onPressed: () => _addAdmin(context, ref, f), child: Text(l.addAdmin)),
@@ -81,7 +84,8 @@ class PeopleAdminScreen extends ConsumerWidget {
               })),
           ],
         ),
-      ),
+        )),
+      ]),
     );
   }
 }
@@ -106,7 +110,7 @@ class _FacultySheetState extends State<_FacultySheet> {
 
   @override
   Widget build(BuildContext context) => SingleChildScrollView(
-        padding: EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.lg + MediaQuery.viewInsetsOf(context).bottom),
+        padding: EdgeInsets.fromLTRB(Space.edge, 0, Space.edge, Space.edge + MediaQuery.viewInsetsOf(context).bottom),
         child: Form(
           key: _key,
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [

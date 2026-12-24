@@ -1,3 +1,5 @@
+import 'route.dart';
+
 class Place {
   const Place({required this.id, required this.nameAr, required this.nameEn, required this.type, required this.lat, required this.lng,
     this.parent, this.floor, this.directionsAr, this.directionsEn, this.photoUrl, this.isVerified = false});
@@ -22,6 +24,9 @@ class Booth {
 
 abstract interface class PlacesRepository {
   Future<List<Place>> places();
+
+  /// Written routes to a place. Kept on the phone once opened, so they work offline.
+  Future<WalkRoutes> routes(String placeId);
 }
 
 abstract interface class MapsLauncher {

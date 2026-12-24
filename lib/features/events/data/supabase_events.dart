@@ -22,7 +22,7 @@ Event eventFrom(Map<String, dynamic> j) => Event(
       checkInOpensAt: DateTime.parse(j['check_in_opens_at']), checkInClosesAt: DateTime.parse(j['check_in_closes_at']),
       checkInRadius: j['check_in_radius_m'], capacity: j['capacity'], points: j['points'], registrationUrl: j['registration_url'],
       allowsWalkIns: j['allows_walk_ins'], excusesAbsence: j['excuses_absence'], coverUrl: j['cover_url'], rejectionReason: j['rejection_reason'],
-      registeredCount: j['registered_count'] ?? 0);
+      registeredCount: j['registered_count'] ?? 0, createdAt: dateOrNull(j['created_at']));
 
 class SupabaseEvents implements EventsRepository {
   SupabaseEvents(this._db, this._cache);

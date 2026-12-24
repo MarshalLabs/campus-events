@@ -2,8 +2,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/art/art.dart';
 import '../../../core/providers.dart';
 import '../../../core/theme/tokens.dart';
+import '../../../core/widgets/layout.dart';
 import '../../../core/widgets/ui.dart';
 import '../../auth/presentation/providers.dart';
 import '../domain/external_event.dart';
@@ -39,11 +41,10 @@ class ExternalScreen extends ConsumerWidget {
     final saved = (ref.watch(savedExternalProvider).value ?? const []).any((x) => x.id == id);
     final student = ref.watch(profileProvider).value?.isStudent ?? false;
     final closed = e?.registrationClosed(ref.watch(clockProvider)) ?? false;
-    return Scaffold(
-      appBar: AppBar(actions: [
-        if (e != null && student)
-          IconButton(
-            tooltip: saved ? l.unsave : l.save, icon: Icon(saved ? Icons.bookmark_rounded : Icons.bookmark_outline_rounded),
+    final save = e == null || !student
+        ? null
+        : CircleAction(
+            tooltip: saved ? l.unsave : l.save, icon: saved ? Icons.bookmark_rounded : Icons.bookmark_outline_rounded, background: context.colors.background,
             onPressed: () async {
               try {
                 await ref.read(externalRepositoryProvider).setSaved(id, !saved);
@@ -53,12 +54,27 @@ class ExternalScreen extends ConsumerWidget {
                 if (context.mounted) context.sayError(e);
               }
             },
+          );
+    return Scaffold(
+      body: OnDark(
+        enabled: e != null,
+        child: Stack(children: [
+          SafeArea(
+            top: e == null, bottom: false,
+            child: Padding(
+              padding: EdgeInsets.only(top: e == null ? 64 : 0),
+              child: AsyncView(
+                value: value, onRetry: () => ref.invalidate(externalEventProvider(id)),
+                builder: (e) => SceneSheet(scene: EventScene(externalArt(e.type)), height: 280, children: [
+                  ExternalFacts(e),
+                  if (student) Padding(padding: const EdgeInsets.only(top: Space.lg), child: TextButton.icon(onPressed: () => _report(context, ref), icon: const Icon(Icons.flag_outlined), label: Text(l.reportListing))),
+                ]),
+              ),
+            ),
           ),
-      ]),
-      body: AsyncView(value: value, onRetry: () => ref.invalidate(externalEventProvider(id)), builder: (e) => ListView(padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.huge), children: [
-        ExternalFacts(e),
-        if (student) Padding(padding: const EdgeInsets.only(top: Space.xl), child: TextButton.icon(onPressed: () => _report(context, ref), icon: const Icon(Icons.flag_outlined), label: Text(l.reportListing))),
-      ])),
+          Row(children: [const Expanded(child: FloatingBack()), if (save != null) SafeArea(child: Padding(padding: const EdgeInsets.all(Space.lg), child: save))]),
+        ]),
+      ),
       bottomNavigationBar: e == null
           ? null
           : BottomAction(
@@ -84,19 +100,15 @@ class ExternalFacts extends ConsumerWidget {
     final l = context.l, d = context.dates, lang = context.lang, now = ref.watch(clockProvider);
     final closed = e.registrationClosed(now);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Wrap(spacing: Space.sm, runSpacing: Space.xs, children: [
-        StatusTag(l.outsideAsu, icon: Icons.public_rounded),
-        StatusTag(externalTypeLabel(l, e.type), icon: Icons.label_outline_rounded),
-        StatusTag(fieldLabel(l, e.field), icon: Icons.category_outlined),
-      ]),
-      const SizedBox(height: Space.sm),
-      Semantics(header: true, child: Text(e.title(lang), style: context.text.headlineSmall)),
+      Semantics(header: true, child: Text(e.title(lang), style: context.text.displaySmall)),
+      const SizedBox(height: Space.xs),
+      Text([l.outsideAsu, externalTypeLabel(l, e.type), fieldLabel(l, e.field)].join(context.comma), style: context.text.bodyMedium!.copyWith(color: context.colors.muted)),
       const SizedBox(height: Space.md),
       Notice(l.outsideNote),
       const SizedBox(height: Space.sm),
       InfoLine(icon: Icons.business_rounded, text: e.organizer, sub: l.organizer),
       InfoLine(icon: Icons.schedule_rounded, text: d.fullDate(e.startsAt), sub: d.range(e.startsAt, e.endsAt)),
-      InfoLine(icon: Icons.timer_outlined, text: '${d.fullDate(e.deadline)}${context.comma}${d.time(e.deadline)}', sub: closed ? l.registrationClosed : '${l.deadline} · ${l.daysLeft(e.daysLeft(now))}'),
+      InfoLine(icon: Icons.timer_outlined, text: '${d.fullDate(e.deadline)}${context.comma}${d.time(e.deadline)}', sub: closed ? l.registrationClosed : '${l.deadline}${context.comma}${l.daysLeft(e.daysLeft(now))}'),
       InfoLine(icon: e.isOnline ? Icons.videocam_outlined : Icons.place_outlined, text: e.isOnline ? l.online : [e.place, e.city].nonNulls.join(context.comma),
           sub: e.isOnline ? null : l.showOnMap, tapIcon: Icons.open_in_new_rounded, onTap: e.isOnline ? null : () => _openPlace(context, e)),
       InfoLine(icon: Icons.payments_outlined, text: feeLabel(l, e.fee), sub: l.fee),

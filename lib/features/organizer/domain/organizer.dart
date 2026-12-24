@@ -5,11 +5,11 @@ import '../../events/domain/event.dart';
 class EventDraft {
   const EventDraft({required this.clubId, required this.titleAr, required this.titleEn, required this.descriptionAr, required this.descriptionEn,
     required this.type, required this.startsAt, required this.endsAt, this.facultyId, this.placeId, this.boothName, this.boothLat, this.boothLng, this.capacity,
-    this.registrationUrl, this.allowsWalkIns = false, this.checkInRadius});
+    this.registrationUrl, this.allowsWalkIns = false, this.checkInRadius, this.coverUrl});
   final String clubId, titleAr, titleEn, descriptionAr, descriptionEn;
   final EventType type;
   final DateTime startsAt, endsAt;
-  final String? facultyId, placeId, boothName, registrationUrl;
+  final String? facultyId, placeId, boothName, registrationUrl, coverUrl;
   final double? boothLat, boothLng;
   final int? capacity, checkInRadius;
   final bool allowsWalkIns;
@@ -31,7 +31,8 @@ abstract interface class OrganizerRepository {
   Future<void> cancel(String eventId);
   Future<List<Attendee>> roster(String eventId);
   Future<void> saveClub(String clubId, {String? description, String? contact, String? logoUrl});
-  Future<String> uploadLogo(String clubId, Uint8List bytes, String mimeType);
+  /// A club logo or an event cover. Returns its address.
+  Future<String> uploadImage(String clubId, Uint8List bytes, String mimeType, {String name = 'logo'});
 }
 
 /// CSV for spreadsheets. The first character tells Excel it is UTF-8, so Arabic opens correctly.

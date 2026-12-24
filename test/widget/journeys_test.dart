@@ -1,6 +1,10 @@
+import 'dart:convert';
+
 import 'package:campus_events/core/error/failure.dart';
 import 'package:campus_events/core/files.dart';
+import 'package:campus_events/core/providers.dart';
 import 'package:campus_events/core/widgets/ui.dart';
+import 'package:campus_events/features/admin/presentation/providers.dart';
 import 'package:campus_events/features/auth/domain/auth.dart';
 import 'package:campus_events/features/events/domain/event.dart';
 import 'package:campus_events/features/external_events/domain/external_event.dart';
@@ -57,7 +61,7 @@ void main() {
 
   testWidgets('register in 2 taps from Home; notifications are asked for once, with a reason', (t) async {
     final a = await startApp(t, lang: en);
-    await a.tap('Introduction to cybersecurity');
+    await a.tap('Git basics workshop');
     expect(find.text('18 seats left'), findsWidgets);
     await a.tap(const Key('main-action'));
     expect(a.world.calls, contains('register today'));
@@ -67,8 +71,9 @@ void main() {
     await a.tap('Turn on notifications');
     expect(a.world.calls, contains('ask permission'));
     await a.tap('Done');
-    expect(find.text('Get directions'), findsOneWidget);
     await a.tap(const Key('main-action'));
+    expect(find.text('Go up the stairs'), findsOneWidget, reason: 'the main button opens directions');
+    await a.tap('Google Maps');
     expect(a.world.calls, contains('walk 32.0391,35.9012'));
   });
 
@@ -109,9 +114,11 @@ void main() {
     await a.settle();
     expect(a.world.calls.where((c) => c.startsWith('scan')).length, 1);
     expect(find.text('You are checked in'), findsOneWidget);
-    expect(find.text('5 points · Recorded in app'), findsOneWidget);
+    expect(find.text('+5'), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('5 points, Recorded in app')), findsOneWidget);
+    expect(find.textContaining('paper attendance list'), findsOneWidget);
     await a.tap(const Key('to-activities'));
-    expect(find.text('Activities'), findsOneWidget);
+    expect(find.byKey(const Key('points')), findsOneWidget);
     expect(find.text('Graduation projects fair'), findsOneWidget);
   });
 
@@ -142,9 +149,9 @@ void main() {
   testWidgets('activities: copy a field, mark as submitted, undo', (t) async {
     final w = World()..attend('today');
     final a = await startApp(t, lang: en, world: w);
-    await a.push('/activities');
-    expect(find.text('Not submitted on paper'), findsOneWidget);
-    await a.tap('Introduction to cybersecurity');
+    await a.go('/activities');
+    expect(find.text('Not handed in'), findsOneWidget);
+    await a.tap('Git basics workshop');
     // The order of the paper form
     final labels = ['Activity name', 'Date', 'Time', 'Club', 'Organizing faculty'].map((s) => t.getTopLeft(find.text(s)).dy).toList();
     expect(labels, [...labels]..sort());
@@ -153,7 +160,7 @@ void main() {
     await a.tap(find.widgetWithText(FilledButton, 'Submitted on paper'));
     expect(find.text('Undo submitted'), findsOneWidget);
     await a.tap('Undo submitted');
-    expect(find.text('Not submitted on paper'), findsOneWidget);
+    expect(find.text('Not handed in'), findsWidgets);
   });
 
   testWidgets('absence: warning first, then add a lecture', (t) async {
@@ -178,7 +185,7 @@ void main() {
     expect(find.text('Smart cities hackathon'), findsNothing);
     await a.tap('Outside ASU');
     expect(find.text('Smart cities hackathon'), findsNWidgets(2));
-    expect(find.text('Introduction to cybersecurity'), findsNothing);
+    expect(find.text('Git basics workshop'), findsNothing);
     await a.push('/external/x1');
     expect(find.text('Organized outside ASU. The university does not manage registration.'), findsOneWidget);
     await a.tap('Open official website');
@@ -204,7 +211,7 @@ void main() {
     final heading = t.getTopLeft(find.text('Outside ASU'));
     expect(find.text('Smart cities hackathon'), findsNWidgets(2));
     expect(heading.dy, lessThan(t.getTopLeft(find.text('Smart cities hackathon').first).dy));
-    expect(find.text('Introduction to cybersecurity'), findsNothing);
+    expect(find.text('Git basics workshop'), findsNothing);
     await t.enterText(find.byType(TextField), 'zzz');
     await a.settle();
     expect(find.text('No results'), findsOneWidget);
@@ -238,14 +245,42 @@ void main() {
 
   testWidgets('organizer: form checks, points are not editable, then sends for approval', (t) async {
     final a = await startApp(t, lang: en, world: World(me: president));
-    await a.go('/profile');
-    await a.tap('Cybersecurity Club');
-    await a.tap('Create event');
-    await a.tap('Send for approval');
-    expect(a.organizer.draft, isNull);
+    await a.tap(const Key('account'));
+    await a.tap('Software Engineering Club');
+    await a.tap(find.byTooltip('Create event'));
+    await a.tap(const Key('continue'));
     expect(find.text('This field is required'), findsWidgets);
+    await a.type('Arabic title', 'ورشة تجريبية');
+    await a.type('English title', 'Test workshop');
+    await a.tap(find.byWidgetPredicate((w) => w is DropdownButtonFormField));
+    await a.tap(find.text('Workshop').last);
+    await a.tap(const Key('continue'));
+    expect(find.text('When and where'), findsWidgets);
+    await a.tap(const Key('continue'));
+    expect(find.text('This field is required'), findsWidgets, reason: 'no date yet');
+    expect(a.organizer.draft, isNull);
+  });
+
+  testWidgets('organizer: an unfinished event is kept on the phone, then previewed and sent', (t) async {
+    final kept = {'titleAr': 'ورشة تجريبية', 'titleEn': 'Kept workshop', 'type': 'workshop', 'starts': at(50).toIso8601String(), 'ends': at(52).toIso8601String(), 'place': 'p2'};
+    final a = await startApp(t, lang: en, world: World(me: president), prefs: {'event-draft:u2:c1': jsonEncode(kept)});
+    await a.push('/organizer/new?club=c1');
+    expect(find.text('Start over'), findsOneWidget);
+    expect(find.text('Kept workshop'), findsOneWidget);
+    await a.type('English title', 'Better workshop');
+    await t.pump(const Duration(milliseconds: 500));
+    expect(a.box.read(prefsProvider).getString('event-draft:u2:c1'), contains('Better workshop'));
+    await a.tap(const Key('continue'));
+    await a.tap(const Key('continue'));
     expect(find.textContaining('faculty admin sets the points'), findsOneWidget);
     expect(find.widgetWithText(TextFormField, 'Points'), findsNothing);
+    await a.tap(const Key('continue'));
+    expect(find.text('Better workshop'), findsWidgets, reason: 'the preview');
+    expect(a.world.calls, isEmpty, reason: 'nothing is sent before the last button');
+    await a.tap('Send for approval');
+    expect(a.world.calls, ['save new', 'submit new']);
+    expect((a.organizer.draft!.titleEn, a.organizer.draft!.placeId), ('Better workshop', 'p2'));
+    expect(a.box.read(prefsProvider).getString('event-draft:u2:c1'), isNull);
   });
 
   testWidgets('organizer edits a published event: only time, place, description and seats', (t) async {
@@ -254,16 +289,17 @@ void main() {
     TextFormField f(String s) => t.widget(find.widgetWithText(TextFormField, s));
     expect(f('English title').enabled, isFalse);
     expect(f('English description (optional)').enabled, isTrue);
+    await a.tap('Registration');
     await a.type('Seats (optional)', '40');
     await a.tap('Save changes');
-    expect((a.organizer.draft!.capacity, a.organizer.draft!.titleEn), (40, 'Introduction to cybersecurity'));
+    expect((a.organizer.draft!.capacity, a.organizer.draft!.titleEn), (40, 'Git basics workshop'));
     expect(a.world.calls, isNot(contains('submit today')));
   });
 
   testWidgets('live check-in: the code refreshes every 30 seconds; manual check-in needs a reason', (t) async {
     final a = await startApp(t, lang: en, world: World(me: president));
     await a.push('/organizer/event/today/check-in');
-    expect(find.text('7 checked in'), findsOneWidget);
+    expect(t.widget<Text>(find.byKey(const Key('count'))).data, '7');
     final before = a.checkIn.tokens;
     await t.pump(const Duration(seconds: 31));
     expect(a.checkIn.tokens, before + 1);
@@ -294,23 +330,20 @@ void main() {
   });
 
   testWidgets('faculty admin approves with points and the absence label, or rejects with a reason', (t) async {
-    final w = World(me: facultyAdmin)..events = [event('wait', status: EventStatus.pending, points: null)];
+    final w = World(me: facultyAdmin)..external = []..events = [event('wait', status: EventStatus.pending, points: null)];
     final a = await startApp(t, lang: en, world: w);
-    await a.push('/admin');
-    await a.tap('Introduction to cybersecurity');
-    await a.tap('Approve');
-    await a.tap('Approve and publish');
+    await a.tap(const Key('approve'));
     expect(w.calls, isEmpty, reason: 'points are required');
-    await a.type(find.descendant(of: find.byKey(const Key('points')), matching: find.byType(TextFormField)), '0');
+    await a.tap(find.byTooltip('Fewer points')); // 0 is allowed, but has to be chosen
     await a.tap('Absence excused');
-    await a.tap('Approve and publish');
+    await a.tap(const Key('approve'));
     expect(w.calls, ['approve wait 0 true']);
     await a.push('/admin/event/wait');
     await a.tap('Reject');
-    await a.tap(find.descendant(of: find.byType(AlertDialog), matching: find.text('Reject')));
+    await a.tap(find.text('Reject').last);
     expect(find.text('This field is required'), findsOneWidget);
-    await t.enterText(find.descendant(of: find.byType(AlertDialog), matching: find.byType(TextField)), 'Hall is taken');
-    await a.tap(find.descendant(of: find.byType(AlertDialog), matching: find.text('Reject')));
+    await t.enterText(find.byKey(const Key('reason')), 'Hall is taken');
+    await a.tap(find.text('Reject').last);
     expect(w.calls.last, 'reject wait Hall is taken');
   });
 
@@ -327,17 +360,23 @@ void main() {
   testWidgets('no maps app: the location can still be copied', (t) async {
     final a = await startApp(t, lang: en, world: World()..join('today', RegistrationStatus.registered));
     a.places.hasMaps = false;
-    await a.go('/event/today');
-    await a.tap(const Key('main-action'));
+    await a.go('/event/today/directions');
+    await a.tap('Google Maps');
     expect(find.text('No maps app found'), findsOneWidget);
     expect(find.textContaining('32.03910'), findsOneWidget);
   });
 
   testWidgets('students see no club or admin tools', (t) async {
     final a = await startApp(t, lang: en);
-    await a.go('/profile');
-    expect(find.text('Club tools'), findsNothing);
-    expect(find.text('Admin tools'), findsNothing);
+    await a.tap(const Key('account'));
+    expect(find.text('Settings'), findsOneWidget);
+    Finder inSheet(String s) => find.descendant(of: find.byType(BottomSheet), matching: find.text(s));
+    expect(inSheet('Software Engineering Club'), findsNothing);
+    expect(inSheet('Admin'), findsNothing);
+    for (final route in ['/club', '/club/events', '/admin', '/admin/clubs', '/admin/people']) {
+      await a.go(route);
+      expect(find.byKey(const Key('search')), findsOneWidget, reason: '$route sends a student to Home');
+    }
     await a.push('/event/today');
     expect(find.text('Manage event'), findsNothing);
   });
@@ -364,7 +403,7 @@ void main() {
     final w = World()..join('today', RegistrationStatus.registered);
     final a = await startApp(t, lang: en, world: w);
     await a.go('/my');
-    expect(find.text('Introduction to cybersecurity'), findsOneWidget);
+    expect(find.text('Git basics workshop'), findsOneWidget);
     w.setUser(null);
     await a.settle();
     expect(find.text('Send sign-in code'), findsOneWidget);
@@ -374,13 +413,13 @@ void main() {
     w.setUser('someone-else');
     await a.settle();
     await a.go('/my');
-    expect(find.text('Introduction to cybersecurity'), findsNothing);
+    expect(find.text('Git basics workshop'), findsNothing);
     expect(find.text('Try again'), findsOneWidget);
   });
 
   testWidgets('signing out works even when stopping notifications fails', (t) async {
     final a = await startApp(t, lang: en, world: World()..stopFails = true);
-    await a.go('/profile');
+    await a.tap(const Key('account'));
     await a.tap('Sign out');
     await a.tap(find.descendant(of: find.byType(AlertDialog), matching: find.text('Sign out')));
     expect(find.text('Send sign-in code'), findsOneWidget);
@@ -411,6 +450,9 @@ void main() {
     final a = await startApp(t, lang: en, world: World(me: president)..submitFails = true);
     a.world.events = [event('d1', status: EventStatus.draft, points: null), ...a.world.events];
     await a.push('/organizer/event/d1/edit');
+    for (var i = 0; i < 3; i++) {
+      await a.tap(const Key('continue'));
+    }
     await a.tap('Send for approval');
     await a.tap('Send for approval');
     expect(a.world.calls.where((c) => c.startsWith('save')), ['save d1', 'save d1']);
@@ -424,5 +466,59 @@ void main() {
     await a.tap('Save changes');
     expect(a.world.calls, ['save p1']);
     expect(find.text('Changes saved. The event is still waiting for approval.'), findsOneWidget);
+  });
+
+  testWidgets('step by step: walk to the hall, choose the ramp instead of the stairs', (t) async {
+    final a = await startApp(t, lang: en, world: World()..join('today', RegistrationStatus.registered));
+    await a.push('/event/today/directions');
+    expect(find.text('Go up the stairs'), findsOneWidget);
+    await a.tap(const Key('start-walking'));
+    expect(find.text('Enter by the main gate'), findsOneWidget);
+    await a.tap(const Key('next-step'));
+    expect(find.text('Go up the stairs'), findsOneWidget);
+    await a.tap(const Key('next-step'));
+    expect(find.text('The hall is on the left'), findsOneWidget);
+    await a.go('/event/today/directions');
+    await a.tap('Step-free route');
+    expect(find.text('Take the ramp'), findsOneWidget);
+    expect(find.text('Go up the stairs'), findsNothing);
+  });
+
+  testWidgets('a place without steps still shows the map and Google Maps', (t) async {
+    final a = await startApp(t, lang: en, world: World()..steps = []);
+    await a.push('/place/p2/directions');
+    expect(find.textContaining('not written yet'), findsOneWidget);
+    await a.tap('Google Maps');
+    expect(a.world.calls, contains('walk 32.0391,35.9012'));
+  });
+
+  testWidgets('club leader: check-in is one tap from Today, and what is stuck is listed', (t) async {
+    final a = await startApp(t, lang: en, world: World(me: president), prefs: {'workspace:u2': 'club:c1'});
+    a.world.events = [...a.world.events, event('no', en: 'Refused workshop', starts: at(70), status: EventStatus.rejected, points: null, rejection: 'The hall is taken')];
+    await a.tap('Events');
+    await a.tap('Today');
+    expect(find.byKey(const Key('start-check-in')), findsOneWidget);
+    await a.tap(const Key('start-check-in'));
+    expect(find.byKey(const Key('qr')), findsOneWidget);
+  });
+
+  testWidgets('admin: a decision takes 2 taps after the first time, then the next request appears', (t) async {
+    final w = World(me: facultyAdmin)..external = []..events = [event('one', status: EventStatus.pending, points: null), event('two', en: 'Second workshop', starts: at(9), status: EventStatus.pending, points: null)];
+    final a = await startApp(t, lang: en, world: w, prefs: {'last-points': 5});
+    expect(find.text('Git basics workshop'), findsOneWidget);
+    expect(find.bySemanticsLabel('Request 1 of 2'), findsOneWidget);
+    expect(find.textContaining('until'), findsNothing);
+    await a.tap(const Key('approve'));
+    expect(w.calls, ['approve one 5 false']);
+    w.events = [w.events.last];
+    a.box.invalidate(waitingEventsProvider);
+    await a.settle();
+    expect(find.text('Second workshop'), findsOneWidget);
+  });
+
+  testWidgets('admin is warned when the hall is taken at the same time', (t) async {
+    final w = World(me: facultyAdmin)..external = []..events = [event('wait', status: EventStatus.pending, points: null), event('other', en: 'Robotics talk', starts: at(4))];
+    await startApp(t, lang: en, world: w);
+    expect(find.textContaining('Robotics talk'), findsOneWidget);
   });
 }

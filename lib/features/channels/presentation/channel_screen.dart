@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/files.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/fields.dart';
+import '../../../core/widgets/layout.dart';
 import '../../../core/widgets/ui.dart';
 import '../../auth/presentation/providers.dart';
 import '../../events/presentation/providers.dart';
@@ -31,11 +32,11 @@ class ChannelScreen extends ConsumerWidget {
       } catch (_) {} // The count stays; the posts are still readable.
     });
     return Scaffold(
-      appBar: AppBar(
-        title: Text(event?.title(context.lang) ?? l.channel),
-        actions: [
-          IconButton(
-            tooltip: muted ? l.unmute : l.mute, icon: Icon(muted ? Icons.notifications_off_outlined : Icons.notifications_active_outlined),
+      body: Column(children: [
+        PageHeader(
+          title: l.channel, sub: event?.title(context.lang),
+          action: CircleAction(
+            tooltip: muted ? l.unmute : l.mute, icon: muted ? Icons.notifications_off_outlined : Icons.notifications_active_outlined,
             onPressed: () async {
               try {
                 await ref.read(channelRepositoryProvider).setMuted(eventId, !muted);
@@ -46,15 +47,13 @@ class ChannelScreen extends ConsumerWidget {
               }
             },
           ),
-        ],
-      ),
-      body: Column(children: [
+        ),
         Expanded(
           child: AsyncView(
             value: ref.watch(channelProvider(eventId)), onRetry: () => ref.invalidate(channelProvider(eventId)),
             builder: (posts) => posts.isEmpty
                 ? EmptyState(icon: Icons.campaign_outlined, title: l.noPosts, body: canPost ? l.noPostsOrganizer : l.noPostsStudent)
-                : ListView.separated(padding: const EdgeInsets.fromLTRB(Space.lg, Space.sm, Space.lg, Space.huge), itemCount: posts.length, separatorBuilder: (_, _) => const SizedBox(height: Space.md),
+                : ListView.separated(padding: const EdgeInsets.fromLTRB(Space.edge, Space.sm, Space.edge, Space.huge), itemCount: posts.length, separatorBuilder: (_, _) => const SizedBox(height: Space.md),
                     itemBuilder: (_, i) => PostTile(posts[i], canManage: canPost)),
           ),
         ),
@@ -101,17 +100,16 @@ class PostTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l, c = context.colors, p = post, d = context.dates, alert = p.kind == PostKind.alert;
     return Material(
-      color: alert ? c.warningSoft : c.surface,
-      shape: RoundedRectangleBorder(borderRadius: Corner.medium, side: BorderSide(color: alert ? c.warning : c.line)),
+      color: alert ? c.warningSoft : c.soft, borderRadius: BorderRadius.circular(Corner.footLarge),
       child: Padding(
         padding: const EdgeInsetsDirectional.fromSTEB(Space.lg, Space.sm, Space.xs, Space.lg),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
             Expanded(
               child: Wrap(spacing: Space.sm, runSpacing: Space.xs, crossAxisAlignment: WrapCrossAlignment.center, children: [
-                if (alert) StatusTag(l.alert, icon: Icons.warning_amber_rounded, tone: Tone.warning),
-                if (p.isPinned) StatusTag(l.pinned, icon: Icons.push_pin_outlined),
-                Text('${d.date(p.createdAt)} · ${d.time(p.createdAt)}${p.isEdited ? ' · ${l.edited}' : ''}', style: context.text.labelSmall!.copyWith(color: alert ? c.warning : c.muted)),
+                if (alert) StatusTag(l.alert, tone: Tone.warning),
+                if (p.isPinned) StatusTag(l.pinned),
+                Text('${d.date(p.createdAt)}${context.comma}${d.time(p.createdAt)}${p.isEdited ? '${context.comma}${l.edited}' : ''}', style: context.text.labelSmall!.copyWith(color: alert ? c.warning : c.muted)),
               ]),
             ),
             if (canManage)
@@ -178,7 +176,7 @@ class _PostComposerState extends ConsumerState<PostComposer> {
   Widget build(BuildContext context) {
     final l = context.l;
     return SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.lg + MediaQuery.viewInsetsOf(context).bottom),
+      padding: EdgeInsets.fromLTRB(Space.edge, 0, Space.edge, Space.edge + MediaQuery.viewInsetsOf(context).bottom),
       child: Form(
         key: _key,
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [

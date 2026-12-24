@@ -24,13 +24,13 @@ World _club() => World(me: president);
 final screens = <String, (String, World Function())>{
   'signin': ('/signin', () => World(signedIn: false)), 'code': ('/code', () => World(signedIn: false)),
   'onboarding': ('/onboarding', () => World(me: const Profile(id: 'n', studentNumber: '900000009'))),
-  'edit-details': ('/edit-details', _student), 'home': ('/home', _student), 'search': ('/search', _student), 'map': ('/map', _student), 'my-events': ('/my', _student), 'profile': ('/profile', _student),
+  'edit-details': ('/edit-details', _student), 'home': ('/home', _student), 'search': ('/search', _student), 'map': ('/map', _student), 'my-events': ('/my', _student), 'settings': ('/settings', _student), 'directions': ('/event/today/directions', _student), 'walk': ('/event/today/directions/walk?from=gate', _student), 'directions-place': ('/place/p1/directions', World.new),
   'event': ('/event/today', _student), 'event-new': ('/event/full', World.new), 'event-map': ('/event/today/map', _student), 'channel': ('/event/today/channel', _student), 'absence': ('/event/today/absence', _student),
-  'external': ('/external/x1', World.new), 'external-closed': ('/external/x2', World.new), 'scan': ('/scan', _student), 'activities': ('/activities', _student), 'inbox': ('/inbox', _student),
+  'external': ('/external/x1', World.new), 'external-closed': ('/external/x2', World.new), 'scan': ('/scan', _student), 'activities': ('/activities', _student), 'activity': ('/activity/act-now', _student), 'inbox': ('/inbox', _student),
   'notification-settings': ('/notification-settings', _student), 'about': ('/about', _student), 'privacy': ('/privacy', _student),
-  'profile-club': ('/profile', _club), 'club': ('/organizer/club/c1', _club), 'event-form': ('/organizer/new?club=c1', _club), 'event-edit': ('/organizer/event/today/edit', _club), 'manage': ('/organizer/event/today', _club),
+  'settings-club': ('/settings', _club), 'club': ('/club', _club), 'club-events': ('/club/events', _club), 'club-about': ('/club/about', _club), 'inbox-page': ('/notifications', _club), 'event-form': ('/organizer/new?club=c1', _club), 'event-edit': ('/organizer/event/today/edit', _club), 'manage': ('/organizer/event/today', _club),
   'live-check-in': ('/organizer/event/today/check-in', _club), 'roster': ('/organizer/event/today/roster', _club), 'channel-organizer': ('/event/today/channel', _club), 'suggest': ('/external-form?club=c1', _club),
-  'admin': ('/admin', _admin), 'admin-event': ('/admin/event/wait', _admin), 'admin-external': ('/admin/external/s1', _admin), 'admin-report': ('/admin/external/x1', _admin), 'admin-clubs': ('/admin/clubs', _admin), 'admin-people': ('/admin/people', _admin), 'external-form': ('/external-form', _admin),
+  'admin': ('/admin', _admin), 'admin-events': ('/admin/events', _admin), 'admin-club-events': ('/organizer/club/c1', _admin), 'admin-event': ('/admin/event/wait', _admin), 'admin-external': ('/admin/external/s1', _admin), 'admin-report': ('/admin/external/x1', _admin), 'admin-clubs': ('/admin/clubs', _admin), 'admin-people': ('/admin/people', _admin), 'external-form': ('/external-form', _admin),
 };
 
 void main() {
@@ -66,7 +66,7 @@ void main() {
   }
 
   // Each screen that loads data explains a failure and recovers with one tap.
-  const own = {'signin', 'code', 'onboarding', 'scan', 'about', 'privacy', 'live-check-in', 'profile', 'profile-club', 'suggest', 'external-form', 'search'};
+  const own = {'signin', 'code', 'onboarding', 'scan', 'about', 'privacy', 'live-check-in', 'settings', 'settings-club', 'suggest', 'external-form', 'search'};
   for (final MapEntry(key: name, value: (route, world)) in screens.entries.where((e) => !own.contains(e.key))) {
     testWidgets('$name: failed load, then try again', (t) async {
       final w = world()..broken = const Failure(FailureKind.unknown);
@@ -91,9 +91,9 @@ void main() {
     expect(find.text('No outside events right now'), findsOneWidget);
     await a.go('/my');
     expect(find.text('Browse events'), findsOneWidget);
-    await a.push('/activities');
+    await a.go('/activities');
     expect(find.text('No activities yet'), findsOneWidget);
-    await a.push('/inbox');
+    await a.go('/inbox');
     expect(find.text('No notifications'), findsOneWidget);
   });
 }

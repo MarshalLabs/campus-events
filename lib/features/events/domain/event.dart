@@ -18,7 +18,7 @@ class Event {
   const Event({required this.id, required this.club, required this.titleAr, required this.titleEn, required this.type, required this.status,
     required this.startsAt, required this.endsAt, required this.checkInOpensAt, required this.checkInClosesAt, this.faculty, this.place, this.booth,
     this.descriptionAr = '', this.descriptionEn = '', this.checkInRadius, this.capacity, this.points, this.registrationUrl, this.allowsWalkIns = false,
-    this.excusesAbsence = false, this.coverUrl, this.rejectionReason, this.registeredCount = 0});
+    this.excusesAbsence = false, this.coverUrl, this.rejectionReason, this.registeredCount = 0, this.createdAt});
 
   final String id, titleAr, titleEn, descriptionAr, descriptionEn;
   final Club club;
@@ -32,6 +32,7 @@ class Event {
   final String? registrationUrl, coverUrl, rejectionReason;
   final bool allowsWalkIns, excusesAbsence;
   final int registeredCount;
+  final DateTime? createdAt;
 
   String title(String lang) => lang == 'ar' ? titleAr : titleEn;
   String description(String lang) => lang == 'ar' ? descriptionAr : descriptionEn;
@@ -51,6 +52,23 @@ class Event {
   ({double lat, double lng})? get point =>
       booth != null ? (lat: booth!.lat, lng: booth!.lng) : (place != null ? (lat: place!.lat, lng: place!.lng) : null);
 }
+
+/// The one status shown on a card or a row, most important first.
+enum EventMark { cancelled, live, checkedIn, waitlisted, full, registered }
+
+EventMark? eventMark(Event e, {RegistrationStatus? registration, bool attended = false, required DateTime now}) {
+  if (e.status == EventStatus.cancelled) return EventMark.cancelled;
+  if (e.isLive(now)) return EventMark.live;
+  if (attended) return EventMark.checkedIn;
+  if (registration == RegistrationStatus.waitlisted) return EventMark.waitlisted;
+  if (registration == RegistrationStatus.registered) return e.hasEnded(now) ? null : EventMark.registered;
+  return e.isFull && !e.hasEnded(now) ? EventMark.full : null;
+}
+
+/// Other events in the same hall at the same time.
+List<Event> placeClashes(Event e, Iterable<Event> others) => e.place == null
+    ? const []
+    : others.where((o) => o.id != e.id && o.place?.id == e.place!.id && o.status != EventStatus.cancelled && o.startsAt.isBefore(e.endsAt) && e.startsAt.isBefore(o.endsAt)).toList();
 
 /// The one main button on event details.
 enum EventAction { register, openForm, joinWaitlist, waitlisted, getDirections, checkIn, attended, ended, cancelled }

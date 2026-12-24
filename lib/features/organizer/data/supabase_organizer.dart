@@ -21,7 +21,7 @@ class SupabaseOrganizer implements OrganizerRepository {
         final row = <String, dynamic>{
           'location_id': d.placeId, 'title_ar': d.titleAr, 'title_en': d.titleEn, 'description_ar': d.descriptionAr, 'description_en': d.descriptionEn,
           'type': d.type.name, 'starts_at': d.startsAt.toUtc().toIso8601String(), 'ends_at': d.endsAt.toUtc().toIso8601String(), 'capacity': d.capacity,
-          'registration_url': d.registrationUrl, 'allows_walk_ins': d.allowsWalkIns, 'check_in_radius_m': d.checkInRadius, 'faculty_id': ?d.facultyId,
+          'registration_url': d.registrationUrl, 'allows_walk_ins': d.allowsWalkIns, 'check_in_radius_m': d.checkInRadius, 'faculty_id': ?d.facultyId, 'cover_url': d.coverUrl,
         };
         var eventId = id;
         if (eventId == null) {
@@ -61,8 +61,8 @@ class SupabaseOrganizer implements OrganizerRepository {
       });
 
   @override
-  Future<String> uploadLogo(String clubId, Uint8List bytes, String mimeType) => guard(() async {
-        final path = '$clubId/logo_${DateTime.now().millisecondsSinceEpoch}.${mimeType.split('/').last}';
+  Future<String> uploadImage(String clubId, Uint8List bytes, String mimeType, {String name = 'logo'}) => guard(() async {
+        final path = '$clubId/${name}_${DateTime.now().millisecondsSinceEpoch}.${mimeType.split('/').last}';
         await _db.storage.from('public-media').uploadBinary(path, bytes, fileOptions: FileOptions(contentType: mimeType));
         return _db.storage.from('public-media').getPublicUrl(path);
       });

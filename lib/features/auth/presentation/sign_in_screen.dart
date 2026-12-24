@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/art/art.dart';
 import '../../../core/config/brand.dart';
 import '../../../core/config/env.dart';
 import '../../../core/providers.dart';
@@ -42,19 +43,25 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          OnHeader(child: Container(
-            color: c.header,
+          OnDark(child: ColoredBox(
+            color: AppColors.night,
             child: SafeArea(
               bottom: false,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(Space.xl, Space.sm, Space.xl, Space.xxl),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Align(
-                    alignment: AlignmentDirectional.centerEnd,
-                    child: TextButton(style: TextButton.styleFrom(foregroundColor: c.onHeader), onPressed: () => ref.read(localeProvider.notifier).set(lang == 'ar' ? 'en' : 'ar'), child: Text(lang == 'ar' ? 'English' : 'العربية')),
-                  ),
-                  const BrandMark(onDark: true),
-                  if (!Brand.approvedByUniversity) Padding(padding: const EdgeInsets.only(top: Space.xs), child: Text(l.pilotNote, style: context.text.bodySmall!.copyWith(color: c.onHeaderMuted))),
+                padding: const EdgeInsets.fromLTRB(Space.xl, Space.sm, Space.xl, 0),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Expanded(child: Padding(
+                      padding: const EdgeInsets.only(top: Space.md),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        const BrandMark(color: AppColors.onNight),
+                        if (!Brand.approvedByUniversity) Text(l.pilotNote, style: context.text.bodySmall!.copyWith(color: AppColors.onNightMuted)),
+                      ]),
+                    )),
+                    TextButton(style: TextButton.styleFrom(foregroundColor: AppColors.onNight), onPressed: () => ref.read(localeProvider.notifier).set(lang == 'ar' ? 'en' : 'ar'), child: Text(lang == 'ar' ? 'English' : 'العربية')),
+                  ]),
+                  // The gate, in place of a logo, until the university sends its own.
+                  if (!context.largeText) const Padding(padding: EdgeInsets.only(top: Space.xl), child: Center(child: PlaceArt(PlaceKind.gate, width: 180, height: 200, foot: 0))),
                 ]),
               ),
             ),

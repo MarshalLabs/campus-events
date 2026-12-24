@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/tokens.dart';
+import '../../../core/widgets/layout.dart';
 import '../../../core/widgets/ui.dart';
 import '../../admin/presentation/providers.dart';
 import '../../auth/presentation/providers.dart';
@@ -32,47 +33,35 @@ class RosterScreen extends ConsumerWidget {
     final canReverse = event != null && (ref.watch(profileProvider).value?.canManage(event.club.facultyId) ?? false);
     final name = 'attendance-${event == null ? '' : context.dates.numeric(event.startsAt).split('/').reversed.join('-')}';
     return Scaffold(
-      appBar: AppBar(title: Text(l.registrationsAndAttendance)),
-      body: AsyncView(
-        value: rows, onRetry: () => ref.invalidate(rosterProvider(eventId)),
-        builder: (list) {
-          final came = list.where((a) => a.checkedInAt != null).length;
-          return RefreshList(
-            onRefresh: () => ref.refresh(rosterProvider(eventId).future),
-            children: [
-              Text(l.attendedOf(came, list.where((a) => a.status != 'waitlisted' || a.checkedInAt != null).length), style: context.text.titleLarge),
-              const SizedBox(height: Space.xs),
-              Text(l.rosterPrivacy, style: context.text.bodySmall!.copyWith(color: context.colors.muted)),
-              const SizedBox(height: Space.md),
-              if (list.isEmpty) EmptyState(icon: Icons.people_outline_rounded, title: l.noRegistrations),
-              for (final a in list) ...[
-                ListTile(
-                  contentPadding: EdgeInsets.zero, title: Text(a.name),
-                  subtitle: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(ltr(a.studentNumber)),
-                    const SizedBox(height: Space.xs),
-                    a.checkedInAt != null
-                        ? StatusTag('${a.isManual ? l.manualCheckInTag : l.attended} · ${context.dates.time(a.checkedInAt!)}', icon: Icons.check_circle_outline_rounded, tone: Tone.success)
-                        : StatusTag(a.status == 'waitlisted' ? l.waitlisted : l.registered, icon: a.status == 'waitlisted' ? Icons.hourglass_empty_rounded : Icons.how_to_reg_outlined),
-                    if (a.reason != null) Text(l.reasonGiven(a.reason!)),
-                  ]),
-                  trailing: canReverse && a.attendanceId != null ? IconButton(tooltip: l.reversePoints, onPressed: () => _reverse(context, ref, a), icon: const Icon(Icons.undo_rounded)) : null,
-                ),
-                const Divider(),
-              ],
-            ],
-          );
-        },
-      ),
+      body: Column(children: [
+        PageHeader(title: l.attendanceList, sub: event?.title(context.lang)),
+        Expanded(
+          child: AsyncView(
+            value: rows, onRetry: () => ref.invalidate(rosterProvider(eventId)),
+            builder: (list) {
+              final came = list.where((a) => a.checkedInAt != null).length;
+              return RefreshList(
+                onRefresh: () => ref.refresh(rosterProvider(eventId).future),
+                children: [
+                  Text(l.attendedOf(came, list.where((a) => a.status != 'waitlisted' || a.checkedInAt != null).length), style: context.text.headlineSmall),
+                  Text(l.rosterPrivacy, style: context.text.bodySmall!.copyWith(color: context.colors.muted)),
+                  const SizedBox(height: Space.md),
+                  if (list.isEmpty) EmptyState(icon: Icons.people_outline_rounded, title: l.noRegistrations),
+                  for (final a in list) _Person(a, onReverse: canReverse && a.attendanceId != null ? () => _reverse(context, ref, a) : null),
+                ],
+              );
+            },
+          ),
+        ),
+      ]),
       bottomNavigationBar: event == null || !(rows.value?.isNotEmpty ?? false)
           ? null
           : BottomAction(
               note: l.exportNote,
-              child: Row(children: [
-                Expanded(child: BusyButton(label: l.exportCsv, outlined: true, icon: Icons.table_chart_outlined, onPressed: () => _csv(context, ref, name, rows.value!))),
-                const SizedBox(width: Space.sm),
-                Expanded(child: BusyButton(label: l.printPdf, icon: Icons.print_outlined, onPressed: () => _pdf(ref, name, event, rows.value!))),
-              ]),
+              child: ButtonPair(
+                first: BusyButton(label: l.exportCsv, outlined: true, onPressed: () => _csv(context, ref, name, rows.value!)),
+                second: BusyButton(label: l.printPdf, icon: Icons.print_outlined, onPressed: () => _pdf(ref, name, event, rows.value!)),
+              ),
             ),
     );
   }
@@ -85,5 +74,33 @@ class RosterScreen extends ConsumerWidget {
   Future<void> _pdf(WidgetRef ref, String name, Event event, List<Attendee> rows) async {
     final bytes = await ref.read(attendancePdfProvider)(event, rows);
     await ref.read(fileOutputProvider).printPdf('$name.pdf', bytes);
+  }
+}
+
+class _Person extends StatelessWidget {
+  const _Person(this.a, {this.onReverse});
+  final Attendee a;
+  final VoidCallback? onReverse;
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l, quiet = context.text.bodySmall!.copyWith(color: context.colors.muted), at = a.checkedInAt;
+    final status = at != null ? StatusTag(a.isManual ? l.manualCheckInTag : l.attended, tone: Tone.success) : StatusTag(a.status == 'waitlisted' ? l.waitlisted : l.registered, tone: a.status == 'waitlisted' ? Tone.warning : Tone.neutral);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      child: Row(children: [
+        Expanded(
+          child: MergeSemantics(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(a.name, style: context.text.titleMedium),
+              Text([ltr(a.studentNumber), if (at != null) context.dates.time(at)].join(context.comma), style: quiet),
+              if (a.reason != null) Text(l.reasonGiven(a.reason!), style: quiet),
+              if (context.largeText) Padding(padding: const EdgeInsets.only(top: Space.xs), child: status),
+            ]),
+          ),
+        ),
+        if (!context.largeText) Padding(padding: const EdgeInsetsDirectional.only(start: Space.sm), child: status),
+        if (onReverse != null) IconButton(tooltip: l.reversePoints, onPressed: onReverse, icon: const Icon(Icons.undo_rounded)),
+      ]),
+    );
   }
 }

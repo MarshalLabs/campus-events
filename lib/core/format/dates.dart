@@ -27,6 +27,17 @@ class Dates {
   String month(DateTime t) => (_ar ? _monthsAr : _monthsEn)[amman(t).month - 1];
   String weekday(DateTime t) => (_ar ? _daysAr : _daysEn)[amman(t).weekday - 1];
 
+  /// الجمعة / Fri, for narrow places.
+  String shortDay(DateTime t) => _ar ? weekday(t) : weekday(t).substring(0, 3);
+
+  /// Today, then "Saturday 26" for the coming week, then the whole date.
+  String near(DateTime t, DateTime now) {
+    final days = dayStart(t).difference(dayStart(now)).inDays;
+    return days == 0 ? (_ar ? 'اليوم' : 'Today') : days > 0 && days < 7 ? '${_ar ? weekday(t) : shortDay(t)} ${amman(t).day}' : date(t);
+  }
+
+  String dayMonth(DateTime t) => '${amman(t).day} ${month(t)}';
+
   /// 10:30 ص / 10:30 AM
   String time(DateTime t) {
     final a = amman(t);

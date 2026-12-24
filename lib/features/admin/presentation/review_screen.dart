@@ -2,15 +2,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/art/art.dart';
+import '../../../core/art/icons.dart';
+import '../../../core/providers.dart';
 import '../../../core/theme/tokens.dart';
+import '../../../core/widgets/layout.dart';
 import '../../../core/widgets/ui.dart';
+import '../../auth/domain/auth.dart' show normalizeDigits;
 import '../../events/domain/event.dart';
 import '../../events/presentation/event_labels.dart';
 import '../../events/presentation/providers.dart';
 import '../../external_events/domain/external_event.dart';
 import '../../external_events/presentation/external_screen.dart';
 import '../../external_events/presentation/providers.dart';
-import 'approve_sheet.dart';
 import 'providers.dart';
 
 /// Two buttons: approve, or reject with a reason.
@@ -21,129 +25,288 @@ class _Decision extends StatelessWidget {
   final Future<void> Function(String reason) onReject;
   @override
   Widget build(BuildContext context) => BottomAction(
-        child: Row(children: [
-          Expanded(
-            child: BusyButton(label: context.l.reject, outlined: true, danger: true, onPressed: () async {
-              final reason = await askText(context, title: context.l.rejectTitle, label: context.l.reason, action: context.l.reject, help: context.l.rejectHelp);
-              if (reason != null) await onReject(reason);
-            }),
-          ),
-          const SizedBox(width: Space.sm),
-          Expanded(child: BusyButton(label: approve, onPressed: onApprove)),
-        ]),
+        child: ButtonPair(
+          secondFlex: 2,
+          first: BusyButton(label: context.l.reject, outlined: true, danger: true, onPressed: () async {
+            final reason = await showModalBottomSheet<String>(context: context, isScrollControlled: true, useSafeArea: true, useRootNavigator: true, builder: (_) => const _ReasonSheet());
+            if (reason != null) await onReject(reason);
+          }),
+          second: BusyButton(key: const Key('approve'), label: approve, onPressed: onApprove),
+        ),
       );
 }
 
-class ReviewEventScreen extends ConsumerWidget {
-  const ReviewEventScreen({super.key, required this.id});
-  final String id;
+/// The usual reasons are one tap; the text stays editable.
+class _ReasonSheet extends StatefulWidget {
+  const _ReasonSheet();
+  @override
+  State<_ReasonSheet> createState() => _ReasonSheetState();
+}
 
-  void _done(BuildContext context, WidgetRef ref, String message) {
-    ref.invalidate(waitingEventsProvider);
-    ref.invalidate(eventProvider(id));
-    ref.invalidate(upcomingEventsProvider);
-    if (!context.mounted) return;
-    context.say(message);
-    context.pop();
+class _ReasonSheetState extends State<_ReasonSheet> {
+  final _text = TextEditingController();
+  String? _error;
+  @override
+  void dispose() {
+    _text.dispose();
+    super.dispose();
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = context.l, d = context.dates, value = ref.watch(eventProvider(id)), e = value.value;
-    return Scaffold(
-      appBar: AppBar(title: Text(l.review)),
-      body: AsyncView(
-        value: value, onRetry: () => ref.invalidate(eventProvider(id)),
-        builder: (e) => ListView(padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.xxl), children: [
-          Wrap(spacing: Space.sm, runSpacing: Space.xs, children: [statusTag(l, e.status), StatusTag(eventTypeLabel(l, e.type), icon: Icons.label_outline_rounded)]),
-          const SizedBox(height: Space.sm),
-          Text(e.titleAr, style: context.text.titleLarge, textDirection: TextDirection.rtl),
-          Text(e.titleEn, style: context.text.titleMedium, textDirection: TextDirection.ltr),
-          const SizedBox(height: Space.md),
-          InfoLine(icon: Icons.groups_outlined, text: e.club.name(context.lang), sub: e.faculty?.name(context.lang)),
-          InfoLine(icon: Icons.schedule_rounded, text: d.fullDate(e.startsAt), sub: d.range(e.startsAt, e.endsAt)),
-          InfoLine(icon: Icons.place_outlined, text: e.placeName(context.lang).isEmpty ? l.notAvailable : e.placeName(context.lang)),
-          InfoLine(icon: Icons.event_seat_outlined, text: e.usesGoogleForm ? ltr(e.registrationUrl!) : (e.capacity == null ? l.noSeatLimit : l.seatCount(e.capacity!)), sub: e.allowsWalkIns ? l.walkInsAllowed : null),
-          if (e.checkInRadius != null) InfoLine(icon: Icons.my_location_rounded, text: l.checkDistance, sub: l.meters(e.checkInRadius!)),
-          if (e.descriptionAr.isNotEmpty) ...[SectionTitle(l.descriptionAr), Text(e.descriptionAr, textDirection: TextDirection.rtl)],
-          if (e.descriptionEn.isNotEmpty) ...[SectionTitle(l.descriptionEn), Text(e.descriptionEn, textDirection: TextDirection.ltr)],
-          if (e.status == EventStatus.rejected && e.rejectionReason != null) Notice(l.rejectedBecause(e.rejectionReason!), tone: Tone.danger),
-        ]),
-      ),
-      bottomNavigationBar: e == null || e.status != EventStatus.pending
-          ? null
-          : _Decision(
-              approve: l.approve,
-              onApprove: () async {
-                if (await showPointsSheet(context, e) ?? false) {
-                  if (context.mounted) _done(context, ref, l.eventPublished);
-                }
-              },
-              onReject: (r) async {
-                await ref.read(adminRepositoryProvider).reject(id, r);
-                if (context.mounted) _done(context, ref, l.eventRejected);
-              }),
+  Widget build(BuildContext context) {
+    final l = context.l;
+    return SingleChildScrollView(
+      padding: EdgeInsets.fromLTRB(Space.edge, 0, Space.edge, Space.edge + MediaQuery.viewInsetsOf(context).bottom),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Semantics(header: true, child: Text(l.rejectTitle, style: context.text.headlineSmall)),
+        Text(l.rejectHelp, style: context.text.bodyMedium!.copyWith(color: context.colors.muted)),
+        const SizedBox(height: Space.lg),
+        Text(l.commonReasons, style: context.text.titleSmall),
+        const SizedBox(height: Space.sm),
+        for (final r in [l.reasonPlace, l.reasonDate, l.reasonInfo])
+          Padding(
+            padding: const EdgeInsets.only(bottom: Space.sm),
+            child: Material(
+              color: _text.text == r ? context.colors.tint : context.colors.soft, borderRadius: Corner.medium, clipBehavior: Clip.antiAlias,
+              child: Semantics(selected: _text.text == r, child: ListTile(contentPadding: const EdgeInsets.symmetric(horizontal: Space.lg), minTileHeight: Sizes.touch, title: Text(r), onTap: () => setState(() {
+                _text.text = r;
+                _error = null;
+              }))),
+            ),
+          ),
+        const SizedBox(height: Space.sm),
+        TextField(key: const Key('reason'), controller: _text, minLines: 2, maxLines: 5, maxLength: 500, onChanged: (_) => setState(() => _error = null), decoration: InputDecoration(labelText: l.reason, errorText: _error, counterText: '')),
+        const SizedBox(height: Space.lg),
+        BusyButton(label: l.reject, danger: true, onPressed: () async => _text.text.trim().isEmpty ? setState(() => _error = l.requiredField) : Navigator.pop(context, _text.text.trim())),
+      ]),
     );
   }
 }
 
-class ReviewExternalScreen extends ConsumerWidget {
+/// One request with its decision buttons, inside the Review tab or on its own page.
+class RequestReview extends StatelessWidget {
+  const RequestReview({super.key, required this.request, this.onDone});
+  final Request request;
+  final VoidCallback? onDone;
+  @override
+  Widget build(BuildContext context) => request.event != null ? EventReview(event: request.event!, onDone: onDone) : ExternalReview(id: request.id, onDone: onDone);
+}
+
+/// Opened from a notification.
+class ReviewEventScreen extends ConsumerWidget {
+  const ReviewEventScreen({super.key, required this.id});
+  final String id;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final e = ref.watch(eventProvider(id)), header = PageHeader(title: context.l.review);
+    if (e.value != null) return EventReview(event: e.value!, header: header, onDone: () => _leave(context));
+    return PlainPage(title: context.l.review, body: AsyncView<Event>(value: e, onRetry: () => ref.invalidate(eventProvider(id)), builder: (_) => const LoadingState()));
+  }
+}
+
+class ReviewExternalScreen extends StatelessWidget {
   const ReviewExternalScreen({super.key, required this.id});
   final String id;
+  @override
+  Widget build(BuildContext context) => ExternalReview(id: id, header: PageHeader(title: context.l.review), onDone: () => _leave(context));
+}
 
-  void _done(BuildContext context, WidgetRef ref, String message) {
-    for (final p in [waitingExternalProvider, openReportsProvider, externalSearchProvider]) {
-      ref.invalidate(p);
-    }
-    ref.invalidate(externalEventProvider(id));
-    if (!context.mounted) return;
+void _leave(BuildContext context) => context.canPop() ? context.pop() : context.go('/admin');
+
+class EventReview extends ConsumerStatefulWidget {
+  const EventReview({super.key, required this.event, this.header, this.onDone});
+  final Event event;
+  final Widget? header;
+  final VoidCallback? onDone;
+  @override
+  ConsumerState<EventReview> createState() => _EventReviewState();
+}
+
+class _EventReviewState extends ConsumerState<EventReview> {
+  static const _lastPoints = 'last-points';
+  Event get e => widget.event;
+
+  /// Starts at what this admin gave last time. Never guessed the first time.
+  late int? _points = e.points ?? ref.read(prefsProvider).getInt(_lastPoints);
+  late bool _excused = e.excusesAbsence;
+  bool _missing = false;
+  final _pointsKey = GlobalKey();
+
+  void _done(String message) {
+    ref.invalidate(waitingEventsProvider);
+    ref.invalidate(eventProvider(e.id));
+    ref.invalidate(upcomingEventsProvider);
+    if (!mounted) return;
     context.say(message);
-    context.pop();
+    widget.onDone?.call();
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = context.l, repo = ref.watch(externalRepositoryProvider), value = ref.watch(externalEventProvider(id)), e = value.value;
-    final reports = (ref.watch(openReportsProvider).value ?? const <ExternalReport>[]).where((r) => r.eventId == id).toList();
+  Widget build(BuildContext context) {
+    final l = context.l, d = context.dates, lang = context.lang, now = ref.watch(clockProvider), quiet = context.text.bodyMedium!.copyWith(color: context.colors.muted), pending = e.status == EventStatus.pending;
+    final others = {for (final x in [...ref.watch(upcomingEventsProvider).value ?? const <Event>[], ...ref.watch(waitingEventsProvider).value ?? const <Event>[]]) x.id: x}.values;
+    final other = lang == 'ar' ? (e.titleEn, TextDirection.ltr) : (e.titleAr, TextDirection.rtl), place = e.placeName(lang);
     return Scaffold(
-      appBar: AppBar(title: Text(l.review), actions: [if (e != null) IconButton(tooltip: l.edit, onPressed: () => context.push('/external-form?id=$id'), icon: const Icon(Icons.edit_outlined))]),
-      body: AsyncView(
-        value: value, onRetry: () => ref.invalidate(externalEventProvider(id)),
-        builder: (e) => ListView(padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.xxl), children: [
-          for (final r in reports) Padding(padding: const EdgeInsets.only(bottom: Space.sm), child: Notice(l.reportedBecause(r.reason), icon: Icons.flag_outlined, tone: Tone.danger)),
-          if (e.status == ExternalStatus.pending) Padding(padding: const EdgeInsets.only(bottom: Space.md), child: Notice(l.checkOrganizer, icon: Icons.fact_check_outlined, tone: Tone.warning)),
-          OutlinedButton.icon(onPressed: () => openOfficialSite(context, e), icon: const Icon(Icons.open_in_new_rounded), label: Text(l.openOfficialSite)),
-          const SizedBox(height: Space.lg),
-          ExternalFacts(e),
-        ]),
+      body: Column(children: [
+        ?widget.header,
+        Expanded(child: ListView(padding: const EdgeInsets.fromLTRB(Space.edge, Space.sm, Space.edge, Space.xl), children: [
+          Flex(
+            direction: context.largeText ? Axis.vertical : Axis.horizontal, mainAxisSize: MainAxisSize.min, crossAxisAlignment: context.largeText ? CrossAxisAlignment.start : CrossAxisAlignment.center,
+            children: [
+              EventArt.of(e, width: 84, height: 104),
+              const SizedBox(width: Space.lg, height: Space.md),
+              Flexible(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Semantics(header: true, child: Text(e.title(lang), style: context.text.headlineMedium!.copyWith(fontSize: 26))),
+                  Text(other.$1, textDirection: other.$2, textAlign: lang == 'ar' ? TextAlign.right : TextAlign.left, style: quiet),
+                  Text([e.club.name(lang), if (e.createdAt != null) l.createdAgo(now.difference(e.createdAt!).inDays.clamp(0, 999))].join(context.comma), style: quiet),
+                ]),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          if (!pending) Align(alignment: AlignmentDirectional.centerStart, child: statusTag(l, e.status)),
+          if (e.status == EventStatus.rejected && e.rejectionReason != null) Padding(padding: const EdgeInsets.only(top: Space.sm), child: Notice(l.rejectedBecause(e.rejectionReason!), tone: Tone.danger)),
+          FactLine(l.dateLabel, '${d.near(e.startsAt, now)}${context.comma}${d.range(e.startsAt, e.endsAt)}'),
+          FactLine(l.place, place.isEmpty ? l.notSetYet : place),
+          FactLine(l.seatsWord, e.usesGoogleForm ? ltr(Uri.parse(e.registrationUrl!).host) : (e.capacity == null ? l.unlimited : '${e.capacity}')),
+          for (final c in placeClashes(e, others)) Padding(padding: const EdgeInsets.only(top: Space.sm), child: Notice(l.placeClash(c.title(lang), d.time(c.endsAt)), icon: Icons.warning_amber_rounded, tone: Tone.warning)),
+          if (pending) ...[
+            const SizedBox(height: Space.md),
+            _Points(key: _pointsKey, value: _points, onChanged: (v) => setState(() {
+              _points = v;
+              _missing = false;
+            })),
+            if (_missing) Semantics(liveRegion: true, child: Text(l.setPointsFirst, style: context.text.bodyMedium!.copyWith(color: context.colors.danger))),
+            SwitchListTile(contentPadding: EdgeInsets.zero, title: Text(l.absenceExcused, style: context.text.titleMedium), value: _excused, onChanged: (v) => setState(() => _excused = v)),
+          ],
+          if (e.allowsWalkIns) Text(l.walkInsAllowed, style: quiet),
+          if (e.checkInRadius != null) Text('${l.checkDistance}: ${l.meters(e.checkInRadius!)}', style: quiet),
+          for (final (title, text, dir) in [(l.descriptionAr, e.descriptionAr, TextDirection.rtl), (l.descriptionEn, e.descriptionEn, TextDirection.ltr)])
+            if (text.isNotEmpty) ...[SectionTitle(title), Text(text, textDirection: dir, style: context.text.bodyLarge)],
+        ])),
+      ]),
+      bottomNavigationBar: !pending ? null : _Decision(
+          approve: l.approveAndPublish,
+          onApprove: () async {
+            final n = _points;
+            if (n == null) {
+              setState(() => _missing = true);
+              return Scrollable.ensureVisible(_pointsKey.currentContext!, alignment: .5, duration: context.still ? Duration.zero : Motion.normal);
+            }
+            await ref.read(adminRepositoryProvider).approve(e.id, points: n, excusesAbsence: _excused);
+            ref.read(prefsProvider).setInt(_lastPoints, n).ignore();
+            _done(l.eventPublished);
+          },
+          onReject: (r) async {
+            await ref.read(adminRepositoryProvider).reject(e.id, r);
+            _done(l.eventRejected);
+          },
+        ),
+    );
+  }
+}
+
+/// Minus, the number, plus. Tapping the number types it.
+class _Points extends StatelessWidget {
+  const _Points({super.key, required this.value, required this.onChanged});
+  final int? value;
+  final ValueChanged<int> onChanged;
+
+  Future<void> _type(BuildContext context) async {
+    final l = context.l, typed = await askText(context, title: l.attendancePoints, label: l.points, action: l.save, initial: '${value ?? ''}', number: true, help: l.pointsHelp);
+    if (typed == null || !context.mounted) return;
+    final n = int.tryParse(normalizeDigits(typed));
+    n == null || n < 0 || n > 100 ? context.say(l.pointsRange) : onChanged(n);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l, c = context.colors, v = value;
+    final controls = Row(mainAxisSize: MainAxisSize.min, children: [
+      CircleAction(icon: GateIcon.minus, tooltip: l.fewer, background: c.tint, foreground: c.onTint, onPressed: v == null || v > 0 ? () => onChanged(v == null ? 0 : v - 1) : null),
+      Semantics(
+        button: true, liveRegion: true, label: v == null ? l.pointsNotSet : l.pointsCount(v), hint: l.typePoints, excludeSemantics: true, onTap: () => _type(context),
+        child: InkWell(
+          key: const Key('points'), onTap: () => _type(context), borderRadius: Corner.small,
+          child: ConstrainedBox(constraints: const BoxConstraints(minWidth: 60, minHeight: Sizes.touch), child: Center(widthFactor: 1, heightFactor: 1, child: Text(v == null ? '–' : '$v', style: context.text.headlineMedium!.copyWith(fontSize: 28)))),
+        ),
       ),
+      CircleAction(icon: GateIcon.plus, tooltip: l.more, background: c.tint, foreground: c.onTint, onPressed: v == null || v < 100 ? () => onChanged((v ?? 0) + 1) : null),
+    ]);
+    final label = Text(l.attendancePoints, style: context.text.titleMedium);
+    return context.largeText ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [label, controls]) : Row(children: [Expanded(child: label), controls]);
+  }
+}
+
+class ExternalReview extends ConsumerWidget {
+  const ExternalReview({super.key, required this.id, this.header, this.onDone});
+  final String id;
+  final Widget? header;
+  final VoidCallback? onDone;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l, repo = ref.watch(externalRepositoryProvider), value = ref.watch(externalEventProvider(id));
+    final reports = (ref.watch(openReportsProvider).value ?? const <ExternalReport>[]).where((r) => r.eventId == id).toList();
+    void done(String message) {
+      if (!context.mounted) return;
+      ref.invalidate(waitingExternalProvider);
+      ref.invalidate(openReportsProvider);
+      ref.invalidate(externalSearchProvider);
+      ref.invalidate(externalEventProvider(id));
+      context.say(message);
+      onDone?.call();
+    }
+
+    final e = value.value;
+    return Scaffold(
+      body: Column(children: [
+        ?header,
+        Expanded(child: AsyncView(
+          value: value, onRetry: () => ref.invalidate(externalEventProvider(id)),
+          builder: (e) => ListView(padding: const EdgeInsets.fromLTRB(Space.edge, Space.sm, Space.edge, Space.xl), children: [
+            for (final r in reports) Padding(padding: const EdgeInsets.only(bottom: Space.sm), child: Notice(l.reportedBecause(r.reason), icon: Icons.flag_outlined, tone: Tone.danger)),
+            if (e.status == ExternalStatus.pending) Padding(padding: const EdgeInsets.only(bottom: Space.md), child: Notice(l.checkOrganizer, icon: Icons.fact_check_outlined, tone: Tone.warning)),
+            Align(alignment: AlignmentDirectional.centerStart, child: EventArt(externalArt(e.type), width: 84, height: 104)),
+            const SizedBox(height: Space.md),
+            ExternalFacts(e),
+            const SizedBox(height: Space.md),
+            ButtonPair(
+              secondFlex: 2,
+              first: OutlinedButton(onPressed: () => context.push('/external-form?id=$id'), child: Text(l.edit)),
+              second: OutlinedButton(onPressed: () => openOfficialSite(context, e), child: Text(l.openOfficialSite, textAlign: TextAlign.center)),
+            ),
+          ]),
+        )),
+      ]),
       bottomNavigationBar: switch (e?.status) {
         ExternalStatus.pending => _Decision(
             approve: l.approveAndPublish,
             onApprove: () async {
               if (!await confirm(context, title: l.approveOutsideTitle, body: l.checkOrganizer, yes: l.approveAndPublish)) return;
               await repo.review(id, approve: true);
-              if (context.mounted) _done(context, ref, l.eventPublished);
+              done(l.eventPublished);
             },
             onReject: (r) async {
               await repo.review(id, approve: false, reason: r);
-              if (context.mounted) _done(context, ref, l.eventRejected);
-            }),
+              done(l.eventRejected);
+            },
+          ),
         ExternalStatus.published => BottomAction(
-            child: Row(children: [
-              if (reports.isNotEmpty) ...[
-                Expanded(child: BusyButton(label: l.keepListing, outlined: true, onPressed: () async {
-                  await repo.resolveReports(id);
-                  if (context.mounted) _done(context, ref, l.reportClosed);
-                })),
-                const SizedBox(width: Space.sm),
-              ],
-              Expanded(child: BusyButton(label: l.removeListing, danger: true, onPressed: () async {
+            child: Builder(builder: (context) {
+              final remove = BusyButton(label: l.removeListing, danger: true, onPressed: () async {
                 if (!await confirm(context, title: l.removeListingTitle, yes: l.removeListing, danger: true)) return;
                 await repo.remove(id);
-                if (context.mounted) _done(context, ref, l.listingRemoved);
-              })),
-            ]),
+                done(l.listingRemoved);
+              });
+              return reports.isEmpty
+                  ? remove
+                  : ButtonPair(first: BusyButton(label: l.keepListing, outlined: true, onPressed: () async {
+                      await repo.resolveReports(id);
+                      done(l.reportClosed);
+                    }), second: remove);
+            }),
           ),
         _ => null,
       },

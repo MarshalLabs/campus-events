@@ -6,7 +6,7 @@ import 'ui.dart';
 
 /// A text field with the form's spacing and a required check.
 class FormText extends StatelessWidget {
-  const FormText({super.key, required this.controller, required this.label, this.required = true, this.help, this.lines = 1, this.max, this.type, this.validator, this.ltrText = false, this.enabled = true});
+  const FormText({super.key, required this.controller, required this.label, this.required = true, this.help, this.lines = 1, this.max, this.type, this.validator, this.ltrText = false, this.dir, this.enabled = true});
   final TextEditingController controller;
   final String label;
   final bool required, ltrText, enabled;
@@ -14,13 +14,16 @@ class FormText extends StatelessWidget {
   final int lines;
   final int? max;
   final TextInputType? type;
+
+  /// For text in one fixed language, whatever the app's language is.
+  final TextDirection? dir;
   final String? Function(String)? validator;
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(top: Space.lg),
         child: TextFormField(
           controller: controller, enabled: enabled, minLines: lines, maxLines: lines == 1 ? 1 : lines + 4, maxLength: max, keyboardType: type ?? (lines > 1 ? TextInputType.multiline : null),
-          textDirection: ltrText ? TextDirection.ltr : null, autovalidateMode: AutovalidateMode.onUserInteraction,
+          textDirection: ltrText ? TextDirection.ltr : dir, autovalidateMode: AutovalidateMode.onUserInteraction,
           decoration: InputDecoration(labelText: required ? label : context.l.optionalLabel(label), helperText: help, counterText: '', alignLabelWithHint: lines > 1),
           validator: (v) {
             final t = (v ?? '').trim();
@@ -42,7 +45,7 @@ class FormChoice<T> extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(top: Space.lg),
         child: DropdownButtonFormField<T>(
-          isExpanded: true, initialValue: items.any((i) => i.$1 == value) ? value : null, onChanged: onChanged, autovalidateMode: AutovalidateMode.onUserInteraction,
+          isExpanded: true, style: context.text.bodyLarge, initialValue: items.any((i) => i.$1 == value) ? value : null, onChanged: onChanged, autovalidateMode: AutovalidateMode.onUserInteraction,
           decoration: InputDecoration(labelText: required ? label : context.l.optionalLabel(label)),
           items: [if (!required) DropdownMenuItem<T>(child: Text(context.l.none)), for (final i in items) DropdownMenuItem(value: i.$1, child: Text(i.$2, overflow: TextOverflow.ellipsis))],
           validator: (v) => required && v == null ? context.l.requiredField : null,
@@ -52,18 +55,20 @@ class FormChoice<T> extends StatelessWidget {
 
 /// Date and time in Amman, whatever the phone's time zone is.
 class FormMoment extends StatelessWidget {
-  const FormMoment({super.key, required this.label, required this.value, required this.onChanged, this.error});
+  const FormMoment({super.key, required this.label, required this.value, required this.onChanged, this.error, this.near});
   final String label;
-  final DateTime? value;
+
+  /// [near] is where the picker opens when nothing is chosen yet: the end of an event is close to its start.
+  final DateTime? value, near;
   final ValueChanged<DateTime> onChanged;
   final String? error;
 
   Future<void> _pick(BuildContext context) async {
-    final now = Dates.amman(DateTime.now()), at = Dates.amman(value ?? DateTime.now().add(const Duration(days: 1)));
+    final now = Dates.amman(DateTime.now()), at = Dates.amman(value ?? near?.add(const Duration(hours: 1)) ?? DateTime.now().add(const Duration(days: 1)));
     final first = DateTime(now.year, now.month, now.day), start = DateTime(at.year, at.month, at.day);
     final day = await showDatePicker(context: context, initialDate: start, firstDate: start.isBefore(first) ? start : first, lastDate: DateTime(now.year + 2));
     if (day == null || !context.mounted) return;
-    final time = await showTimePicker(context: context, initialTime: value == null ? const TimeOfDay(hour: 10, minute: 0) : TimeOfDay(hour: at.hour, minute: at.minute));
+    final time = await showTimePicker(context: context, initialTime: value == null && near == null ? const TimeOfDay(hour: 10, minute: 0) : TimeOfDay(hour: at.hour, minute: at.minute));
     if (time == null) return;
     onChanged(Dates.fromAmman(day.year, day.month, day.day, time.hour, time.minute));
   }

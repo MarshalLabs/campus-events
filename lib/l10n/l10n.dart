@@ -250,12 +250,6 @@ abstract class L10n {
   /// **'{n, plural, zero{لا يوجد مسؤول} one{مسؤول واحد} two{مسؤولان} few{{n} مسؤولين} many{{n} مسؤولاً} other{{n} مسؤول}}'**
   String adminCount(int n);
 
-  /// No description provided for @adminTools.
-  ///
-  /// In ar, this message translates to:
-  /// **'أدوات الإدارة'**
-  String get adminTools;
-
   /// No description provided for @alert.
   ///
   /// In ar, this message translates to:
@@ -511,7 +505,7 @@ abstract class L10n {
   /// No description provided for @checkedIn.
   ///
   /// In ar, this message translates to:
-  /// **'تم تسجيل الحضور'**
+  /// **'سُجّل حضورك'**
   String get checkedIn;
 
   /// No description provided for @checkedInCount.
@@ -529,7 +523,7 @@ abstract class L10n {
   /// No description provided for @checkIn.
   ///
   /// In ar, this message translates to:
-  /// **'تسجيل الحضور'**
+  /// **'سجّل حضورك'**
   String get checkIn;
 
   /// No description provided for @checkInFailed.
@@ -591,12 +585,6 @@ abstract class L10n {
   /// In ar, this message translates to:
   /// **'الأندية'**
   String get clubs;
-
-  /// No description provided for @clubTools.
-  ///
-  /// In ar, this message translates to:
-  /// **'أدوات النادي'**
-  String get clubTools;
 
   /// No description provided for @codeGoesTo.
   ///
@@ -1387,7 +1375,7 @@ abstract class L10n {
   /// No description provided for @full.
   ///
   /// In ar, this message translates to:
-  /// **'اكتمل العدد'**
+  /// **'ممتلئة'**
   String get full;
 
   /// No description provided for @fullName.
@@ -1435,7 +1423,7 @@ abstract class L10n {
   /// No description provided for @happeningNow.
   ///
   /// In ar, this message translates to:
-  /// **'يحدث الآن'**
+  /// **'تحدث الآن'**
   String get happeningNow;
 
   /// No description provided for @hasBooth.
@@ -1477,7 +1465,7 @@ abstract class L10n {
   /// No description provided for @inbox.
   ///
   /// In ar, this message translates to:
-  /// **'الإشعارات'**
+  /// **'الوارد'**
   String get inbox;
 
   /// No description provided for @inPerson.
@@ -1522,12 +1510,6 @@ abstract class L10n {
   /// **'اللغة'**
   String get language;
 
-  /// No description provided for @later.
-  ///
-  /// In ar, this message translates to:
-  /// **'لاحقاً'**
-  String get later;
-
   /// No description provided for @leaveWaitlist.
   ///
   /// In ar, this message translates to:
@@ -1569,12 +1551,6 @@ abstract class L10n {
   /// In ar, this message translates to:
   /// **'تسجيل الحضور المباشر'**
   String get liveCheckIn;
-
-  /// No description provided for @liveNow.
-  ///
-  /// In ar, this message translates to:
-  /// **'الآن'**
-  String get liveNow;
 
   /// No description provided for @loading.
   ///
@@ -1621,7 +1597,7 @@ abstract class L10n {
   /// No description provided for @manualCheckIn.
   ///
   /// In ar, this message translates to:
-  /// **'تسجيل الحضور يدوياً'**
+  /// **'سجّل يدوياً'**
   String get manualCheckIn;
 
   /// No description provided for @manualCheckInTag.
@@ -1906,24 +1882,6 @@ abstract class L10n {
   /// **'غير متوفر'**
   String get notAvailable;
 
-  /// No description provided for @nothingNow.
-  ///
-  /// In ar, this message translates to:
-  /// **'لا توجد فعالية الآن'**
-  String get nothingNow;
-
-  /// No description provided for @nothingThisWeek.
-  ///
-  /// In ar, this message translates to:
-  /// **'لا توجد فعاليات أخرى هذا الأسبوع'**
-  String get nothingThisWeek;
-
-  /// No description provided for @nothingToday.
-  ///
-  /// In ar, this message translates to:
-  /// **'لا توجد فعاليات أخرى اليوم'**
-  String get nothingToday;
-
   /// No description provided for @nothingWaiting.
   ///
   /// In ar, this message translates to:
@@ -2181,12 +2139,6 @@ abstract class L10n {
   /// In ar, this message translates to:
   /// **'المكان'**
   String get place;
-
-  /// No description provided for @placeholderLogo.
-  ///
-  /// In ar, this message translates to:
-  /// **'شعار مؤقت'**
-  String get placeholderLogo;
 
   /// No description provided for @placeUnverified.
   ///
@@ -2926,23 +2878,11 @@ abstract class L10n {
   /// **'فعالياتي'**
   String get tabMyEvents;
 
-  /// No description provided for @tabProfile.
-  ///
-  /// In ar, this message translates to:
-  /// **'الحساب'**
-  String get tabProfile;
-
   /// No description provided for @teamSize.
   ///
   /// In ar, this message translates to:
   /// **'حجم الفريق'**
   String get teamSize;
-
-  /// No description provided for @thisWeek.
-  ///
-  /// In ar, this message translates to:
-  /// **'هذا الأسبوع'**
-  String get thisWeek;
 
   /// No description provided for @titleAr.
   ///
@@ -3231,6 +3171,750 @@ abstract class L10n {
   /// In ar, this message translates to:
   /// **'عرض كل الفعاليات'**
   String get showAllEvents;
+
+  /// No description provided for @workspaceStudent.
+  ///
+  /// In ar, this message translates to:
+  /// **'طالب'**
+  String get workspaceStudent;
+
+  /// No description provided for @workspaceAdmin.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإدارة'**
+  String get workspaceAdmin;
+
+  /// No description provided for @account.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحساب'**
+  String get account;
+
+  /// No description provided for @switchTo.
+  ///
+  /// In ar, this message translates to:
+  /// **'التبديل إلى'**
+  String get switchTo;
+
+  /// No description provided for @appearance.
+  ///
+  /// In ar, this message translates to:
+  /// **'المظهر'**
+  String get appearance;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثل الهاتف'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In ar, this message translates to:
+  /// **'فاتح'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In ar, this message translates to:
+  /// **'داكن'**
+  String get themeDark;
+
+  /// No description provided for @yourData.
+  ///
+  /// In ar, this message translates to:
+  /// **'بياناتك'**
+  String get yourData;
+
+  /// No description provided for @yourDataBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف الحساب يزيل اسمك وتسجيلاتك وسجل فعالياتك من التطبيق.'**
+  String get yourDataBody;
+
+  /// No description provided for @tabInbox.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوارد'**
+  String get tabInbox;
+
+  /// No description provided for @tabToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم'**
+  String get tabToday;
+
+  /// No description provided for @tabEvents.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفعاليات'**
+  String get tabEvents;
+
+  /// No description provided for @tabClub.
+  ///
+  /// In ar, this message translates to:
+  /// **'النادي'**
+  String get tabClub;
+
+  /// No description provided for @tabReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'المراجعة'**
+  String get tabReview;
+
+  /// No description provided for @tabClubs.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأندية'**
+  String get tabClubs;
+
+  /// No description provided for @tabPeople.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأشخاص'**
+  String get tabPeople;
+
+  /// No description provided for @hello.
+  ///
+  /// In ar, this message translates to:
+  /// **'أهلاً {name}'**
+  String hello(String name);
+
+  /// No description provided for @search.
+  ///
+  /// In ar, this message translates to:
+  /// **'البحث'**
+  String get search;
+
+  /// No description provided for @nextUp.
+  ///
+  /// In ar, this message translates to:
+  /// **'التالية لك'**
+  String get nextUp;
+
+  /// No description provided for @startsSoon.
+  ///
+  /// In ar, this message translates to:
+  /// **'قريباً'**
+  String get startsSoon;
+
+  /// No description provided for @directions.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطريق'**
+  String get directions;
+
+  /// No description provided for @details.
+  ///
+  /// In ar, this message translates to:
+  /// **'التفاصيل'**
+  String get details;
+
+  /// No description provided for @checkedInStatus.
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّلت حضورك'**
+  String get checkedInStatus;
+
+  /// No description provided for @dayEvents.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, zero{لا فعاليات} one{فعالية واحدة} two{فعاليتان} few{{n} فعاليات} many{{n} فعالية} other{{n} فعالية}}'**
+  String dayEvents(int n);
+
+  /// No description provided for @nothingOnDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد فعاليات أخرى في هذا اليوم'**
+  String get nothingOnDay;
+
+  /// No description provided for @laterEvents.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد ذلك'**
+  String get laterEvents;
+
+  /// No description provided for @howToGetThere.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف تصل؟'**
+  String get howToGetThere;
+
+  /// No description provided for @stepsWithPictures.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطوات بالصور من أقرب بوابة'**
+  String get stepsWithPictures;
+
+  /// No description provided for @mapAndGoogle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموقع على الخريطة وخرائط Google'**
+  String get mapAndGoogle;
+
+  /// No description provided for @includesExcuse.
+  ///
+  /// In ar, this message translates to:
+  /// **'تشمل عذر غياب عن محاضراتك'**
+  String get includesExcuse;
+
+  /// No description provided for @attendedTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'حضرتها'**
+  String get attendedTab;
+
+  /// No description provided for @notAttended.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تحضرها'**
+  String get notAttended;
+
+  /// No description provided for @eventsAttended.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفعاليات التي حضرتها'**
+  String get eventsAttended;
+
+  /// No description provided for @pointsWord.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, zero{نقطة} one{نقطة} two{نقطة} few{نقاط} many{نقطة} other{نقطة}}'**
+  String pointsWord(int n);
+
+  /// No description provided for @recordedFrom.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسجّلة في التطبيق من {n, plural, zero{0 فعالية} one{فعالية واحدة} two{فعاليتين} few{{n} فعاليات} many{{n} فعالية} other{{n} فعالية}}'**
+  String recordedFrom(int n);
+
+  /// No description provided for @formsLeft.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, zero{لا نماذج متبقية} one{بقي نموذج واحد} two{بقي نموذجان} few{بقيت {n} نماذج} many{بقي {n} نموذجاً} other{بقي {n} نموذج}}'**
+  String formsLeft(int n);
+
+  /// No description provided for @formsReady.
+  ///
+  /// In ar, this message translates to:
+  /// **'البيانات جاهزة للنسخ'**
+  String get formsReady;
+
+  /// No description provided for @begin.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ'**
+  String get begin;
+
+  /// No description provided for @handedIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'سُلّمت'**
+  String get handedIn;
+
+  /// No description provided for @notHandedIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تُسلّم'**
+  String get notHandedIn;
+
+  /// No description provided for @paperForm.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات النموذج الورقي'**
+  String get paperForm;
+
+  /// No description provided for @checkedInNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظت في فعالياتك. بعد الفعالية، انسخ بياناتها إلى نموذج النقاط الورقي.'**
+  String get checkedInNote;
+
+  /// No description provided for @showMyEvents.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض فعالياتي'**
+  String get showMyEvents;
+
+  /// No description provided for @timeLine.
+  ///
+  /// In ar, this message translates to:
+  /// **'الساعة {time}'**
+  String timeLine(String time);
+
+  /// No description provided for @wayTo.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطريق إلى {place}'**
+  String wayTo(String place);
+
+  /// No description provided for @walkMinutes.
+  ///
+  /// In ar, this message translates to:
+  /// **'{place}، نحو {n, plural, zero{0 دقيقة} one{دقيقة} two{دقيقتين} few{{n} دقائق} many{{n} دقيقة} other{{n} دقيقة}} مشياً'**
+  String walkMinutes(String place, int n);
+
+  /// No description provided for @whereFrom.
+  ///
+  /// In ar, this message translates to:
+  /// **'من أين تبدأ؟'**
+  String get whereFrom;
+
+  /// No description provided for @fromFaculty.
+  ///
+  /// In ar, this message translates to:
+  /// **'كليتي'**
+  String get fromFaculty;
+
+  /// No description provided for @fromParking.
+  ///
+  /// In ar, this message translates to:
+  /// **'موقف السيارات'**
+  String get fromParking;
+
+  /// No description provided for @stepFree.
+  ///
+  /// In ar, this message translates to:
+  /// **'طريق بلا درج'**
+  String get stepFree;
+
+  /// No description provided for @startWalking.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ المشي'**
+  String get startWalking;
+
+  /// No description provided for @googleMaps.
+  ///
+  /// In ar, this message translates to:
+  /// **'خرائط Google'**
+  String get googleMaps;
+
+  /// No description provided for @stepOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'{i} من {n}'**
+  String stepOf(int i, int n);
+
+  /// No description provided for @nextStep.
+  ///
+  /// In ar, this message translates to:
+  /// **'التالي'**
+  String get nextStep;
+
+  /// No description provided for @previousStep.
+  ///
+  /// In ar, this message translates to:
+  /// **'السابق'**
+  String get previousStep;
+
+  /// No description provided for @closeSteps.
+  ///
+  /// In ar, this message translates to:
+  /// **'إغلاق الخطوات'**
+  String get closeSteps;
+
+  /// No description provided for @cantFind.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم أجد المكان'**
+  String get cantFind;
+
+  /// No description provided for @stepsUnverified.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُجرّب هذا الطريق في الجامعة بعد، وقد لا يكون دقيقاً.'**
+  String get stepsUnverified;
+
+  /// No description provided for @noStepsUseMap.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تُكتب خطوات الوصول إلى هذا المكان بعد. استخدم الخريطة أو خرائط Google.'**
+  String get noStepsUseMap;
+
+  /// No description provided for @askInChannel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسأل المنظّمين في قناة الفعالية'**
+  String get askInChannel;
+
+  /// No description provided for @mapList.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض كقائمة'**
+  String get mapList;
+
+  /// No description provided for @mapView.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الخريطة'**
+  String get mapView;
+
+  /// No description provided for @places.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأماكن'**
+  String get places;
+
+  /// No description provided for @startCheckIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ تسجيل الحضور'**
+  String get startCheckIn;
+
+  /// No description provided for @attendanceList.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحضور'**
+  String get attendanceList;
+
+  /// No description provided for @needsAttention.
+  ///
+  /// In ar, this message translates to:
+  /// **'يحتاج إلى انتباهك'**
+  String get needsAttention;
+
+  /// No description provided for @cameWord.
+  ///
+  /// In ar, this message translates to:
+  /// **'حضروا'**
+  String get cameWord;
+
+  /// No description provided for @outOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'من {n}'**
+  String outOf(int n);
+
+  /// No description provided for @nothingNeedsYou.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا شيء يحتاج إلى انتباهك الآن'**
+  String get nothingNeedsYou;
+
+  /// No description provided for @noEventNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا فعالية قادمة للنادي'**
+  String get noEventNow;
+
+  /// No description provided for @missingPlace.
+  ///
+  /// In ar, this message translates to:
+  /// **'ينقصها المكان'**
+  String get missingPlace;
+
+  /// No description provided for @notSentYet.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تُرسل للموافقة بعد'**
+  String get notSentYet;
+
+  /// No description provided for @waitingReply.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنتظر رد المسؤول'**
+  String get waitingReply;
+
+  /// No description provided for @registeredWord.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسجّلون'**
+  String get registeredWord;
+
+  /// No description provided for @seatsWord.
+  ///
+  /// In ar, this message translates to:
+  /// **'المقاعد'**
+  String get seatsWord;
+
+  /// No description provided for @attendedWord.
+  ///
+  /// In ar, this message translates to:
+  /// **'حضروا'**
+  String get attendedWord;
+
+  /// No description provided for @unlimited.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا حد'**
+  String get unlimited;
+
+  /// No description provided for @otherToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'فعاليات أخرى قريبة'**
+  String get otherToday;
+
+  /// No description provided for @stepWhat.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما الفعالية؟'**
+  String get stepWhat;
+
+  /// No description provided for @stepWhen.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموعد والمكان'**
+  String get stepWhen;
+
+  /// No description provided for @stepRegistration.
+  ///
+  /// In ar, this message translates to:
+  /// **'التسجيل'**
+  String get stepRegistration;
+
+  /// No description provided for @stepPreview.
+  ///
+  /// In ar, this message translates to:
+  /// **'المعاينة'**
+  String get stepPreview;
+
+  /// No description provided for @previewNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'هكذا يراها الطلبة. راجعها ثم أرسلها.'**
+  String get previewNote;
+
+  /// No description provided for @continueStep.
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة'**
+  String get continueStep;
+
+  /// No description provided for @draftRestored.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعدنا آخر ما كتبته.'**
+  String get draftRestored;
+
+  /// No description provided for @startOver.
+  ///
+  /// In ar, this message translates to:
+  /// **'البدء من جديد'**
+  String get startOver;
+
+  /// No description provided for @savedOnPhone.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُحفظ ما تكتبه على هذا الهاتف تلقائياً.'**
+  String get savedOnPhone;
+
+  /// No description provided for @coverPhoto.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة الغلاف'**
+  String get coverPhoto;
+
+  /// No description provided for @coverHelp.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيارية. بلا صورة، نعرض رسمة حسب نوع الفعالية.'**
+  String get coverHelp;
+
+  /// No description provided for @chooseCover.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار صورة'**
+  String get chooseCover;
+
+  /// No description provided for @removeCover.
+  ///
+  /// In ar, this message translates to:
+  /// **'إزالة الصورة'**
+  String get removeCover;
+
+  /// No description provided for @coverTooBig.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصورة أكبر من 5 م.ب. اختر صورة أصغر.'**
+  String get coverTooBig;
+
+  /// No description provided for @waitingDecisions.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, zero{لا طلبات تنتظر قرارك} one{طلب واحد ينتظر قرارك} two{طلبان ينتظران قرارك} few{{n} طلبات تنتظر قرارك} many{{n} طلباً ينتظر قرارك} other{{n} طلب ينتظر قرارك}}'**
+  String waitingDecisions(int n);
+
+  /// No description provided for @requestOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطلب {i} من {n}'**
+  String requestOf(int i, int n);
+
+  /// No description provided for @createdAgo.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُنشئت {n, plural, zero{اليوم} one{أمس} two{قبل يومين} few{قبل {n} أيام} many{قبل {n} يوماً} other{قبل {n} يوم}}'**
+  String createdAgo(int n);
+
+  /// No description provided for @dateLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموعد'**
+  String get dateLabel;
+
+  /// No description provided for @placeClash.
+  ///
+  /// In ar, this message translates to:
+  /// **'المكان محجوز لفعالية أخرى: {title}، حتى {time}'**
+  String placeClash(String title, String time);
+
+  /// No description provided for @attendancePoints.
+  ///
+  /// In ar, this message translates to:
+  /// **'نقاط الحضور'**
+  String get attendancePoints;
+
+  /// No description provided for @fewer.
+  ///
+  /// In ar, this message translates to:
+  /// **'نقاط أقل'**
+  String get fewer;
+
+  /// No description provided for @more.
+  ///
+  /// In ar, this message translates to:
+  /// **'نقاط أكثر'**
+  String get more;
+
+  /// No description provided for @typePoints.
+  ///
+  /// In ar, this message translates to:
+  /// **'كتابة عدد النقاط'**
+  String get typePoints;
+
+  /// No description provided for @setPointsFirst.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدّد النقاط قبل الموافقة. الصفر مقبول.'**
+  String get setPointsFirst;
+
+  /// No description provided for @reasonPlace.
+  ///
+  /// In ar, this message translates to:
+  /// **'المكان غير متاح في هذا الموعد.'**
+  String get reasonPlace;
+
+  /// No description provided for @reasonDate.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموعد يتعارض مع الامتحانات.'**
+  String get reasonDate;
+
+  /// No description provided for @reasonInfo.
+  ///
+  /// In ar, this message translates to:
+  /// **'المعلومات ناقصة. أضف وصفاً أوضح.'**
+  String get reasonInfo;
+
+  /// No description provided for @allFaculties.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل الكليات'**
+  String get allFaculties;
+
+  /// No description provided for @outsideSuggestion.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقتراح من خارج الجامعة'**
+  String get outsideSuggestion;
+
+  /// No description provided for @reportedListing.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلاغ عن فعالية'**
+  String get reportedListing;
+
+  /// No description provided for @pickRequest.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر طلباً من القائمة'**
+  String get pickRequest;
+
+  /// No description provided for @yourClubs.
+  ///
+  /// In ar, this message translates to:
+  /// **'أندية كليتك'**
+  String get yourClubs;
+
+  /// No description provided for @removeAdminBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'يفقد صلاحيات الإدارة لهذه الكلية فوراً.'**
+  String get removeAdminBody;
+
+  /// No description provided for @stepReached.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطوة {i} من {n}: {name}'**
+  String stepReached(int i, int n, String name);
+
+  /// No description provided for @suggestOutsideHelp.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسابقة أو ورشة خارج الجامعة تفيد الطلبة'**
+  String get suggestOutsideHelp;
+
+  /// No description provided for @noAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد وصف للنادي بعد'**
+  String get noAbout;
+
+  /// No description provided for @commonReasons.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسباب شائعة'**
+  String get commonReasons;
+
+  /// No description provided for @requestList.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل الطلبات'**
+  String get requestList;
+
+  /// No description provided for @oneRequest.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض طلب واحد'**
+  String get oneRequest;
+
+  /// No description provided for @noOutsideAdmin.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد فعاليات من خارج الجامعة'**
+  String get noOutsideAdmin;
+
+  /// No description provided for @notSetYet.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير محددة'**
+  String get notSetYet;
+
+  /// No description provided for @endsAtTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنتهي {time}'**
+  String endsAtTime(String time);
+
+  /// No description provided for @untilTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'حتى {time}'**
+  String untilTime(String time);
+
+  /// No description provided for @fromGate.
+  ///
+  /// In ar, this message translates to:
+  /// **'البوابة الرئيسية'**
+  String get fromGate;
+
+  /// No description provided for @daysLeftShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n, plural, =0{آخر يوم} one{باقي يوم} two{باقي يومان} few{باقي {n} أيام} many{باقي {n} يوماً} other{باقي {n} يوم}}'**
+  String daysLeftShort(int n);
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

@@ -2,10 +2,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/art/icons.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/fields.dart';
+import '../../../core/widgets/layout.dart';
 import '../../../core/widgets/ui.dart';
 import '../../auth/domain/auth.dart';
+import '../../auth/presentation/account_button.dart';
 import '../../auth/presentation/providers.dart';
 import '../../events/domain/event.dart';
 import '../../events/presentation/providers.dart';
@@ -15,15 +18,16 @@ import 'providers.dart';
 class ClubsAdminScreen extends ConsumerWidget {
   const ClubsAdminScreen({super.key});
 
-  Future<void> _edit(BuildContext context, [Club? club]) => showModalBottomSheet<void>(context: context, isScrollControlled: true, useSafeArea: true, builder: (_) => _ClubSheet(club));
+  Future<void> _edit(BuildContext context, [Club? club]) => showModalBottomSheet<void>(context: context, isScrollControlled: true, useSafeArea: true, useRootNavigator: true, builder: (_) => _ClubSheet(club));
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l, p = ref.watch(profileProvider).value;
     final faculties = ref.watch(facultiesProvider).value ?? const <Faculty>[];
     return Scaffold(
-      appBar: AppBar(title: Text(l.clubs)),
-      body: AsyncView(
+      body: Column(children: [
+        TabHeader(leading: const AccountButton(), title: l.tabClubs, action: CircleAction(icon: GateIcon.plus, tooltip: l.addClub, onPressed: () => _edit(context))),
+        Expanded(child: AsyncView(
         value: ref.watch(clubsProvider), onRetry: () => ref.invalidate(clubsProvider),
         builder: (all) {
           final list = all.where((c) => p?.canManage(c.facultyId) ?? false).toList();
@@ -32,30 +36,23 @@ class ClubsAdminScreen extends ConsumerWidget {
             children: [
               if (list.isEmpty) EmptyState(icon: Icons.groups_outlined, title: l.noClubs),
               for (final c in list)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: Space.md),
-                  child: Panel(
-                    padding: EdgeInsets.zero,
-                    child: ExpansionTile(
-                      shape: const Border(), title: Text(c.name(context.lang), style: context.text.titleMedium),
-                      subtitle: Text([faculties.where((f) => f.id == c.facultyId).firstOrNull?.name(context.lang) ?? l.universityWide, if (!c.isActive) l.inactive].join(' · ')),
-                      childrenPadding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.lg),
+                ExpansionTile(
+                      shape: const Border(), tilePadding: const EdgeInsets.symmetric(vertical: Space.xs), leading: LetterArch(c.name(context.lang), size: 56, image: c.logoUrl), title: Text(c.name(context.lang), style: context.text.titleMedium),
+                      subtitle: Text([faculties.where((f) => f.id == c.facultyId).firstOrNull?.name(context.lang) ?? l.universityWide, if (!c.isActive) l.inactive].join(context.comma)),
+                      childrenPadding: const EdgeInsets.only(bottom: Space.lg),
                       children: [
                         _Leaders(c),
-                        Row(children: [
-                          Expanded(child: OutlinedButton(onPressed: () => _edit(context, c), child: Text(l.editClub))),
-                          const SizedBox(width: Space.sm),
-                          Expanded(child: OutlinedButton(onPressed: () => context.push('/organizer/club/${c.id}'), child: Text(l.clubEvents))),
-                        ]),
+                        ButtonPair(
+                          first: OutlinedButton(onPressed: () => _edit(context, c), child: Text(l.editClub)),
+                          second: OutlinedButton(onPressed: () => context.push('/organizer/club/${c.id}'), child: Text(l.clubEvents)),
+                        ),
                       ],
-                    ),
-                  ),
                 ),
             ],
           );
         },
-      ),
-      bottomNavigationBar: BottomAction(child: FilledButton.icon(onPressed: () => _edit(context), icon: const Icon(Icons.add_rounded), label: Text(l.addClub))),
+        )),
+      ]),
     );
   }
 }
@@ -97,7 +94,7 @@ class _Leaders extends ConsumerWidget {
           Builder(builder: (context) {
             final who = list.where((x) => x.role == role).firstOrNull;
             return ListTile(
-              contentPadding: EdgeInsets.zero, title: Text(who?.name ?? l.notAssigned), subtitle: Text(who == null ? label : '$label · ${ltr(who.studentNumber)}'),
+              contentPadding: EdgeInsets.zero, title: Text(who?.name ?? l.notAssigned), subtitle: Text(who == null ? label : '$label${context.comma}${ltr(who.studentNumber)}'),
               trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                 IconButton(tooltip: l.assignRole(label), onPressed: () => _set(context, ref, role, label), icon: Icon(who == null ? Icons.person_add_alt_rounded : Icons.swap_horiz_rounded)),
                 if (who != null) IconButton(tooltip: l.removeRole(label), onPressed: () => _remove(context, ref, role, who.name), icon: const Icon(Icons.person_remove_outlined)),
@@ -135,7 +132,7 @@ class _ClubSheetState extends ConsumerState<_ClubSheet> {
     // Only the super admin moves a club to another faculty.
     final canChoose = p.isSuperAdmin || widget.club == null;
     return SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.lg + MediaQuery.viewInsetsOf(context).bottom),
+      padding: EdgeInsets.fromLTRB(Space.edge, 0, Space.edge, Space.edge + MediaQuery.viewInsetsOf(context).bottom),
       child: Form(
         key: _key,
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [

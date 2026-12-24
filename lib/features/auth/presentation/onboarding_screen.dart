@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/providers.dart';
 import '../../../core/theme/tokens.dart';
+import '../../../core/widgets/layout.dart';
 import '../../../core/widgets/ui.dart';
 import '../../events/domain/event.dart';
 import '../../events/presentation/event_labels.dart';
@@ -46,14 +47,15 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     final l = context.l, profile = ref.watch(profileProvider).value;
-    return Scaffold(
-      appBar: AppBar(title: Text(widget.edit ? l.editDetails : l.onboardingTitle), automaticallyImplyLeading: widget.edit),
+    return PlainPage(
+      title: widget.edit ? l.editDetails : l.onboardingTitle, back: widget.edit,
       body: AsyncView(
         value: ref.watch(facultiesProvider), onRetry: () => ref.invalidate(facultiesProvider),
-        builder: (faculties) => ListView(padding: const EdgeInsets.all(Space.xl), children: [
+        builder: (faculties) => ListView(padding: const EdgeInsets.fromLTRB(Space.edge, Space.sm, Space.edge, Space.xl), children: [
           if (!widget.edit) SectionTitle(l.language),
-          if (!widget.edit) SegmentedButton<String>(segments: const [ButtonSegment(value: 'ar', label: Text('العربية')), ButtonSegment(value: 'en', label: Text('English'))],
-              selected: {ref.watch(localeProvider)}, onSelectionChanged: (s) => ref.read(localeProvider.notifier).set(s.first)),
+          if (!widget.edit) Wrap(spacing: Space.sm, runSpacing: Space.sm, children: [
+            for (final (code, name) in const [('ar', 'العربية'), ('en', 'English')]) ChoiceChip(label: Text(name), selected: ref.watch(localeProvider) == code, onSelected: (_) => ref.read(localeProvider.notifier).set(code)),
+          ]),
           if (profile?.studentNumber != null) ...[
             const SizedBox(height: Space.lg),
             InfoLine(icon: Icons.badge_outlined, text: '${l.studentNumber}: ${ltr(profile!.studentNumber!)}', sub: l.numberFromEmail),
@@ -62,14 +64,14 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           TextField(key: const Key('name'), controller: _name, textCapitalization: TextCapitalization.words, maxLength: 120, decoration: InputDecoration(labelText: l.fullName, helperText: l.fullNameHelp, errorText: _nameError, counterText: '')),
           const SizedBox(height: Space.lg),
           DropdownButtonFormField<String>(
-            key: const Key('faculty'), isExpanded: true, initialValue: _faculty, decoration: InputDecoration(labelText: l.faculty, errorText: _facultyError),
+            key: const Key('faculty'), isExpanded: true, style: context.text.bodyLarge, initialValue: _faculty, decoration: InputDecoration(labelText: l.faculty, errorText: _facultyError),
             items: [for (final f in faculties) DropdownMenuItem(value: f.id, child: Text(f.name(context.lang), overflow: TextOverflow.ellipsis))],
             onChanged: (v) => setState(() => _faculty = v),
           ),
           SectionTitle(l.interests),
           Text(l.interestsHelp, style: context.text.bodySmall!.copyWith(color: context.colors.muted)),
           const SizedBox(height: Space.sm),
-          Wrap(spacing: Space.sm, children: [
+          Wrap(spacing: Space.sm, runSpacing: Space.sm, children: [
             for (final t in EventType.values) FilterChip(label: Text(eventTypeLabel(l, t)), selected: _interests.contains(t), onSelected: (v) => setState(() => v ? _interests.add(t) : _interests.remove(t)))
           ]),
         ]),

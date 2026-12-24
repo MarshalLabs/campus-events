@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/fields.dart';
+import '../../../core/widgets/layout.dart';
 import '../../../core/widgets/ui.dart';
 import '../domain/external_event.dart';
 import 'external_labels.dart';
@@ -16,17 +17,18 @@ class ExternalFormScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l;
-    return Scaffold(
-      appBar: AppBar(title: Text(id != null ? l.editListing : (clubId != null ? l.suggestOutside : l.addOutside))),
-      body: id == null
-          ? _Form(clubId: clubId)
-          : AsyncView(value: ref.watch(externalEventProvider(id!)), onRetry: () => ref.invalidate(externalEventProvider(id!)), builder: (e) => _Form(clubId: e.clubId, start: e)),
-    );
+    final title = id != null ? l.editListing : (clubId != null ? l.suggestOutside : l.addOutside);
+    if (id == null) return _Form(title: title, clubId: clubId);
+    final e = ref.watch(externalEventProvider(id!));
+    return e.value != null
+        ? _Form(title: title, clubId: e.value!.clubId, start: e.value)
+        : PlainPage(title: title, body: AsyncView<ExternalEvent>(value: e, onRetry: () => ref.invalidate(externalEventProvider(id!)), builder: (_) => const LoadingState()));
   }
 }
 
 class _Form extends ConsumerStatefulWidget {
-  const _Form({this.clubId, this.start});
+  const _Form({required this.title, this.clubId, this.start});
+  final String title;
   final String? clubId;
   final ExternalEvent? start;
   @override
@@ -78,16 +80,16 @@ class _FormState extends ConsumerState<_Form> {
   @override
   Widget build(BuildContext context) {
     final l = context.l;
-    return Column(children: [
-      Expanded(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.xxl),
+    return PlainPage(
+      title: widget.title,
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(Space.edge, 0, Space.edge, Space.xxl),
           child: Form(
             key: _key,
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               if (widget.clubId != null) Notice(l.suggestNote),
-              FormText(controller: _c['titleAr']!, label: l.titleAr, max: 140),
-              FormText(controller: _c['titleEn']!, label: l.titleEn, max: 140),
+              FormText(controller: _c['titleAr']!, label: l.titleAr, dir: TextDirection.rtl, max: 140),
+              FormText(controller: _c['titleEn']!, label: l.titleEn, dir: TextDirection.ltr, max: 140),
               FormChoice(label: l.type, value: _type, items: [for (final t in ExternalType.values) (t, externalTypeLabel(l, t))], onChanged: (v) => _type = v),
               FormChoice(label: l.field, value: _field, items: [for (final t in ExternalField.values) (t, fieldLabel(l, t))], onChanged: (v) => _field = v),
               FormText(controller: _c['organizer']!, label: l.organizer, max: 140),
@@ -100,13 +102,12 @@ class _FormState extends ConsumerState<_Form> {
               FormText(controller: _c['fee']!, label: l.fee, required: false, help: l.feeHelp, type: const TextInputType.numberWithOptions(decimal: true), validator: (v) => (double.tryParse(v) ?? -1) < 0 ? l.numberNeeded : null),
               FormText(controller: _c['who']!, label: l.whoCanJoin, required: false, max: 300),
               FormText(controller: _c['team']!, label: l.teamSize, required: false, max: 80),
-              FormText(controller: _c['descAr']!, label: l.descriptionAr, required: false, lines: 3, max: 4000),
-              FormText(controller: _c['descEn']!, label: l.descriptionEn, required: false, lines: 3, max: 4000),
+              FormText(controller: _c['descAr']!, label: l.descriptionAr, dir: TextDirection.rtl, required: false, lines: 3, max: 4000),
+              FormText(controller: _c['descEn']!, label: l.descriptionEn, dir: TextDirection.ltr, required: false, lines: 3, max: 4000),
             ]),
           ),
         ),
-      ),
-      BottomAction(child: BusyButton(label: widget.clubId != null ? l.sendSuggestion : l.publish, onPressed: _save)),
-    ]);
+      bottomNavigationBar: BottomAction(child: BusyButton(label: widget.clubId != null ? l.sendSuggestion : l.publish, onPressed: _save)),
+    );
   }
 }

@@ -2,16 +2,21 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/art/art.dart';
+import '../../../core/art/icons.dart';
 import '../../../core/format/dates.dart';
 import '../../../core/providers.dart';
 import '../../../core/theme/tokens.dart';
+import '../../../core/widgets/layout.dart';
 import '../../../core/widgets/ui.dart';
+import '../../auth/presentation/account_button.dart';
 import '../../auth/presentation/providers.dart';
 import '../../external_events/domain/external_event.dart';
 import '../../external_events/presentation/external_card.dart';
 import '../../external_events/presentation/external_filters.dart';
 import '../../external_events/presentation/providers.dart';
-import '../../notifications/presentation/providers.dart';
+import '../../registration/domain/registration.dart';
+import '../../registration/presentation/providers.dart';
 import '../domain/event.dart';
 import 'event_card.dart';
 import 'providers.dart';
@@ -24,128 +29,195 @@ class HomeScreen extends ConsumerStatefulWidget {
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
   bool _outside = false, _forYou = false;
+  DateTime? _day;
   ExternalFilter _filter = const ExternalFilter();
 
-  @override
-  Widget build(BuildContext context) => Scaffold(
-        body: Column(children: [
-          _Header(outside: _outside, onSwitch: (v) => setState(() => _outside = v)),
-          Expanded(child: _outside ? _outsideList() : _campusList()),
-        ]),
-      );
+  Future<void> _refresh() async {
+    ref.invalidate(myEventsProvider);
+    ref.invalidate(externalSearchProvider);
+    ref.invalidate(upcomingEventsProvider);
+    await ref.read(upcomingEventsProvider.future);
+  }
 
-  Widget _campusList() {
-    final l = context.l, now = ref.watch(clockProvider);
-    final interests = ref.watch(profileProvider).value?.interests ?? const [];
-    return AsyncView(
-      value: ref.watch(upcomingEventsProvider), onRetry: () => ref.invalidate(upcomingEventsProvider),
-      builder: (all) {
-        final g = groupForHome(_forYou ? all.where((e) => interests.contains(e.type.name)).toList() : all, now, Dates.dayStart(now));
-        List<Widget> section(String title, List<Event> list, String empty, {bool date = false}) => [
-              SectionTitle(title),
-              if (list.isEmpty) Text(empty, style: context.text.bodyMedium!.copyWith(color: context.colors.muted)),
-              for (final e in list) EventCard(e, showDate: date),
-            ];
-        return RefreshList(
-          onRefresh: () => ref.refresh(upcomingEventsProvider.future),
-          children: [
-            if (interests.isNotEmpty)
-              Padding(padding: const EdgeInsets.only(top: Space.md), child: Align(alignment: AlignmentDirectional.centerStart, child: FilterChip(label: Text(l.forYou), selected: _forYou, onSelected: (v) => setState(() => _forYou = v)))),
-            if (g.isEmpty)
-              Padding(padding: const EdgeInsets.only(top: Space.huge), child: _forYou && all.isNotEmpty
-                  ? EmptyState(icon: Icons.event_available_outlined, title: l.noInterestMatch, action: OutlinedButton(onPressed: () => setState(() => _forYou = false), child: Text(l.showAllEvents)))
-                  : EmptyState(icon: Icons.event_available_outlined, title: l.noEvents, body: l.noEventsBody))
-            else ...[
-              ...section(l.happeningNow, g.now, l.nothingNow),
-              ...section(l.today, g.today, l.nothingToday),
-              ...section(l.thisWeek, g.week, l.nothingThisWeek, date: true),
-              if (g.later.isNotEmpty) ...section(l.later, g.later, '', date: true),
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l, now = ref.watch(clockProvider), name = ref.watch(profileProvider).value?.fullName ?? '';
+    final events = ref.watch(upcomingEventsProvider), mine = ref.watch(myEventsProvider).value ?? const <MyEvent>[];
+    final main = events.value == null ? null : homeCard(events.value!, mine, now);
+    return Scaffold(
+      body: Column(children: [
+        TabHeader(
+          leading: const AccountButton(), title: name.isEmpty ? l.tabHome : l.hello(name.split(' ').first), sub: context.dates.date(now),
+          action: CircleAction(key: const Key('search'), icon: GateIcon.search, tooltip: l.search, onPressed: () => context.push('/search')),
+        ),
+        Expanded(
+          child: RefreshList(
+            onRefresh: _refresh, padding: const EdgeInsets.only(bottom: Space.xl),
+            children: [
+              if (main != null) _MainEvent(main),
+              Padding(padding: EdgeInsets.only(top: main == null ? 0 : 14), child: WordTabs(labels: [l.onCampus, l.outsideAsu], selected: _outside ? 1 : 0, onChanged: (i) => setState(() => _outside = i == 1))),
+              if (_outside) ..._outsideList() else AsyncView(value: events, onRetry: () => ref.invalidate(upcomingEventsProvider), builder: (all) => _campus(all, main?.event, now)),
             ],
-          ],
-        );
-      },
+          ),
+        ),
+      ]),
     );
   }
 
-  Widget _outsideList() {
-    final l = context.l, provider = externalSearchProvider(_filter);
-    return Column(children: [
-      ExternalFilterBar(filter: _filter, onChanged: (f) => setState(() => _filter = f)),
-      Expanded(
-        child: AsyncView(
-          value: ref.watch(provider), onRetry: () => ref.invalidate(provider),
-          builder: (list) => RefreshList(
-            onRefresh: () => ref.refresh(provider.future),
-            children: list.isEmpty
-                ? [Padding(padding: const EdgeInsets.only(top: Space.huge), child: EmptyState(icon: Icons.travel_explore_rounded, title: _filter.count > 0 ? l.noResults : l.noOutside, body: _filter.count > 0 ? l.noResultsBody : l.noOutsideBody))]
-                : [for (final e in list) ExternalCard(e)],
-          ),
-        ),
+  Widget _campus(List<Event> all, Event? shown, DateTime now) {
+    final l = context.l, muted = context.text.bodyMedium!.copyWith(color: context.colors.muted), today = Dates.dayStart(now), day = _day ?? today;
+    final interests = ref.watch(profileProvider).value?.interests ?? const [];
+    final open = all.where((e) => e.status == EventStatus.published && !e.hasEnded(now)).toList()..sort((a, b) => a.startsAt.compareTo(b.startsAt));
+    if (open.isEmpty) return EmptyState(icon: Icons.event_available_outlined, title: l.noEvents, body: l.noEventsBody);
+    // An event that began earlier and is still on belongs to today.
+    bool on(Event e, DateTime d) => Dates.sameDay(e.startsAt, d) || (d == today && e.startsAt.isBefore(today));
+    final rest = open.where((e) => e.id != shown?.id).toList(), here = rest.where((e) => on(e, day)).toList();
+    final after = rest.where((e) => !on(e, day) && e.startsAt.isAfter(day)).toList();
+    final later = _forYou ? after.where((e) => interests.contains(e.type.name)).toList() : after;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      _Days(today: today, selected: day, count: (d) => open.where((e) => on(e, d)).length, onPick: (d) => setState(() => _day = d)),
+      Padding(
+        padding: Space.page,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          if (here.isEmpty) Padding(padding: const EdgeInsets.symmetric(vertical: Space.sm), child: Text(l.nothingOnDay, style: muted)),
+          for (final e in here) EventCard(e),
+          if (after.isNotEmpty) SectionTitle(l.laterEvents, trailing: interests.isEmpty ? null : FilterChip(label: Text(l.forYou), selected: _forYou, onSelected: (v) => setState(() => _forYou = v))),
+          for (final e in later) EventCard(e, showDate: true),
+          if (after.isNotEmpty && later.isEmpty) ...[
+            Text(l.noInterestMatch, style: muted),
+            Align(alignment: AlignmentDirectional.centerStart, child: TextButton(onPressed: () => setState(() => _forYou = false), child: Text(l.showAllEvents))),
+          ],
+        ]),
       ),
     ]);
   }
-}
 
-class _Header extends ConsumerWidget {
-  const _Header({required this.outside, required this.onSwitch});
-  final bool outside;
-  final ValueChanged<bool> onSwitch;
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = context.l, c = context.colors, unread = ref.watch(unreadInboxProvider);
-    return OnHeader(child: Material(
-      color: c.header,
-      child: SafeArea(
-        bottom: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(Space.lg, Space.md, Space.lg, Space.lg),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Row(children: [
-              Expanded(child: Semantics(header: true, child: Text(context.dates.date(ref.watch(clockProvider)), style: context.text.headlineSmall!.copyWith(color: c.onHeader)))),
-              IconButton(color: c.onHeader, tooltip: l.scanCode, onPressed: () => context.push('/scan'), icon: const Icon(Icons.qr_code_scanner_rounded)),
-              IconButton(
-                color: c.onHeader, tooltip: unread > 0 ? '${l.inbox}${context.comma}${l.unreadCount(unread)}' : l.inbox, onPressed: () => context.push('/inbox'),
-                icon: Badge(isLabelVisible: unread > 0, backgroundColor: c.accent, textColor: c.onAccent, label: ExcludeSemantics(child: Text('$unread')), child: const Icon(Icons.notifications_outlined)),
-              ),
-            ]),
-            const SizedBox(height: Space.md),
-            Semantics(
-              button: true,
-              child: InkWell(
-                key: const Key('search'), onTap: () => context.push('/search'), borderRadius: Corner.medium,
-                child: Ink(
-                  padding: const EdgeInsets.symmetric(horizontal: Space.md, vertical: Space.md), decoration: BoxDecoration(color: c.surface, borderRadius: Corner.medium, border: Border.all(color: c.muted)),
-                  child: Row(children: [Icon(Icons.search_rounded, color: c.muted), const SizedBox(width: Space.sm), Expanded(child: Text(l.searchHint, style: context.text.bodyLarge!.copyWith(color: c.muted)))]),
-                ),
-              ),
-            ),
-            const SizedBox(height: Space.md),
-            Row(children: [for (final o in const [false, true]) Expanded(child: _Tab(label: o ? l.outsideAsu : l.onCampus, selected: outside == o, onTap: () => onSwitch(o)))]),
-          ]),
-        ),
+  List<Widget> _outsideList() {
+    final l = context.l, provider = externalSearchProvider(_filter);
+    return [
+      ExternalFilterBar(filter: _filter, onChanged: (f) => setState(() => _filter = f)),
+      AsyncView(
+        value: ref.watch(provider), onRetry: () => ref.invalidate(provider),
+        builder: (list) => list.isEmpty
+            ? EmptyState(icon: Icons.travel_explore_rounded, title: _filter.count > 0 ? l.noResults : l.noOutside, body: _filter.count > 0 ? l.noResultsBody : l.noOutsideBody)
+            : Padding(padding: Space.page, child: Column(children: [for (final e in list) ExternalCard(e)])),
       ),
-    ));
+    ];
   }
 }
 
-class _Tab extends StatelessWidget {
-  const _Tab({required this.label, required this.selected, required this.onTap});
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
+/// The one event Home puts first, and why.
+class HomeCard {
+  const HomeCard(this.event, {required this.now, required this.live, required this.canCheckIn, required this.isMine});
+  final Event event;
+  final DateTime now;
+  final bool live, canCheckIn, isMine;
+}
+
+/// First my event with check-in open, then my nearest event, then anything on now.
+HomeCard? homeCard(List<Event> all, List<MyEvent> mine, DateTime now) {
+  final own = [for (final m in mine) if (m.status == RegistrationStatus.registered && !m.attended && m.event.status == EventStatus.published && !m.event.hasEnded(now)) m.event]..sort((a, b) => a.startsAt.compareTo(b.startsAt));
+  final attended = {for (final m in mine) if (m.attended) m.event.id};
+  HomeCard card(Event e, {required bool isMine}) => HomeCard(e, now: now, live: e.isLive(now), canCheckIn: !attended.contains(e.id) && e.checkInIsOpen(now) && (isMine || e.allowsWalkIns), isMine: isMine);
+  final e = own.where((e) => e.checkInIsOpen(now)).firstOrNull ?? own.firstOrNull;
+  if (e != null) return card(e, isMine: true);
+  final live = all.where((e) => e.isLive(now)).firstOrNull;
+  return live == null ? null : card(live, isMine: false);
+}
+
+class _MainEvent extends StatelessWidget {
+  const _MainEvent(this.card);
+  final HomeCard card;
   @override
   Widget build(BuildContext context) {
-    final c = context.colors;
-    return Semantics(
-      selected: selected, button: true, inMutuallyExclusiveGroup: true,
-      child: InkWell(
-        onTap: onTap,
-        child: Container(
-          constraints: const BoxConstraints(minHeight: Sizes.touch), alignment: Alignment.center, padding: const EdgeInsets.all(Space.sm),
-          decoration: BoxDecoration(border: Border(bottom: BorderSide(color: selected ? c.accent : c.header, width: 3))),
-          child: Text(label, textAlign: TextAlign.center, style: context.text.labelLarge!.copyWith(color: selected ? c.onHeader : c.onHeaderMuted)),
+    final l = context.l, d = context.dates, e = card.event, place = e.placeName(context.lang);
+    final when = card.live ? l.untilTime(d.time(e.endsAt)) : '${d.near(e.startsAt, card.now)}${context.comma}${d.time(e.startsAt)}';
+    void open() => context.push('/event/${e.id}');
+    void directions() => context.push('/event/${e.id}/directions');
+    return MainCard(
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        MergeSemantics(
+          child: Semantics(
+            button: true,
+            child: InkWell(
+              onTap: open,
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                SizedBox(
+                  height: 218,
+                  child: Stack(fit: StackFit.expand, children: [
+                    EventScene(e.type, cover: e.coverUrl, base: context.colors.card),
+                    PositionedDirectional(top: Space.lg, start: Space.lg, end: Space.lg, child: Align(alignment: AlignmentDirectional.topStart, child: StatusTag(card.live ? l.happeningNow : l.nextUp, tone: card.live ? Tone.accent : Tone.plain))),
+                  ]),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(Space.edge, 6, Space.edge, 14),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(e.title(context.lang), style: context.text.headlineMedium!.copyWith(color: AppColors.onNight)),
+                    const SizedBox(height: 2),
+                    Text([if (place.isNotEmpty) place, when].join(context.comma), style: context.text.bodyMedium!.copyWith(color: AppColors.onNightMuted)),
+                  ]),
+                ),
+              ]),
+            ),
+          ),
         ),
-      ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(Space.edge, 0, Space.edge, 18),
+          child: Flex(
+            direction: context.largeText ? Axis.vertical : Axis.horizontal, mainAxisSize: MainAxisSize.min, crossAxisAlignment: context.largeText ? CrossAxisAlignment.stretch : CrossAxisAlignment.center,
+            children: [
+              _grow(context, card.canCheckIn
+                  ? CardButton(key: const Key('home-check-in'), label: l.checkIn, icon: GateIcon.scan, onPressed: () => context.push('/scan'))
+                  : CardButton(label: l.details, onPressed: open)),
+              if (e.point != null) ...[const SizedBox(width: 10, height: 10), CardButton(label: l.directions, icon: GateIcon.walk, strong: false, onPressed: directions)],
+            ],
+          ),
+        ),
+      ]),
+    );
+  }
+
+  Widget _grow(BuildContext context, Widget w) => context.largeText ? w : Expanded(child: w);
+}
+
+/// Two weeks, six days at a time. The chosen day stands in an arch.
+class _Days extends StatelessWidget {
+  const _Days({required this.today, required this.selected, required this.count, required this.onPick});
+  final DateTime today, selected;
+  final int Function(DateTime) count;
+  final ValueChanged<DateTime> onPick;
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l, d = context.dates, c = context.colors, scale = MediaQuery.textScalerOf(context).scale(16) / 16;
+    final room = (MediaQuery.sizeOf(context).width - Space.lg * 2 - 6 * 5) / 6, width = scale > 1.15 ? room * scale * .85 : room;
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal, padding: const EdgeInsets.fromLTRB(Space.lg, Space.xs, Space.lg, 10),
+      child: Row(children: [
+        for (var i = 0; i < 14; i++)
+          Builder(builder: (context) {
+            final day = today.add(Duration(days: i)), on = day == selected, n = count(day), radius = BorderRadius.vertical(top: Radius.circular(width / 2 < 26 ? width / 2 : 26), bottom: const Radius.circular(Corner.sm));
+            final fg = on ? c.onPrimary : c.text;
+            return Padding(
+              padding: EdgeInsetsDirectional.only(end: i == 13 ? 0 : 6),
+              child: Semantics(
+                button: true, selected: on, inMutuallyExclusiveGroup: true, label: [if (i == 0) l.today, d.date(day), l.dayEvents(n)].join(context.comma), excludeSemantics: true, onTap: () => onPick(day),
+                child: Material(
+                  color: on ? c.primary : Colors.transparent, borderRadius: radius,
+                  child: InkWell(
+                    onTap: () => onPick(day), borderRadius: radius,
+                    child: Container(
+                      width: width, constraints: const BoxConstraints(minHeight: Sizes.touch), padding: const EdgeInsets.fromLTRB(0, 7, 0, 5),
+                      child: Column(children: [
+                        Text(i == 0 ? l.today : d.shortDay(day), maxLines: 1, style: context.text.bodySmall!.copyWith(fontSize: 13, height: 1.4, color: on ? fg : c.muted)),
+                        Text('${Dates.amman(day).day}', style: context.text.titleLarge!.copyWith(fontSize: 20, color: n == 0 && !on ? c.muted : fg)),
+                      ]),
+                    ),
+                  ),
+                ),
+              ),
+            );
+          }),
+      ]),
     );
   }
 }

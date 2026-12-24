@@ -11,6 +11,7 @@ import '../core/theme/theme.dart';
 import '../features/auth/domain/auth.dart';
 import '../features/auth/presentation/providers.dart';
 import '../features/notifications/presentation/providers.dart';
+import '../features/workspace/workspace.dart';
 import '../l10n/l10n.dart';
 
 /// Starts the app again, with empty state, whenever the signed-in person changes.
@@ -55,10 +56,11 @@ class CampusEventsApp extends ConsumerWidget {
     final router = ref.watch(routerProvider);
     // Notifications start with the session, and a tapped one opens its screen.
     ref.listen(userIdProvider, (before, now) {
-      if (now.value != null && now.value != before?.value) ref.read(pushProvider).start(onOpen: (route) => router.push(route)).ignore();
+      if (now.value != null && now.value != before?.value) ref.read(pushProvider).start(onOpen: (route) => ref.read(linkOpenerProvider)(router, route)).ignore();
     });
     return MaterialApp.router(
       title: Brand.appName, debugShowCheckedModeBanner: false, routerConfig: router,
+      themeMode: switch (ref.watch(themeProvider)) { Brightness.light => ThemeMode.light, Brightness.dark => ThemeMode.dark, null => ThemeMode.system },
       theme: buildTheme(Brightness.light), darkTheme: buildTheme(Brightness.dark),
       locale: Locale(ref.watch(localeProvider)), supportedLocales: L10n.supportedLocales, localizationsDelegates: const [L10n.delegate, ...GlobalMaterialLocalizations.delegates],
     );

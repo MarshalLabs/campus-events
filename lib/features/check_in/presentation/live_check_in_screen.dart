@@ -6,6 +6,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/fields.dart';
+import '../../../core/widgets/layout.dart';
 import '../../../core/widgets/ui.dart';
 import '../../auth/domain/auth.dart' show normalizeDigits;
 import '../../events/domain/event.dart';
@@ -65,37 +66,88 @@ class _LiveCheckInScreenState extends ConsumerState<LiveCheckInScreen> {
     final count = ref.watch(checkInCountProvider(widget.eventId)).value;
     final expired = _token != null && !_token!.expiresAt.isAfter(DateTime.now());
     return Scaffold(
-      appBar: AppBar(title: Text(l.liveCheckIn)),
-      body: ListView(padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.xxl), children: [
-        if (event != null) ...[
-          Text(event.title(context.lang), style: context.text.titleLarge, textAlign: TextAlign.center),
-          Text(l.checkInHours(context.dates.range(event.checkInOpensAt, event.checkInClosesAt)), style: context.text.bodySmall!.copyWith(color: context.colors.muted), textAlign: TextAlign.center),
-        ],
-        const SizedBox(height: Space.lg),
-        if (_error != null && (_token == null || expired))
-          SizedBox(height: 280, child: ErrorState(error: _error!, onRetry: _refresh))
-        else if (_token == null)
-          SizedBox(height: 280, child: Center(child: CircularProgressIndicator(semanticsLabel: l.loading)))
-        else
-          Center(
-            child: Semantics(
-              label: l.qrLabel, image: true,
-              child: ExcludeSemantics(
-                // Always dark on white: scanners need it in dark mode too.
-                child: Container(padding: const EdgeInsets.all(Space.lg), decoration: BoxDecoration(color: AppColors.light.surface, borderRadius: Corner.medium), child: QrImageView(key: const Key('qr'), data: _token!.value, size: 260, padding: EdgeInsets.zero)),
+      body: Column(children: [
+        PageHeader(title: event?.title(context.lang) ?? l.liveCheckIn, sub: event == null ? null : l.checkInHours(context.dates.range(event.checkInOpensAt, event.checkInClosesAt))),
+        Expanded(
+          child: LayoutBuilder(builder: (context, box) {
+            // As large as the phone allows, so it scans from further away.
+            final size = [box.maxWidth - Space.edge * 2, box.maxHeight - 150, 560.0].reduce((a, b) => a < b ? a : b).clamp(220.0, 560.0);
+            return SingleChildScrollView(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: box.maxHeight, minWidth: box.maxWidth),
+                child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  SizedBox.square(
+                    dimension: size,
+                    child: _error != null && (_token == null || expired)
+                        ? ErrorState(error: _error!, onRetry: _refresh)
+                        : _token == null
+                            ? Center(child: CircularProgressIndicator(semanticsLabel: l.loading))
+                            : Semantics(
+                                label: l.qrLabel, image: true,
+                                child: ExcludeSemantics(
+                                  // Always dark on white: scanners need it in dark mode too.
+                                  child: Container(padding: const EdgeInsets.all(Space.lg), decoration: BoxDecoration(color: AppColors.light.surface, borderRadius: Corner.medium), child: QrImageView(key: const Key('qr'), data: _token!.value, padding: EdgeInsets.zero)),
+                                ),
+                              ),
+                  ),
+                  const SizedBox(height: Space.md),
+                  _Count(count: count, capacity: event?.capacity),
+                ]),
               ),
-            ),
-          ),
-        const SizedBox(height: Space.md),
-        Text(l.qrChanges, style: context.text.bodyMedium!.copyWith(color: context.colors.muted), textAlign: TextAlign.center),
-        const SizedBox(height: Space.lg),
-        Semantics(liveRegion: true, child: Text(count == null ? '…' : l.checkedInCount(count), style: context.text.headlineMedium, textAlign: TextAlign.center)),
-        if (event?.capacity != null) Text(l.ofCapacity(event!.capacity!), textAlign: TextAlign.center, style: context.text.bodyMedium!.copyWith(color: context.colors.muted)),
+            );
+          }),
+        ),
       ]),
       bottomNavigationBar: BottomAction(
-        note: l.manualNote,
         child: OutlinedButton.icon(onPressed: event == null ? null : () => showModalBottomSheet<void>(context: context, isScrollControlled: true, useSafeArea: true, builder: (_) => _ManualSheet(event)), icon: const Icon(Icons.person_add_alt_rounded), label: Text(l.manualCheckIn)),
       ),
+    );
+  }
+}
+
+/// The number changes at once on screen. A screen reader hears it at most every
+/// 30 seconds, or a full hall would never let it finish.
+class _Count extends StatefulWidget {
+  const _Count({required this.count, this.capacity});
+  final int? count, capacity;
+  @override
+  State<_Count> createState() => _CountState();
+}
+
+class _CountState extends State<_Count> {
+  Timer? _timer;
+  int? _spoken;
+
+  @override
+  void didUpdateWidget(_Count old) {
+    super.didUpdateWidget(old);
+    if (widget.count == _spoken) return;
+    if (_spoken == null) {
+      _spoken = widget.count;
+    } else {
+      _timer ??= Timer(const Duration(seconds: 30), () {
+        _timer = null;
+        if (mounted) setState(() => _spoken = widget.count);
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l, n = widget.count, cap = widget.capacity;
+    String said(int n) => cap == null ? l.checkedInCount(n) : '${l.checkedInCount(n)} ${l.ofCapacity(cap)}';
+    return Semantics(
+      liveRegion: true, label: _spoken == null && n == null ? l.loading : said(_spoken ?? n!), excludeSemantics: true,
+      child: Column(children: [
+        Text(n == null ? '…' : '$n', key: const Key('count'), style: context.text.displayLarge),
+        Text(cap == null ? l.cameWord : '${l.cameWord} ${l.outOf(cap)}', style: context.text.bodyLarge!.copyWith(color: context.colors.muted)),
+      ]),
     );
   }
 }
@@ -120,11 +172,12 @@ class _ManualSheetState extends ConsumerState<_ManualSheet> {
   Widget build(BuildContext context) {
     final l = context.l;
     return SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.lg + MediaQuery.viewInsetsOf(context).bottom),
+      padding: EdgeInsets.fromLTRB(Space.edge, 0, Space.edge, Space.edge + MediaQuery.viewInsetsOf(context).bottom),
       child: Form(
         key: _key,
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Text(l.manualCheckIn, style: context.text.titleLarge),
+          Semantics(header: true, child: Text(l.manualCheckIn, style: context.text.titleLarge)),
+          Text(l.manualNote, style: context.text.bodyMedium!.copyWith(color: context.colors.muted)),
           FormText(controller: _number, label: l.studentNumber, type: TextInputType.number, ltrText: true, max: 20),
           FormText(controller: _reason, label: l.reason, help: l.manualReasonHelp, max: 300),
           const SizedBox(height: Space.lg),

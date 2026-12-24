@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/tokens.dart';
+import '../../../core/widgets/layout.dart';
 import '../../../core/widgets/ui.dart';
 import '../../events/domain/event.dart';
 import '../../events/presentation/providers.dart';
@@ -20,8 +21,8 @@ class AbsenceScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l, d = context.dates;
-    return Scaffold(
-      appBar: AppBar(title: Text(l.absenceDetails)),
+    return PlainPage(
+      title: l.absenceDetails,
       body: AsyncView<Event>(
         value: ref.watch(eventProvider(eventId)), onRetry: () => ref.invalidate(eventProvider(eventId)),
         builder: (e) => !e.excusesAbsence
@@ -108,7 +109,7 @@ class _LectureSheetState extends ConsumerState<_LectureSheet> {
         padding: const EdgeInsets.only(top: Space.lg),
         child: TextFormField(controller: c, maxLength: max, decoration: InputDecoration(labelText: label, counterText: ''), validator: (v) => (v ?? '').trim().isEmpty ? l.requiredField : null));
     return SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.lg + MediaQuery.viewInsetsOf(context).bottom),
+      padding: EdgeInsets.fromLTRB(Space.edge, 0, Space.edge, Space.edge + MediaQuery.viewInsetsOf(context).bottom),
       child: Form(
         key: _key,
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [

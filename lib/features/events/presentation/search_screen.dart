@@ -61,7 +61,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
             return EmptyState(icon: Icons.search_off_rounded, title: l.noResults, body: l.noResultsBody,
                 action: _f.count == 0 ? null : OutlinedButton(onPressed: () => setState(() => _f = EventFilter(query: _f.query)), child: Text(l.clearFilters)));
           }
-          return ListView(padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.huge), children: [
+          return ListView(padding: const EdgeInsets.fromLTRB(Space.edge, 0, Space.edge, Space.huge), children: [
             if (events.isNotEmpty) SectionTitle(l.onCampus),
             for (final e in events) EventCard(e, showDate: true),
             if (ext.isNotEmpty) SectionTitle(l.outsideAsu),
@@ -102,7 +102,7 @@ class _FilterSheetState extends ConsumerState<_FilterSheet> {
         isExpanded: true, initialValue: v, decoration: InputDecoration(labelText: label), onChanged: f,
         items: [DropdownMenuItem(child: Text(l.all)), for (final i in items) DropdownMenuItem(value: i.$1, child: Text(i.$2, overflow: TextOverflow.ellipsis))]);
     return SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.lg + MediaQuery.viewInsetsOf(context).bottom),
+      padding: EdgeInsets.fromLTRB(Space.edge, 0, Space.edge, Space.edge + MediaQuery.viewInsetsOf(context).bottom),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Text(l.filters, style: context.text.titleLarge),
         const SizedBox(height: Space.md),

@@ -40,7 +40,6 @@
       }
     }
   },
-  "adminTools": "أدوات الإدارة",
   "alert": "تنبيه",
   "alertHelp": "لتغيير مهم مثل القاعة أو الإلغاء. يصل إلى الجميع حتى من أوقف رسائل القناة.",
   "all": "الكل",
@@ -114,7 +113,7 @@
   "channelMessagesHelp": "الرسائل العادية من منظّمي فعالياتك.",
   "checkDistance": "التحقق من القرب من المكان",
   "checkDistanceHelp": "يُطلب موقع الهاتف مرة واحدة عند تسجيل الحضور، ولا يُحفظ.",
-  "checkedIn": "تم تسجيل الحضور",
+  "checkedIn": "سُجّل حضورك",
   "checkedInCount": "{n, plural, zero{لا يوجد حضور بعد} one{حضر طالب واحد} two{حضر طالبان} few{حضر {n} طلاب} many{حضر {n} طالباً} other{حضر {n} طالب}}",
   "@checkedInCount": {
     "placeholders": {
@@ -124,7 +123,7 @@
     }
   },
   "checkForm": "بعض الحقول تحتاج إلى مراجعة",
-  "checkIn": "تسجيل الحضور",
+  "checkIn": "سجّل حضورك",
   "checkInFailed": "لم يُسجَّل الحضور",
   "checkInHours": "تسجيل الحضور: {range}",
   "@checkInHours": {
@@ -142,7 +141,6 @@
   "club": "النادي",
   "clubEvents": "فعاليات الأندية",
   "clubs": "الأندية",
-  "clubTools": "أدوات النادي",
   "codeGoesTo": "سيصل الرمز إلى {email}",
   "@codeGoesTo": {
     "placeholders": {
@@ -316,7 +314,7 @@
   "formTime": "الوقت",
   "forYou": "حسب اهتماماتي",
   "free": "مجانية",
-  "full": "اكتمل العدد",
+  "full": "ممتلئة",
   "fullName": "الاسم الكامل",
   "fullNameHelp": "كما تكتبه على النماذج الورقية.",
   "getDirections": "الاتجاهات إلى المكان",
@@ -331,7 +329,7 @@
   "googleFormNote": "يدير النادي التسجيل والمقاعد من خلال نموذج Google.",
   "googleFormTitle": "التسجيل من خلال نموذج Google",
   "halls": "القاعات",
-  "happeningNow": "يحدث الآن",
+  "happeningNow": "تحدث الآن",
   "hasBooth": "للفعالية ركن مؤقت",
   "hasBoothHelp": "حدّد مكانه على الخريطة.",
   "howToFind": "كيفية الوصول إلى المكان",
@@ -345,7 +343,7 @@
   },
   "imageTypes": "اختر صورة PNG أو JPG أو WebP.",
   "inactive": "غير فعّال",
-  "inbox": "الإشعارات",
+  "inbox": "الوارد",
   "inPerson": "حضورياً",
   "interests": "الاهتمامات",
   "interestsHelp": "اختياري. تساعد في عرض الفعاليات المناسبة.",
@@ -353,7 +351,6 @@
   "joinWaitlist": "الانضمام إلى قائمة الانتظار",
   "keepListing": "إبقاء الفعالية",
   "language": "اللغة",
-  "later": "لاحقاً",
   "leaveWaitlist": "مغادرة قائمة الانتظار",
   "leaveWaitlistTitle": "مغادرة قائمة الانتظار؟",
   "licenses": "تراخيص البرمجيات",
@@ -361,7 +358,6 @@
   "linkFailed": "تعذّر فتح الرابط",
   "listingRemoved": "أُزيلت الفعالية",
   "liveCheckIn": "تسجيل الحضور المباشر",
-  "liveNow": "الآن",
   "loading": "جارٍ التحميل",
   "locationDenied": "لا يمكن عرض موقعك. اسمح بالموقع من إعدادات الهاتف.",
   "locationNeededBody": "تتحقق هذه الفعالية من قربك من المكان. يُستخدم موقعك مرة واحدة الآن، ولا يُحفظ.",
@@ -369,7 +365,7 @@
   "loginLabel": "البريد أو الرقم الجامعي",
   "logoTooBig": "حجم الشعار أكبر من 2 ميغابايت. اختر صورة أصغر.",
   "manageEvent": "إدارة الفعالية",
-  "manualCheckIn": "تسجيل الحضور يدوياً",
+  "manualCheckIn": "سجّل يدوياً",
   "manualCheckInTag": "حضور مسجّل يدوياً",
   "manualNote": "للطالب الذي لا تعمل كاميرته أو اتصاله.",
   "manualReasonHelp": "يُحفظ السبب مع اسم من سجّل الحضور.",
@@ -438,9 +434,6 @@
   "noSteps": "لم تُكتب خطوات الوصول إلى هذه القاعة بعد.",
   "notAssigned": "غير معيّن",
   "notAvailable": "غير متوفر",
-  "nothingNow": "لا توجد فعالية الآن",
-  "nothingThisWeek": "لا توجد فعاليات أخرى هذا الأسبوع",
-  "nothingToday": "لا توجد فعاليات أخرى اليوم",
   "nothingWaiting": "لا توجد طلبات",
   "nothingWaitingBody": "تظهر هنا فعاليات الأندية واقتراحاتها.",
   "notificationSettings": "إعدادات الإشعارات",
@@ -526,7 +519,6 @@
   "pinned": "مثبّت",
   "pinNeeded": "حدّد موقع الركن على الخريطة",
   "place": "المكان",
-  "placeholderLogo": "شعار مؤقت",
   "placeUnverified": "لم يُتحقَّق من هذا الموقع في الجامعة بعد، وقد لا يكون دقيقاً.",
   "points": "النقاط",
   "pointsByAdmin": "يحدد مسؤول الكلية نقاط الفعالية وعذر الغياب عند الموافقة.",
@@ -734,9 +726,7 @@
   "tabHome": "الرئيسية",
   "tabMap": "الخريطة",
   "tabMyEvents": "فعالياتي",
-  "tabProfile": "الحساب",
   "teamSize": "حجم الفريق",
-  "thisWeek": "هذا الأسبوع",
   "titleAr": "العنوان بالعربية",
   "titleEn": "العنوان بالإنجليزية",
   "today": "اليوم",
@@ -791,5 +781,273 @@
   "cancelFormBody": "ستُزال الفعالية من قائمتك، ولن تظهر لك قناتها. لإلغاء النموذج نفسه، تواصل مع النادي.",
   "leftWaitlist": "غادرت قائمة الانتظار",
   "noInterestMatch": "لا توجد فعاليات قادمة حسب اهتماماتك",
-  "showAllEvents": "عرض كل الفعاليات"
+  "showAllEvents": "عرض كل الفعاليات",
+  "workspaceStudent": "طالب",
+  "workspaceAdmin": "الإدارة",
+  "account": "الحساب",
+  "switchTo": "التبديل إلى",
+  "appearance": "المظهر",
+  "themeSystem": "مثل الهاتف",
+  "themeLight": "فاتح",
+  "themeDark": "داكن",
+  "yourData": "بياناتك",
+  "yourDataBody": "حذف الحساب يزيل اسمك وتسجيلاتك وسجل فعالياتك من التطبيق.",
+  "tabInbox": "الوارد",
+  "tabToday": "اليوم",
+  "tabEvents": "الفعاليات",
+  "tabClub": "النادي",
+  "tabReview": "المراجعة",
+  "tabClubs": "الأندية",
+  "tabPeople": "الأشخاص",
+  "hello": "أهلاً {name}",
+  "@hello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "search": "البحث",
+  "nextUp": "التالية لك",
+  "startsSoon": "قريباً",
+  "directions": "الطريق",
+  "details": "التفاصيل",
+  "checkedInStatus": "سجّلت حضورك",
+  "dayEvents": "{n, plural, zero{لا فعاليات} one{فعالية واحدة} two{فعاليتان} few{{n} فعاليات} many{{n} فعالية} other{{n} فعالية}}",
+  "@dayEvents": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "nothingOnDay": "لا توجد فعاليات أخرى في هذا اليوم",
+  "laterEvents": "بعد ذلك",
+  "howToGetThere": "كيف تصل؟",
+  "stepsWithPictures": "خطوات بالصور من أقرب بوابة",
+  "mapAndGoogle": "الموقع على الخريطة وخرائط Google",
+  "includesExcuse": "تشمل عذر غياب عن محاضراتك",
+  "attendedTab": "حضرتها",
+  "notAttended": "لم تحضرها",
+  "eventsAttended": "الفعاليات التي حضرتها",
+  "pointsWord": "{n, plural, zero{نقطة} one{نقطة} two{نقطة} few{نقاط} many{نقطة} other{نقطة}}",
+  "@pointsWord": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordedFrom": "مسجّلة في التطبيق من {n, plural, zero{0 فعالية} one{فعالية واحدة} two{فعاليتين} few{{n} فعاليات} many{{n} فعالية} other{{n} فعالية}}",
+  "@recordedFrom": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "formsLeft": "{n, plural, zero{لا نماذج متبقية} one{بقي نموذج واحد} two{بقي نموذجان} few{بقيت {n} نماذج} many{بقي {n} نموذجاً} other{بقي {n} نموذج}}",
+  "@formsLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "formsReady": "البيانات جاهزة للنسخ",
+  "begin": "ابدأ",
+  "handedIn": "سُلّمت",
+  "notHandedIn": "لم تُسلّم",
+  "paperForm": "بيانات النموذج الورقي",
+  "checkedInNote": "حُفظت في فعالياتك. بعد الفعالية، انسخ بياناتها إلى نموذج النقاط الورقي.",
+  "showMyEvents": "عرض فعالياتي",
+  "timeLine": "الساعة {time}",
+  "@timeLine": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "wayTo": "الطريق إلى {place}",
+  "@wayTo": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "walkMinutes": "{place}، نحو {n, plural, zero{0 دقيقة} one{دقيقة} two{دقيقتين} few{{n} دقائق} many{{n} دقيقة} other{{n} دقيقة}} مشياً",
+  "@walkMinutes": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "whereFrom": "من أين تبدأ؟",
+  "fromFaculty": "كليتي",
+  "fromParking": "موقف السيارات",
+  "stepFree": "طريق بلا درج",
+  "startWalking": "ابدأ المشي",
+  "googleMaps": "خرائط Google",
+  "stepOf": "{i} من {n}",
+  "@stepOf": {
+    "placeholders": {
+      "i": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "nextStep": "التالي",
+  "previousStep": "السابق",
+  "closeSteps": "إغلاق الخطوات",
+  "cantFind": "لم أجد المكان",
+  "stepsUnverified": "لم يُجرّب هذا الطريق في الجامعة بعد، وقد لا يكون دقيقاً.",
+  "noStepsUseMap": "لم تُكتب خطوات الوصول إلى هذا المكان بعد. استخدم الخريطة أو خرائط Google.",
+  "askInChannel": "اسأل المنظّمين في قناة الفعالية",
+  "mapList": "عرض كقائمة",
+  "mapView": "عرض الخريطة",
+  "places": "الأماكن",
+  "startCheckIn": "ابدأ تسجيل الحضور",
+  "attendanceList": "الحضور",
+  "needsAttention": "يحتاج إلى انتباهك",
+  "cameWord": "حضروا",
+  "outOf": "من {n}",
+  "@outOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "nothingNeedsYou": "لا شيء يحتاج إلى انتباهك الآن",
+  "noEventNow": "لا فعالية قادمة للنادي",
+  "missingPlace": "ينقصها المكان",
+  "notSentYet": "لم تُرسل للموافقة بعد",
+  "waitingReply": "تنتظر رد المسؤول",
+  "registeredWord": "مسجّلون",
+  "seatsWord": "المقاعد",
+  "attendedWord": "حضروا",
+  "unlimited": "بلا حد",
+  "otherToday": "فعاليات أخرى قريبة",
+  "stepWhat": "ما الفعالية؟",
+  "stepWhen": "الموعد والمكان",
+  "stepRegistration": "التسجيل",
+  "stepPreview": "المعاينة",
+  "previewNote": "هكذا يراها الطلبة. راجعها ثم أرسلها.",
+  "continueStep": "متابعة",
+  "draftRestored": "أعدنا آخر ما كتبته.",
+  "startOver": "البدء من جديد",
+  "savedOnPhone": "يُحفظ ما تكتبه على هذا الهاتف تلقائياً.",
+  "coverPhoto": "صورة الغلاف",
+  "coverHelp": "اختيارية. بلا صورة، نعرض رسمة حسب نوع الفعالية.",
+  "chooseCover": "اختيار صورة",
+  "removeCover": "إزالة الصورة",
+  "coverTooBig": "الصورة أكبر من 5 م.ب. اختر صورة أصغر.",
+  "waitingDecisions": "{n, plural, zero{لا طلبات تنتظر قرارك} one{طلب واحد ينتظر قرارك} two{طلبان ينتظران قرارك} few{{n} طلبات تنتظر قرارك} many{{n} طلباً ينتظر قرارك} other{{n} طلب ينتظر قرارك}}",
+  "@waitingDecisions": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "requestOf": "الطلب {i} من {n}",
+  "@requestOf": {
+    "placeholders": {
+      "i": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "createdAgo": "أُنشئت {n, plural, zero{اليوم} one{أمس} two{قبل يومين} few{قبل {n} أيام} many{قبل {n} يوماً} other{قبل {n} يوم}}",
+  "@createdAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dateLabel": "الموعد",
+  "placeClash": "المكان محجوز لفعالية أخرى: {title}، حتى {time}",
+  "@placeClash": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "attendancePoints": "نقاط الحضور",
+  "fewer": "نقاط أقل",
+  "more": "نقاط أكثر",
+  "typePoints": "كتابة عدد النقاط",
+  "setPointsFirst": "حدّد النقاط قبل الموافقة. الصفر مقبول.",
+  "reasonPlace": "المكان غير متاح في هذا الموعد.",
+  "reasonDate": "الموعد يتعارض مع الامتحانات.",
+  "reasonInfo": "المعلومات ناقصة. أضف وصفاً أوضح.",
+  "allFaculties": "كل الكليات",
+  "outsideSuggestion": "اقتراح من خارج الجامعة",
+  "reportedListing": "بلاغ عن فعالية",
+  "pickRequest": "اختر طلباً من القائمة",
+  "yourClubs": "أندية كليتك",
+  "removeAdminBody": "يفقد صلاحيات الإدارة لهذه الكلية فوراً.",
+  "stepReached": "الخطوة {i} من {n}: {name}",
+  "@stepReached": {
+    "placeholders": {
+      "i": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "suggestOutsideHelp": "مسابقة أو ورشة خارج الجامعة تفيد الطلبة",
+  "noAbout": "لا يوجد وصف للنادي بعد",
+  "commonReasons": "أسباب شائعة",
+  "requestList": "كل الطلبات",
+  "oneRequest": "عرض طلب واحد",
+  "noOutsideAdmin": "لا توجد فعاليات من خارج الجامعة",
+  "notSetYet": "غير محددة",
+  "endsAtTime": "تنتهي {time}",
+  "@endsAtTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "untilTime": "حتى {time}",
+  "@untilTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "fromGate": "البوابة الرئيسية",
+  "daysLeftShort": "{n, plural, =0{آخر يوم} one{باقي يوم} two{باقي يومان} few{باقي {n} أيام} many{باقي {n} يوماً} other{باقي {n} يوم}}",
+  "@daysLeftShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

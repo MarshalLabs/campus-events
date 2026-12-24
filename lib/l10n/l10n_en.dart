@@ -104,9 +104,6 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get adminTools => 'Admin tools';
-
-  @override
   String get alert => 'Alert';
 
   @override
@@ -306,9 +303,6 @@ class L10nEn extends L10n {
 
   @override
   String get clubs => 'Clubs';
-
-  @override
-  String get clubTools => 'Club tools';
 
   @override
   String codeGoesTo(String email) {
@@ -807,7 +801,7 @@ class L10nEn extends L10n {
   String get inactive => 'Inactive';
 
   @override
-  String get inbox => 'Notifications';
+  String get inbox => 'Inbox';
 
   @override
   String get inPerson => 'In person';
@@ -831,9 +825,6 @@ class L10nEn extends L10n {
   String get language => 'Language';
 
   @override
-  String get later => 'Later';
-
-  @override
   String get leaveWaitlist => 'Leave the waitlist';
 
   @override
@@ -853,9 +844,6 @@ class L10nEn extends L10n {
 
   @override
   String get liveCheckIn => 'Live check-in';
-
-  @override
-  String get liveNow => 'Now';
 
   @override
   String get loading => 'Loading';
@@ -1040,15 +1028,6 @@ class L10nEn extends L10n {
   String get notAvailable => 'Not available';
 
   @override
-  String get nothingNow => 'Nothing right now';
-
-  @override
-  String get nothingThisWeek => 'Nothing else this week';
-
-  @override
-  String get nothingToday => 'Nothing else today';
-
-  @override
   String get nothingWaiting => 'Nothing is waiting';
 
   @override
@@ -1205,9 +1184,6 @@ class L10nEn extends L10n {
 
   @override
   String get place => 'Place';
-
-  @override
-  String get placeholderLogo => 'Placeholder logo';
 
   @override
   String get placeUnverified =>
@@ -1644,13 +1620,7 @@ class L10nEn extends L10n {
   String get tabMyEvents => 'My Events';
 
   @override
-  String get tabProfile => 'Profile';
-
-  @override
   String get teamSize => 'Team size';
-
-  @override
-  String get thisWeek => 'This week';
 
   @override
   String get titleAr => 'Arabic title';
@@ -1808,4 +1778,477 @@ class L10nEn extends L10n {
 
   @override
   String get showAllEvents => 'Show all events';
+
+  @override
+  String get workspaceStudent => 'Student';
+
+  @override
+  String get workspaceAdmin => 'Admin';
+
+  @override
+  String get account => 'Account';
+
+  @override
+  String get switchTo => 'Switch to';
+
+  @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get themeSystem => 'Same as phone';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get yourData => 'Your data';
+
+  @override
+  String get yourDataBody =>
+      'Deleting the account removes your name, registrations and event records from the app.';
+
+  @override
+  String get tabInbox => 'Inbox';
+
+  @override
+  String get tabToday => 'Today';
+
+  @override
+  String get tabEvents => 'Events';
+
+  @override
+  String get tabClub => 'Club';
+
+  @override
+  String get tabReview => 'Review';
+
+  @override
+  String get tabClubs => 'Clubs';
+
+  @override
+  String get tabPeople => 'People';
+
+  @override
+  String hello(String name) {
+    return 'Hello, $name';
+  }
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String get nextUp => 'Next up';
+
+  @override
+  String get startsSoon => 'Coming up';
+
+  @override
+  String get directions => 'Directions';
+
+  @override
+  String get details => 'Details';
+
+  @override
+  String get checkedInStatus => 'Checked in';
+
+  @override
+  String dayEvents(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n events',
+      one: '1 event',
+      zero: 'no events',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nothingOnDay => 'No other events on this day';
+
+  @override
+  String get laterEvents => 'After that';
+
+  @override
+  String get howToGetThere => 'How do you get there?';
+
+  @override
+  String get stepsWithPictures => 'Steps with pictures from the nearest gate';
+
+  @override
+  String get mapAndGoogle => 'The place on the map and Google Maps';
+
+  @override
+  String get includesExcuse => 'Excuses you from your lectures';
+
+  @override
+  String get attendedTab => 'Attended';
+
+  @override
+  String get notAttended => 'Not attended';
+
+  @override
+  String get eventsAttended => 'Events you attended';
+
+  @override
+  String pointsWord(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'points',
+      one: 'point',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordedFrom(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n events',
+      one: '1 event',
+    );
+    return 'Recorded in app from $_temp0';
+  }
+
+  @override
+  String formsLeft(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n forms left',
+      one: '1 form left',
+      zero: 'No forms left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get formsReady => 'The details are ready to copy';
+
+  @override
+  String get begin => 'Start';
+
+  @override
+  String get handedIn => 'Handed in';
+
+  @override
+  String get notHandedIn => 'Not handed in';
+
+  @override
+  String get paperForm => 'Paper form details';
+
+  @override
+  String get checkedInNote =>
+      'Saved in My Events. After the event, copy its details onto the paper points form.';
+
+  @override
+  String get showMyEvents => 'Show My Events';
+
+  @override
+  String timeLine(String time) {
+    return 'At $time';
+  }
+
+  @override
+  String wayTo(String place) {
+    return 'The way to $place';
+  }
+
+  @override
+  String walkMinutes(String place, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n minutes',
+      one: '1 minute',
+    );
+    return '$place, about $_temp0 on foot';
+  }
+
+  @override
+  String get whereFrom => 'Where do you start?';
+
+  @override
+  String get fromFaculty => 'My faculty';
+
+  @override
+  String get fromParking => 'Parking';
+
+  @override
+  String get stepFree => 'Step-free route';
+
+  @override
+  String get startWalking => 'Start walking';
+
+  @override
+  String get googleMaps => 'Google Maps';
+
+  @override
+  String stepOf(int i, int n) {
+    return '$i of $n';
+  }
+
+  @override
+  String get nextStep => 'Next';
+
+  @override
+  String get previousStep => 'Previous';
+
+  @override
+  String get closeSteps => 'Close the steps';
+
+  @override
+  String get cantFind => 'I can\'t find the place';
+
+  @override
+  String get stepsUnverified =>
+      'Nobody has walked this route on campus yet, so it may not be exact.';
+
+  @override
+  String get noStepsUseMap =>
+      'Steps to this place are not written yet. Use the map or Google Maps.';
+
+  @override
+  String get askInChannel => 'Ask the organizers in the event channel';
+
+  @override
+  String get mapList => 'Show as a list';
+
+  @override
+  String get mapView => 'Show the map';
+
+  @override
+  String get places => 'Places';
+
+  @override
+  String get startCheckIn => 'Start check-in';
+
+  @override
+  String get attendanceList => 'Attendance';
+
+  @override
+  String get needsAttention => 'Needs your attention';
+
+  @override
+  String get cameWord => 'Checked in';
+
+  @override
+  String outOf(int n) {
+    return 'of $n';
+  }
+
+  @override
+  String get nothingNeedsYou => 'Nothing needs you right now';
+
+  @override
+  String get noEventNow => 'The club has no upcoming event';
+
+  @override
+  String get missingPlace => 'The place is missing';
+
+  @override
+  String get notSentYet => 'Not sent for approval yet';
+
+  @override
+  String get waitingReply => 'Waiting for the admin';
+
+  @override
+  String get registeredWord => 'Registered';
+
+  @override
+  String get seatsWord => 'Seats';
+
+  @override
+  String get attendedWord => 'Attended';
+
+  @override
+  String get unlimited => 'No limit';
+
+  @override
+  String get otherToday => 'Other events soon';
+
+  @override
+  String get stepWhat => 'What is it?';
+
+  @override
+  String get stepWhen => 'When and where';
+
+  @override
+  String get stepRegistration => 'Registration';
+
+  @override
+  String get stepPreview => 'Preview';
+
+  @override
+  String get previewNote =>
+      'This is what students see. Check it, then send it.';
+
+  @override
+  String get continueStep => 'Continue';
+
+  @override
+  String get draftRestored => 'We brought back what you wrote last time.';
+
+  @override
+  String get startOver => 'Start over';
+
+  @override
+  String get savedOnPhone =>
+      'What you write is saved on this phone automatically.';
+
+  @override
+  String get coverPhoto => 'Cover photo';
+
+  @override
+  String get coverHelp =>
+      'Optional. Without one, we show a drawing for this type of event.';
+
+  @override
+  String get chooseCover => 'Choose a photo';
+
+  @override
+  String get removeCover => 'Remove photo';
+
+  @override
+  String get coverTooBig =>
+      'The photo is larger than 5 MB. Choose a smaller one.';
+
+  @override
+  String waitingDecisions(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n requests are waiting for you',
+      one: '1 request is waiting for you',
+      zero: 'Nothing is waiting for you',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String requestOf(int i, int n) {
+    return 'Request $i of $n';
+  }
+
+  @override
+  String createdAgo(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days ago',
+      one: 'yesterday',
+      zero: 'today',
+    );
+    return 'created $_temp0';
+  }
+
+  @override
+  String get dateLabel => 'Date';
+
+  @override
+  String placeClash(String title, String time) {
+    return 'The place is taken by another event: $title, until $time';
+  }
+
+  @override
+  String get attendancePoints => 'Attendance points';
+
+  @override
+  String get fewer => 'Fewer points';
+
+  @override
+  String get more => 'More points';
+
+  @override
+  String get typePoints => 'Type the points';
+
+  @override
+  String get setPointsFirst =>
+      'Set the points before you approve. 0 is allowed.';
+
+  @override
+  String get reasonPlace => 'The place is not free at that time.';
+
+  @override
+  String get reasonDate => 'The date clashes with exams.';
+
+  @override
+  String get reasonInfo =>
+      'Some information is missing. Add a clearer description.';
+
+  @override
+  String get allFaculties => 'All faculties';
+
+  @override
+  String get outsideSuggestion => 'Outside ASU suggestion';
+
+  @override
+  String get reportedListing => 'Reported listing';
+
+  @override
+  String get pickRequest => 'Choose a request from the list';
+
+  @override
+  String get yourClubs => 'Your faculty\'s clubs';
+
+  @override
+  String get removeAdminBody =>
+      'They lose admin rights for this faculty at once.';
+
+  @override
+  String stepReached(int i, int n, String name) {
+    return 'Step $i of $n: $name';
+  }
+
+  @override
+  String get suggestOutsideHelp =>
+      'A contest or workshop outside ASU that helps students';
+
+  @override
+  String get noAbout => 'The club has no description yet';
+
+  @override
+  String get commonReasons => 'Common reasons';
+
+  @override
+  String get requestList => 'All requests';
+
+  @override
+  String get oneRequest => 'One request at a time';
+
+  @override
+  String get noOutsideAdmin => 'No outside events';
+
+  @override
+  String get notSetYet => 'Not set';
+
+  @override
+  String endsAtTime(String time) {
+    return 'Ends $time';
+  }
+
+  @override
+  String untilTime(String time) {
+    return 'until $time';
+  }
+
+  @override
+  String get fromGate => 'Main gate';
+
+  @override
+  String daysLeftShort(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days left',
+      one: '1 day left',
+      zero: 'Last day',
+    );
+    return '$_temp0';
+  }
 }

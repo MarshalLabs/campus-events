@@ -106,9 +106,6 @@ class L10nAr extends L10n {
   }
 
   @override
-  String get adminTools => 'أدوات الإدارة';
-
-  @override
   String get alert => 'تنبيه';
 
   @override
@@ -259,7 +256,7 @@ class L10nAr extends L10n {
       'يُطلب موقع الهاتف مرة واحدة عند تسجيل الحضور، ولا يُحفظ.';
 
   @override
-  String get checkedIn => 'تم تسجيل الحضور';
+  String get checkedIn => 'سُجّل حضورك';
 
   @override
   String checkedInCount(int n) {
@@ -280,7 +277,7 @@ class L10nAr extends L10n {
   String get checkForm => 'بعض الحقول تحتاج إلى مراجعة';
 
   @override
-  String get checkIn => 'تسجيل الحضور';
+  String get checkIn => 'سجّل حضورك';
 
   @override
   String get checkInFailed => 'لم يُسجَّل الحضور';
@@ -314,9 +311,6 @@ class L10nAr extends L10n {
 
   @override
   String get clubs => 'الأندية';
-
-  @override
-  String get clubTools => 'أدوات النادي';
 
   @override
   String codeGoesTo(String email) {
@@ -756,7 +750,7 @@ class L10nAr extends L10n {
   String get free => 'مجانية';
 
   @override
-  String get full => 'اكتمل العدد';
+  String get full => 'ممتلئة';
 
   @override
   String get fullName => 'الاسم الكامل';
@@ -783,7 +777,7 @@ class L10nAr extends L10n {
   String get halls => 'القاعات';
 
   @override
-  String get happeningNow => 'يحدث الآن';
+  String get happeningNow => 'تحدث الآن';
 
   @override
   String get hasBooth => 'للفعالية ركن مؤقت';
@@ -806,7 +800,7 @@ class L10nAr extends L10n {
   String get inactive => 'غير فعّال';
 
   @override
-  String get inbox => 'الإشعارات';
+  String get inbox => 'الوارد';
 
   @override
   String get inPerson => 'حضورياً';
@@ -830,9 +824,6 @@ class L10nAr extends L10n {
   String get language => 'اللغة';
 
   @override
-  String get later => 'لاحقاً';
-
-  @override
   String get leaveWaitlist => 'مغادرة قائمة الانتظار';
 
   @override
@@ -852,9 +843,6 @@ class L10nAr extends L10n {
 
   @override
   String get liveCheckIn => 'تسجيل الحضور المباشر';
-
-  @override
-  String get liveNow => 'الآن';
 
   @override
   String get loading => 'جارٍ التحميل';
@@ -880,7 +868,7 @@ class L10nAr extends L10n {
   String get manageEvent => 'إدارة الفعالية';
 
   @override
-  String get manualCheckIn => 'تسجيل الحضور يدوياً';
+  String get manualCheckIn => 'سجّل يدوياً';
 
   @override
   String get manualCheckInTag => 'حضور مسجّل يدوياً';
@@ -1029,15 +1017,6 @@ class L10nAr extends L10n {
 
   @override
   String get notAvailable => 'غير متوفر';
-
-  @override
-  String get nothingNow => 'لا توجد فعالية الآن';
-
-  @override
-  String get nothingThisWeek => 'لا توجد فعاليات أخرى هذا الأسبوع';
-
-  @override
-  String get nothingToday => 'لا توجد فعاليات أخرى اليوم';
 
   @override
   String get nothingWaiting => 'لا توجد طلبات';
@@ -1200,9 +1179,6 @@ class L10nAr extends L10n {
 
   @override
   String get place => 'المكان';
-
-  @override
-  String get placeholderLogo => 'شعار مؤقت';
 
   @override
   String get placeUnverified =>
@@ -1646,13 +1622,7 @@ class L10nAr extends L10n {
   String get tabMyEvents => 'فعالياتي';
 
   @override
-  String get tabProfile => 'الحساب';
-
-  @override
   String get teamSize => 'حجم الفريق';
-
-  @override
-  String get thisWeek => 'هذا الأسبوع';
 
   @override
   String get titleAr => 'العنوان بالعربية';
@@ -1812,4 +1782,496 @@ class L10nAr extends L10n {
 
   @override
   String get showAllEvents => 'عرض كل الفعاليات';
+
+  @override
+  String get workspaceStudent => 'طالب';
+
+  @override
+  String get workspaceAdmin => 'الإدارة';
+
+  @override
+  String get account => 'الحساب';
+
+  @override
+  String get switchTo => 'التبديل إلى';
+
+  @override
+  String get appearance => 'المظهر';
+
+  @override
+  String get themeSystem => 'مثل الهاتف';
+
+  @override
+  String get themeLight => 'فاتح';
+
+  @override
+  String get themeDark => 'داكن';
+
+  @override
+  String get yourData => 'بياناتك';
+
+  @override
+  String get yourDataBody =>
+      'حذف الحساب يزيل اسمك وتسجيلاتك وسجل فعالياتك من التطبيق.';
+
+  @override
+  String get tabInbox => 'الوارد';
+
+  @override
+  String get tabToday => 'اليوم';
+
+  @override
+  String get tabEvents => 'الفعاليات';
+
+  @override
+  String get tabClub => 'النادي';
+
+  @override
+  String get tabReview => 'المراجعة';
+
+  @override
+  String get tabClubs => 'الأندية';
+
+  @override
+  String get tabPeople => 'الأشخاص';
+
+  @override
+  String hello(String name) {
+    return 'أهلاً $name';
+  }
+
+  @override
+  String get search => 'البحث';
+
+  @override
+  String get nextUp => 'التالية لك';
+
+  @override
+  String get startsSoon => 'قريباً';
+
+  @override
+  String get directions => 'الطريق';
+
+  @override
+  String get details => 'التفاصيل';
+
+  @override
+  String get checkedInStatus => 'سجّلت حضورك';
+
+  @override
+  String dayEvents(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n فعالية',
+      many: '$n فعالية',
+      few: '$n فعاليات',
+      two: 'فعاليتان',
+      one: 'فعالية واحدة',
+      zero: 'لا فعاليات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nothingOnDay => 'لا توجد فعاليات أخرى في هذا اليوم';
+
+  @override
+  String get laterEvents => 'بعد ذلك';
+
+  @override
+  String get howToGetThere => 'كيف تصل؟';
+
+  @override
+  String get stepsWithPictures => 'خطوات بالصور من أقرب بوابة';
+
+  @override
+  String get mapAndGoogle => 'الموقع على الخريطة وخرائط Google';
+
+  @override
+  String get includesExcuse => 'تشمل عذر غياب عن محاضراتك';
+
+  @override
+  String get attendedTab => 'حضرتها';
+
+  @override
+  String get notAttended => 'لم تحضرها';
+
+  @override
+  String get eventsAttended => 'الفعاليات التي حضرتها';
+
+  @override
+  String pointsWord(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'نقطة',
+      many: 'نقطة',
+      few: 'نقاط',
+      two: 'نقطة',
+      one: 'نقطة',
+      zero: 'نقطة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordedFrom(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n فعالية',
+      many: '$n فعالية',
+      few: '$n فعاليات',
+      two: 'فعاليتين',
+      one: 'فعالية واحدة',
+      zero: '0 فعالية',
+    );
+    return 'مسجّلة في التطبيق من $_temp0';
+  }
+
+  @override
+  String formsLeft(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'بقي $n نموذج',
+      many: 'بقي $n نموذجاً',
+      few: 'بقيت $n نماذج',
+      two: 'بقي نموذجان',
+      one: 'بقي نموذج واحد',
+      zero: 'لا نماذج متبقية',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get formsReady => 'البيانات جاهزة للنسخ';
+
+  @override
+  String get begin => 'ابدأ';
+
+  @override
+  String get handedIn => 'سُلّمت';
+
+  @override
+  String get notHandedIn => 'لم تُسلّم';
+
+  @override
+  String get paperForm => 'بيانات النموذج الورقي';
+
+  @override
+  String get checkedInNote =>
+      'حُفظت في فعالياتك. بعد الفعالية، انسخ بياناتها إلى نموذج النقاط الورقي.';
+
+  @override
+  String get showMyEvents => 'عرض فعالياتي';
+
+  @override
+  String timeLine(String time) {
+    return 'الساعة $time';
+  }
+
+  @override
+  String wayTo(String place) {
+    return 'الطريق إلى $place';
+  }
+
+  @override
+  String walkMinutes(String place, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n دقيقة',
+      many: '$n دقيقة',
+      few: '$n دقائق',
+      two: 'دقيقتين',
+      one: 'دقيقة',
+      zero: '0 دقيقة',
+    );
+    return '$place، نحو $_temp0 مشياً';
+  }
+
+  @override
+  String get whereFrom => 'من أين تبدأ؟';
+
+  @override
+  String get fromFaculty => 'كليتي';
+
+  @override
+  String get fromParking => 'موقف السيارات';
+
+  @override
+  String get stepFree => 'طريق بلا درج';
+
+  @override
+  String get startWalking => 'ابدأ المشي';
+
+  @override
+  String get googleMaps => 'خرائط Google';
+
+  @override
+  String stepOf(int i, int n) {
+    return '$i من $n';
+  }
+
+  @override
+  String get nextStep => 'التالي';
+
+  @override
+  String get previousStep => 'السابق';
+
+  @override
+  String get closeSteps => 'إغلاق الخطوات';
+
+  @override
+  String get cantFind => 'لم أجد المكان';
+
+  @override
+  String get stepsUnverified =>
+      'لم يُجرّب هذا الطريق في الجامعة بعد، وقد لا يكون دقيقاً.';
+
+  @override
+  String get noStepsUseMap =>
+      'لم تُكتب خطوات الوصول إلى هذا المكان بعد. استخدم الخريطة أو خرائط Google.';
+
+  @override
+  String get askInChannel => 'اسأل المنظّمين في قناة الفعالية';
+
+  @override
+  String get mapList => 'عرض كقائمة';
+
+  @override
+  String get mapView => 'عرض الخريطة';
+
+  @override
+  String get places => 'الأماكن';
+
+  @override
+  String get startCheckIn => 'ابدأ تسجيل الحضور';
+
+  @override
+  String get attendanceList => 'الحضور';
+
+  @override
+  String get needsAttention => 'يحتاج إلى انتباهك';
+
+  @override
+  String get cameWord => 'حضروا';
+
+  @override
+  String outOf(int n) {
+    return 'من $n';
+  }
+
+  @override
+  String get nothingNeedsYou => 'لا شيء يحتاج إلى انتباهك الآن';
+
+  @override
+  String get noEventNow => 'لا فعالية قادمة للنادي';
+
+  @override
+  String get missingPlace => 'ينقصها المكان';
+
+  @override
+  String get notSentYet => 'لم تُرسل للموافقة بعد';
+
+  @override
+  String get waitingReply => 'تنتظر رد المسؤول';
+
+  @override
+  String get registeredWord => 'مسجّلون';
+
+  @override
+  String get seatsWord => 'المقاعد';
+
+  @override
+  String get attendedWord => 'حضروا';
+
+  @override
+  String get unlimited => 'بلا حد';
+
+  @override
+  String get otherToday => 'فعاليات أخرى قريبة';
+
+  @override
+  String get stepWhat => 'ما الفعالية؟';
+
+  @override
+  String get stepWhen => 'الموعد والمكان';
+
+  @override
+  String get stepRegistration => 'التسجيل';
+
+  @override
+  String get stepPreview => 'المعاينة';
+
+  @override
+  String get previewNote => 'هكذا يراها الطلبة. راجعها ثم أرسلها.';
+
+  @override
+  String get continueStep => 'متابعة';
+
+  @override
+  String get draftRestored => 'أعدنا آخر ما كتبته.';
+
+  @override
+  String get startOver => 'البدء من جديد';
+
+  @override
+  String get savedOnPhone => 'يُحفظ ما تكتبه على هذا الهاتف تلقائياً.';
+
+  @override
+  String get coverPhoto => 'صورة الغلاف';
+
+  @override
+  String get coverHelp => 'اختيارية. بلا صورة، نعرض رسمة حسب نوع الفعالية.';
+
+  @override
+  String get chooseCover => 'اختيار صورة';
+
+  @override
+  String get removeCover => 'إزالة الصورة';
+
+  @override
+  String get coverTooBig => 'الصورة أكبر من 5 م.ب. اختر صورة أصغر.';
+
+  @override
+  String waitingDecisions(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n طلب ينتظر قرارك',
+      many: '$n طلباً ينتظر قرارك',
+      few: '$n طلبات تنتظر قرارك',
+      two: 'طلبان ينتظران قرارك',
+      one: 'طلب واحد ينتظر قرارك',
+      zero: 'لا طلبات تنتظر قرارك',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String requestOf(int i, int n) {
+    return 'الطلب $i من $n';
+  }
+
+  @override
+  String createdAgo(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'قبل $n يوم',
+      many: 'قبل $n يوماً',
+      few: 'قبل $n أيام',
+      two: 'قبل يومين',
+      one: 'أمس',
+      zero: 'اليوم',
+    );
+    return 'أُنشئت $_temp0';
+  }
+
+  @override
+  String get dateLabel => 'الموعد';
+
+  @override
+  String placeClash(String title, String time) {
+    return 'المكان محجوز لفعالية أخرى: $title، حتى $time';
+  }
+
+  @override
+  String get attendancePoints => 'نقاط الحضور';
+
+  @override
+  String get fewer => 'نقاط أقل';
+
+  @override
+  String get more => 'نقاط أكثر';
+
+  @override
+  String get typePoints => 'كتابة عدد النقاط';
+
+  @override
+  String get setPointsFirst => 'حدّد النقاط قبل الموافقة. الصفر مقبول.';
+
+  @override
+  String get reasonPlace => 'المكان غير متاح في هذا الموعد.';
+
+  @override
+  String get reasonDate => 'الموعد يتعارض مع الامتحانات.';
+
+  @override
+  String get reasonInfo => 'المعلومات ناقصة. أضف وصفاً أوضح.';
+
+  @override
+  String get allFaculties => 'كل الكليات';
+
+  @override
+  String get outsideSuggestion => 'اقتراح من خارج الجامعة';
+
+  @override
+  String get reportedListing => 'بلاغ عن فعالية';
+
+  @override
+  String get pickRequest => 'اختر طلباً من القائمة';
+
+  @override
+  String get yourClubs => 'أندية كليتك';
+
+  @override
+  String get removeAdminBody => 'يفقد صلاحيات الإدارة لهذه الكلية فوراً.';
+
+  @override
+  String stepReached(int i, int n, String name) {
+    return 'الخطوة $i من $n: $name';
+  }
+
+  @override
+  String get suggestOutsideHelp => 'مسابقة أو ورشة خارج الجامعة تفيد الطلبة';
+
+  @override
+  String get noAbout => 'لا يوجد وصف للنادي بعد';
+
+  @override
+  String get commonReasons => 'أسباب شائعة';
+
+  @override
+  String get requestList => 'كل الطلبات';
+
+  @override
+  String get oneRequest => 'عرض طلب واحد';
+
+  @override
+  String get noOutsideAdmin => 'لا توجد فعاليات من خارج الجامعة';
+
+  @override
+  String get notSetYet => 'غير محددة';
+
+  @override
+  String endsAtTime(String time) {
+    return 'تنتهي $time';
+  }
+
+  @override
+  String untilTime(String time) {
+    return 'حتى $time';
+  }
+
+  @override
+  String get fromGate => 'البوابة الرئيسية';
+
+  @override
+  String daysLeftShort(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'باقي $n يوم',
+      many: 'باقي $n يوماً',
+      few: 'باقي $n أيام',
+      two: 'باقي يومان',
+      one: 'باقي يوم',
+      zero: 'آخر يوم',
+    );
+    return '$_temp0';
+  }
 }

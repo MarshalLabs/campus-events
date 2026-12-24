@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/tokens.dart';
+import '../../../core/widgets/layout.dart';
 import '../../../core/widgets/ui.dart';
 import 'providers.dart';
 
@@ -51,9 +52,9 @@ class _CodeScreenState extends ConsumerState<CodeScreen> {
   @override
   Widget build(BuildContext context) {
     final l = context.l;
-    return Scaffold(
-      appBar: AppBar(title: Text(l.codeTitle)),
-      body: ListView(padding: const EdgeInsets.all(Space.xl), children: [
+    return PlainPage(
+      title: l.codeTitle,
+      body: ListView(padding: const EdgeInsets.fromLTRB(Space.edge, Space.sm, Space.edge, Space.xl), children: [
         Text(l.codeSentTo(ltr(widget.email)), style: context.text.bodyLarge),
         const SizedBox(height: Space.xl),
         TextField(

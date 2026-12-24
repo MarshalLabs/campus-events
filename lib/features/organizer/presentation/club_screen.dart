@@ -1,50 +1,51 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/files.dart';
-import '../../../core/providers.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/fields.dart';
+import '../../../core/widgets/layout.dart';
 import '../../../core/widgets/ui.dart';
+import '../../auth/presentation/account_button.dart';
 import '../../events/domain/event.dart';
-import '../../events/presentation/event_card.dart';
-import '../../events/presentation/event_labels.dart';
 import '../../events/presentation/providers.dart';
+import '../../workspace/workspace.dart';
 import 'providers.dart';
 
+/// The club as students see it, and what leaders can change.
 class ClubScreen extends ConsumerWidget {
-  const ClubScreen({super.key, required this.clubId});
-  final String clubId;
+  const ClubScreen({super.key});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l = context.l, now = ref.watch(clockProvider);
-    final club = (ref.watch(clubsProvider).value ?? const <Club>[]).where((c) => c.id == clubId).firstOrNull;
+    final l = context.l, c = context.colors, id = ref.watch(workspaceProvider).clubId;
     return Scaffold(
-      appBar: AppBar(title: Text(club?.name(context.lang) ?? l.club), actions: [
-        if (club != null) IconButton(tooltip: l.editClub, onPressed: () => showModalBottomSheet<void>(context: context, isScrollControlled: true, useSafeArea: true, builder: (_) => _ClubSheet(club)), icon: const Icon(Icons.edit_outlined)),
+      body: Column(children: [
+        TabHeader(leading: const AccountButton(), title: l.tabClub),
+        Expanded(
+          child: AsyncView(
+            value: ref.watch(clubsProvider), onRetry: () => ref.invalidate(clubsProvider),
+            builder: (all) {
+              final club = all.where((c) => c.id == id).firstOrNull;
+              if (club == null) return EmptyState(icon: Icons.groups_outlined, title: l.notAvailable);
+              return ListView(padding: const EdgeInsets.fromLTRB(Space.edge, 0, Space.edge, Space.huge), children: [
+                Row(children: [
+                  LetterArch(club.name(context.lang), size: 88, image: club.logoUrl),
+                  const SizedBox(width: Space.lg),
+                  Expanded(child: Semantics(header: true, child: Text(club.name(context.lang), style: context.text.headlineMedium))),
+                ]),
+                SectionTitle(l.aboutClub),
+                (club.description ?? '').isEmpty ? Text(l.noAbout, style: context.text.bodyLarge!.copyWith(color: c.muted)) : UserText(club.description!, style: context.text.bodyLarge),
+                if ((club.contact ?? '').isNotEmpty) LinkRow(icon: Icons.mail_outline_rounded, label: ltr(club.contact!), sub: l.contact, trailing: Icon(Icons.copy_rounded, color: c.muted), onTap: () => copyText(context, club.contact!)),
+                const SizedBox(height: Space.lg),
+                OutlinedButton(onPressed: () => showModalBottomSheet<void>(context: context, isScrollControlled: true, useSafeArea: true, useRootNavigator: true, builder: (_) => _ClubSheet(club)), child: Text(l.editClub)),
+                const SizedBox(height: Space.lg),
+                LinkRow(icon: Icons.public_rounded, label: l.suggestOutside, sub: l.suggestOutsideHelp, onTap: () => context.push('/external-form?club=$id')),
+              ]);
+            },
+          ),
+        ),
       ]),
-      body: AsyncView(
-        value: ref.watch(clubEventsProvider(clubId)), onRetry: () => ref.invalidate(clubEventsProvider(clubId)),
-        builder: (list) {
-          bool past(Event e) => e.status == EventStatus.cancelled || e.hasEnded(now);
-          Widget card(Event e) => EventCard(e, showDate: true, tag: statusTag(l, e.status), onTap: () => context.push('/organizer/event/${e.id}'));
-          final open = list.where((e) => !past(e)).toList(), done = list.where(past).toList();
-          return RefreshList(
-            onRefresh: () => ref.refresh(clubEventsProvider(clubId).future),
-            children: [
-              OutlinedButton.icon(onPressed: () => context.push('/external-form?club=$clubId'), icon: const Icon(Icons.public_rounded), label: Text(l.suggestOutside)),
-              if (list.isEmpty) Padding(padding: const EdgeInsets.only(top: Space.xl), child: EmptyState(icon: Icons.event_outlined, title: l.noClubEvents, body: l.noClubEventsBody)),
-              if (open.isNotEmpty) SectionTitle(l.upcoming),
-              ...open.map(card),
-              if (done.isNotEmpty) SectionTitle(l.past),
-              ...done.reversed.map(card),
-            ],
-          );
-        },
-      ),
-      bottomNavigationBar: BottomAction(child: FilledButton.icon(onPressed: () => context.push('/organizer/new?club=$clubId'), icon: const Icon(Icons.add_rounded), label: Text(l.createEvent))),
     );
   }
 }
@@ -71,7 +72,7 @@ class _ClubSheetState extends ConsumerState<_ClubSheet> {
     if (f == null || !mounted) return;
     if (!f.isImage) return context.say(context.l.imageTypes);
     if (f.size > 2 * 1024 * 1024) return context.say(context.l.logoTooBig);
-    final url = await ref.read(organizerRepositoryProvider).uploadLogo(widget.club.id, await f.read(), f.mime!);
+    final url = await ref.read(organizerRepositoryProvider).uploadImage(widget.club.id, await f.read(), f.mime!);
     if (mounted) setState(() => _logo = url);
   }
 
@@ -79,13 +80,12 @@ class _ClubSheetState extends ConsumerState<_ClubSheet> {
   Widget build(BuildContext context) {
     final l = context.l;
     return SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.lg + MediaQuery.viewInsetsOf(context).bottom),
+      padding: EdgeInsets.fromLTRB(Space.edge, 0, Space.edge, Space.edge + MediaQuery.viewInsetsOf(context).bottom),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text(l.editClub, style: context.text.titleLarge),
+        Semantics(header: true, child: Text(l.editClub, style: context.text.titleLarge)),
         const SizedBox(height: Space.md),
         Row(children: [
-          Container(width: 64, height: 64, clipBehavior: Clip.antiAlias, decoration: BoxDecoration(color: context.colors.soft, borderRadius: Corner.medium),
-              child: _logo == null ? const Icon(Icons.groups_outlined) : CachedNetworkImage(imageUrl: _logo!, errorWidget: (_, _, _) => const Icon(Icons.groups_outlined))),
+          LetterArch(widget.club.name(context.lang), size: 64, image: _logo),
           const SizedBox(width: Space.md),
           Expanded(child: BusyButton(label: l.changeLogo, outlined: true, onPressed: _pickLogo)),
         ]),

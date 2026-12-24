@@ -343,8 +343,8 @@ class _PinPickerState extends ConsumerState<PinPicker> {
   @override
   Widget build(BuildContext context) {
     final l = context.l, c = context.colors;
-    return Scaffold(
-      appBar: AppBar(title: Text(l.dropPin)),
+    return PlainPage(
+      title: l.dropPin,
       body: FlutterMap(
         options: MapOptions(initialCenter: _at, initialZoom: 17.5, minZoom: 14, maxZoom: 19, interactionOptions: const InteractionOptions(flags: InteractiveFlag.all & ~InteractiveFlag.rotate), backgroundColor: c.soft, onTap: (_, p) => setState(() => _at = p)),
         children: [

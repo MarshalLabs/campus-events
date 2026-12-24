@@ -58,8 +58,8 @@ class ExternalScreen extends ConsumerWidget {
     return Scaffold(
       body: OnDark(
         enabled: e != null,
-        child: Stack(children: [
-          SafeArea(
+        child: UnderButtons(
+          page: SafeArea(
             top: e == null, bottom: false,
             child: Padding(
               padding: EdgeInsets.only(top: e == null ? 64 : 0),
@@ -72,8 +72,8 @@ class ExternalScreen extends ConsumerWidget {
               ),
             ),
           ),
-          Row(children: [const Expanded(child: FloatingBack()), if (save != null) SafeArea(child: Padding(padding: const EdgeInsets.all(Space.lg), child: save))]),
-        ]),
+          buttons: Row(children: [const Expanded(child: FloatingBack()), if (save != null) SafeArea(child: Padding(padding: const EdgeInsets.all(Space.lg), child: save))]),
+        ),
       ),
       bottomNavigationBar: e == null
           ? null

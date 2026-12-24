@@ -127,16 +127,10 @@ class L10nEn extends L10n {
   String get anyDate => 'Any date';
 
   @override
-  String get approvals => 'Approvals';
-
-  @override
   String get approve => 'Approve';
 
   @override
   String get approveAndPublish => 'Approve and publish';
-
-  @override
-  String get approveEvent => 'Approve event';
 
   @override
   String get approveOutsideTitle => 'Publish this event?';
@@ -162,9 +156,6 @@ class L10nEn extends L10n {
   String get attended => 'Attended';
 
   @override
-  String get attendedAction => 'Attended. View activities';
-
-  @override
   String attendedOf(int came, int total) {
     return '$came of $total attended';
   }
@@ -180,11 +171,6 @@ class L10nEn extends L10n {
 
   @override
   String get browseEvents => 'Browse events';
-
-  @override
-  String byOrganizer(String name) {
-    return 'By $name';
-  }
 
   @override
   String get cameraDenied =>
@@ -623,9 +609,6 @@ class L10nEn extends L10n {
   String get eventCancelled => 'This event was cancelled';
 
   @override
-  String get eventDetails => 'Event details';
-
-  @override
   String get eventEnded => 'This event has ended';
 
   @override
@@ -643,9 +626,6 @@ class L10nEn extends L10n {
 
   @override
   String get faculties => 'Faculties';
-
-  @override
-  String get facultiesAndAdmins => 'Faculties and admins';
 
   @override
   String get faculty => 'Faculty';
@@ -915,9 +895,6 @@ class L10nEn extends L10n {
   String get mutedNote => 'Messages muted. Alerts still reach you.';
 
   @override
-  String get myActivities => 'Activities';
-
-  @override
   String get nameAr => 'Arabic name';
 
   @override
@@ -1016,9 +993,6 @@ class L10nEn extends L10n {
   String get noResultsBody => 'Try another word or fewer filters.';
 
   @override
-  String get noSeatLimit => 'No seat limit';
-
-  @override
   String get noSteps => 'Steps to this hall are not written yet.';
 
   @override
@@ -1053,17 +1027,6 @@ class L10nEn extends L10n {
   String get notSubmitted => 'Not submitted on paper';
 
   @override
-  String notSubmittedCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n activities not submitted on paper',
-      one: '1 activity not submitted on paper',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get notYet => 'Not yet';
 
   @override
@@ -1071,9 +1034,6 @@ class L10nEn extends L10n {
 
   @override
   String get noUpcomingBody => 'Events appear here after you register.';
-
-  @override
-  String get noWaitlisted => 'You are not on any waitlist';
 
   @override
   String get numberFromEmail =>
@@ -1156,19 +1116,11 @@ class L10nEn extends L10n {
       'Organized outside ASU. The university does not manage registration.';
 
   @override
-  String get outsideSuggestions => 'Outside ASU suggestions';
-
-  @override
   String get partFailed =>
       'Part of this page could not load. Pull down to refresh.';
 
   @override
   String get past => 'Past';
-
-  @override
-  String photoOf(String place) {
-    return 'Photo of $place';
-  }
 
   @override
   String get pilotNote => 'Student project, pilot version';
@@ -1220,9 +1172,6 @@ class L10nEn extends L10n {
   String get pointsRange => 'Enter a number from 0 to 100';
 
   @override
-  String get pointsRecordedNote => 'Recorded in app after you check in';
-
-  @override
   String get pointsReversed => 'Points reversed';
 
   @override
@@ -1252,10 +1201,6 @@ class L10nEn extends L10n {
   @override
   String get publishedEditNote =>
       'This event is published. You can change the time, place, description and seats. Registered students are alerted about time and place.';
-
-  @override
-  String get qrChanges =>
-      'The code changes every 30 seconds, so a photo of it will not work later.';
 
   @override
   String get qrLabel => 'Check-in code. Students scan it in the app.';
@@ -1300,16 +1245,10 @@ class L10nEn extends L10n {
   String get registerOnSite => 'You register on the organizer\'s website.';
 
   @override
-  String get registration => 'Registration';
-
-  @override
   String get registrationCancelled => 'Registration cancelled';
 
   @override
   String get registrationClosed => 'Registration closed';
-
-  @override
-  String get registrationsAndAttendance => 'Registrations and attendance';
 
   @override
   String get reject => 'Reject';
@@ -1388,9 +1327,6 @@ class L10nEn extends L10n {
   String get reportReason => 'What is wrong?';
 
   @override
-  String get reports => 'Reports';
-
-  @override
   String get reportSent => 'Thank you. The report was sent to the admins.';
 
   @override
@@ -1453,25 +1389,11 @@ class L10nEn extends L10n {
   String get scanAgain => 'Scan again';
 
   @override
-  String get scanCode => 'Scan check-in code';
-
-  @override
   String get scanHelp =>
       'Point the camera at the code on the organizer\'s screen.';
 
   @override
   String get searchHint => 'Search events or clubs';
-
-  @override
-  String seatCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n seats',
-      one: '1 seat',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get seats => 'Seats';
@@ -1596,9 +1518,6 @@ class L10nEn extends L10n {
   @override
   String get submittedNote =>
       'A personal note to track what you handed in. It is not sent to the university.';
-
-  @override
-  String get submittedOnPaper => 'Submitted on paper';
 
   @override
   String get suggestionSent => 'Suggestion sent for approval';
@@ -1843,9 +1762,6 @@ class L10nEn extends L10n {
   String get nextUp => 'Next up';
 
   @override
-  String get startsSoon => 'Coming up';
-
-  @override
   String get directions => 'Directions';
 
   @override
@@ -2012,9 +1928,6 @@ class L10nEn extends L10n {
   @override
   String get noStepsUseMap =>
       'Steps to this place are not written yet. Use the map or Google Maps.';
-
-  @override
-  String get askInChannel => 'Ask the organizers in the event channel';
 
   @override
   String get mapList => 'Show as a list';
@@ -2191,12 +2104,6 @@ class L10nEn extends L10n {
   String get reportedListing => 'Reported listing';
 
   @override
-  String get pickRequest => 'Choose a request from the list';
-
-  @override
-  String get yourClubs => 'Your faculty\'s clubs';
-
-  @override
   String get removeAdminBody =>
       'They lose admin rights for this faculty at once.';
 
@@ -2217,9 +2124,6 @@ class L10nEn extends L10n {
 
   @override
   String get requestList => 'All requests';
-
-  @override
-  String get oneRequest => 'One request at a time';
 
   @override
   String get noOutsideAdmin => 'No outside events';

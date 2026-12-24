@@ -69,8 +69,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final interests = ref.watch(profileProvider).value?.interests ?? const [];
     final open = all.where((e) => e.status == EventStatus.published && !e.hasEnded(now)).toList()..sort((a, b) => a.startsAt.compareTo(b.startsAt));
     if (open.isEmpty) return EmptyState(icon: Icons.event_available_outlined, title: l.noEvents, body: l.noEventsBody);
-    // An event that began earlier and is still on belongs to today.
-    bool on(Event e, DateTime d) => Dates.sameDay(e.startsAt, d) || (d == today && e.startsAt.isBefore(today));
+    bool on(Event e, DateTime d) => isOnDay(e, d, today);
     final rest = open.where((e) => e.id != shown?.id).toList(), here = rest.where((e) => on(e, day)).toList();
     final after = rest.where((e) => !on(e, day) && e.startsAt.isAfter(day)).toList();
     final later = _forYou ? after.where((e) => interests.contains(e.type.name)).toList() : after;

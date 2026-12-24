@@ -129,16 +129,10 @@ class L10nAr extends L10n {
   String get anyDate => 'أي تاريخ';
 
   @override
-  String get approvals => 'طلبات الموافقة';
-
-  @override
   String get approve => 'موافقة';
 
   @override
   String get approveAndPublish => 'موافقة ونشر';
-
-  @override
-  String get approveEvent => 'الموافقة على الفعالية';
 
   @override
   String get approveOutsideTitle => 'نشر هذه الفعالية؟';
@@ -165,9 +159,6 @@ class L10nAr extends L10n {
   String get attended => 'تم الحضور';
 
   @override
-  String get attendedAction => 'تم الحضور. عرض سجل الأنشطة';
-
-  @override
   String attendedOf(int came, int total) {
     return 'حضر $came من $total';
   }
@@ -183,11 +174,6 @@ class L10nAr extends L10n {
 
   @override
   String get browseEvents => 'تصفّح الفعاليات';
-
-  @override
-  String byOrganizer(String name) {
-    return 'تنظيم: $name';
-  }
 
   @override
   String get cameraDenied =>
@@ -624,9 +610,6 @@ class L10nAr extends L10n {
   String get eventCancelled => 'أُلغيت هذه الفعالية';
 
   @override
-  String get eventDetails => 'تفاصيل الفعالية';
-
-  @override
   String get eventEnded => 'انتهت هذه الفعالية';
 
   @override
@@ -644,9 +627,6 @@ class L10nAr extends L10n {
 
   @override
   String get faculties => 'الكليات';
-
-  @override
-  String get facultiesAndAdmins => 'الكليات والمسؤولون';
 
   @override
   String get faculty => 'الكلية';
@@ -911,9 +891,6 @@ class L10nAr extends L10n {
   String get mutedNote => 'كُتمت الرسائل. تصل التنبيهات المهمة دائماً.';
 
   @override
-  String get myActivities => 'سجل الأنشطة';
-
-  @override
   String get nameAr => 'الاسم بالعربية';
 
   @override
@@ -1007,9 +984,6 @@ class L10nAr extends L10n {
   String get noResultsBody => 'جرّب كلمة أخرى أو تصفية أقل.';
 
   @override
-  String get noSeatLimit => 'عدد المقاعد غير محدود';
-
-  @override
   String get noSteps => 'لم تُكتب خطوات الوصول إلى هذه القاعة بعد.';
 
   @override
@@ -1044,21 +1018,6 @@ class L10nAr extends L10n {
   String get notSubmitted => 'لم يُسلَّم النموذج الورقي';
 
   @override
-  String notSubmittedCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n نشاط لم يُسلَّم نموذجه الورقي',
-      many: '$n نشاطاً لم يُسلَّم نموذجه الورقي',
-      few: '$n أنشطة لم تُسلَّم نماذجها الورقية',
-      two: 'نشاطان لم يُسلَّم نموذجاهما الورقيان',
-      one: 'نشاط واحد لم يُسلَّم نموذجه الورقي',
-      zero: '',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get notYet => 'ليس بعد';
 
   @override
@@ -1066,9 +1025,6 @@ class L10nAr extends L10n {
 
   @override
   String get noUpcomingBody => 'تظهر هنا الفعاليات بعد التسجيل فيها.';
-
-  @override
-  String get noWaitlisted => 'لا توجد فعاليات في الانتظار';
 
   @override
   String get numberFromEmail => 'مأخوذ من بريد الجامعة، ولا يمكن تغييره.';
@@ -1152,18 +1108,10 @@ class L10nAr extends L10n {
       'تُنظَّم هذه الفعالية خارج الجامعة، ولا تدير الجامعة التسجيل فيها.';
 
   @override
-  String get outsideSuggestions => 'اقتراحات من خارج الجامعة';
-
-  @override
   String get partFailed => 'تعذّر تحميل جزء من الصفحة. اسحب للأسفل للتحديث.';
 
   @override
   String get past => 'السابقة';
-
-  @override
-  String photoOf(String place) {
-    return 'صورة $place';
-  }
 
   @override
   String get pilotNote => 'مشروع طلابي، نسخة تجريبية';
@@ -1220,9 +1168,6 @@ class L10nAr extends L10n {
   String get pointsRange => 'أدخل رقماً من 0 إلى 100';
 
   @override
-  String get pointsRecordedNote => 'تُسجَّل في التطبيق بعد الحضور';
-
-  @override
   String get pointsReversed => 'سُحبت النقاط';
 
   @override
@@ -1252,9 +1197,6 @@ class L10nAr extends L10n {
   @override
   String get publishedEditNote =>
       'الفعالية منشورة. يمكن تغيير الوقت والمكان والوصف والمقاعد، ويصل تنبيه إلى المسجّلين عند تغيير الوقت أو المكان.';
-
-  @override
-  String get qrChanges => 'يتغيّر الرمز كل 30 ثانية، فلا تفيد صورته لاحقاً.';
 
   @override
   String get qrLabel => 'رمز تسجيل الحضور. يمسحه الطلبة من التطبيق.';
@@ -1302,16 +1244,10 @@ class L10nAr extends L10n {
   String get registerOnSite => 'يتم التسجيل في موقع الجهة المنظّمة.';
 
   @override
-  String get registration => 'التسجيل';
-
-  @override
   String get registrationCancelled => 'أُلغي التسجيل';
 
   @override
   String get registrationClosed => 'انتهى التسجيل';
-
-  @override
-  String get registrationsAndAttendance => 'المسجّلون والحضور';
 
   @override
   String get reject => 'رفض';
@@ -1388,9 +1324,6 @@ class L10nAr extends L10n {
   String get reportReason => 'سبب البلاغ';
 
   @override
-  String get reports => 'البلاغات';
-
-  @override
   String get reportSent => 'وصل البلاغ إلى الإدارة. شكراً لك.';
 
   @override
@@ -1453,27 +1386,10 @@ class L10nAr extends L10n {
   String get scanAgain => 'إعادة المسح';
 
   @override
-  String get scanCode => 'مسح رمز الحضور';
-
-  @override
   String get scanHelp => 'وجّه الكاميرا نحو الرمز الظاهر على شاشة المنظّم.';
 
   @override
   String get searchHint => 'ابحث عن فعالية أو نادٍ';
-
-  @override
-  String seatCount(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n مقعد',
-      many: '$n مقعداً',
-      few: '$n مقاعد',
-      two: 'مقعدان',
-      one: 'مقعد واحد',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get seats => 'عدد المقاعد';
@@ -1599,9 +1515,6 @@ class L10nAr extends L10n {
   @override
   String get submittedNote =>
       'ملاحظة شخصية لتتبّع ما سلّمته. لا تصل إلى الجامعة.';
-
-  @override
-  String get submittedOnPaper => 'سُلّم النموذج الورقي';
 
   @override
   String get suggestionSent => 'أُرسل الاقتراح للموافقة';
@@ -1847,9 +1760,6 @@ class L10nAr extends L10n {
   String get nextUp => 'التالية لك';
 
   @override
-  String get startsSoon => 'قريباً';
-
-  @override
   String get directions => 'الطريق';
 
   @override
@@ -2036,9 +1946,6 @@ class L10nAr extends L10n {
       'لم تُكتب خطوات الوصول إلى هذا المكان بعد. استخدم الخريطة أو خرائط Google.';
 
   @override
-  String get askInChannel => 'اسأل المنظّمين في قناة الفعالية';
-
-  @override
   String get mapList => 'عرض كقائمة';
 
   @override
@@ -2213,12 +2120,6 @@ class L10nAr extends L10n {
   String get reportedListing => 'بلاغ عن فعالية';
 
   @override
-  String get pickRequest => 'اختر طلباً من القائمة';
-
-  @override
-  String get yourClubs => 'أندية كليتك';
-
-  @override
   String get removeAdminBody => 'يفقد صلاحيات الإدارة لهذه الكلية فوراً.';
 
   @override
@@ -2237,9 +2138,6 @@ class L10nAr extends L10n {
 
   @override
   String get requestList => 'كل الطلبات';
-
-  @override
-  String get oneRequest => 'عرض طلب واحد';
 
   @override
   String get noOutsideAdmin => 'لا توجد فعاليات من خارج الجامعة';

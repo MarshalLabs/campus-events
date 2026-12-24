@@ -1,3 +1,4 @@
+import '../../../core/format/dates.dart';
 import '../../auth/domain/auth.dart';
 import '../../campus_map/domain/place.dart';
 import '../../registration/domain/registration.dart';
@@ -85,25 +86,9 @@ EventAction eventAction(Event e, {RegistrationStatus? registration, required boo
   return e.isFull ? EventAction.joinWaitlist : EventAction.register;
 }
 
-class HomeGroups {
-  const HomeGroups(this.now, this.today, this.week, this.later);
-  final List<Event> now, today, week, later;
-  bool get isEmpty => now.isEmpty && today.isEmpty && week.isEmpty && later.isEmpty;
-}
-
-/// Splits upcoming events for Home. "Today" ends at midnight in Amman and "this
-/// week" is the 7 days after it. [startOfDay] is midnight today in Amman.
-HomeGroups groupForHome(List<Event> events, DateTime now, DateTime startOfDay) {
-  final tomorrow = startOfDay.add(const Duration(days: 1)), weekEnd = startOfDay.add(const Duration(days: 8));
-  final open = events.where((e) => e.status == EventStatus.published && now.isBefore(e.endsAt)).toList()..sort((a, b) => a.startsAt.compareTo(b.startsAt));
-  final upcoming = open.where((e) => e.startsAt.isAfter(now));
-  return HomeGroups(
-    open.where((e) => !e.startsAt.isAfter(now)).toList(),
-    upcoming.where((e) => e.startsAt.isBefore(tomorrow)).toList(),
-    upcoming.where((e) => !e.startsAt.isBefore(tomorrow) && e.startsAt.isBefore(weekEnd)).toList(),
-    upcoming.where((e) => !e.startsAt.isBefore(weekEnd)).toList(),
-  );
-}
+/// Is [e] shown under the day [d] on Home? Days start at midnight in Amman. An event
+/// that began earlier and is still on belongs to today.
+bool isOnDay(Event e, DateTime d, DateTime today) => Dates.sameDay(e.startsAt, d) || (d == today && e.startsAt.isBefore(today));
 
 class EventFilter {
   const EventFilter({this.query = '', this.type, this.clubId, this.facultyId, this.from, this.to});

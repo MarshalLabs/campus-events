@@ -94,10 +94,10 @@ class _EventScreenState extends ConsumerState<EventScreen> with WidgetsBindingOb
     final isStudent = ref.watch(profileProvider).value?.isStudent ?? true;
     return Scaffold(
       body: Column(children: [
-        Expanded(child: OnDark(enabled: e != null, child: Stack(children: [
-          SafeArea(top: e == null, bottom: false, child: Padding(padding: EdgeInsets.only(top: e == null ? 64 : 0), child: AsyncView(value: value, onRetry: () => ref.invalidate(eventProvider(widget.id)), builder: (e) => _Details(event: e, mine: mine, onCancel: () => _cancel(e, mine?.status == RegistrationStatus.waitlisted))))),
-          const FloatingBack(),
-        ]))),
+        Expanded(child: OnDark(enabled: e != null, child: UnderButtons(
+          page: SafeArea(top: e == null, bottom: false, child: Padding(padding: EdgeInsets.only(top: e == null ? 64 : 0), child: AsyncView(value: value, onRetry: () => ref.invalidate(eventProvider(widget.id)), builder: (e) => _Details(event: e, mine: mine, onCancel: () => _cancel(e, mine?.status == RegistrationStatus.waitlisted))))),
+          buttons: const FloatingBack(),
+        ))),
         const OfflineBanner(),
       ]),
       bottomNavigationBar: e == null || !isStudent || e.status == EventStatus.draft || e.status == EventStatus.pending || e.status == EventStatus.rejected ? null : _action(e, eventAction(e, registration: mine?.status, attended: mine?.attended ?? false, now: now)),

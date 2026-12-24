@@ -53,10 +53,10 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                   Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Expanded(child: Padding(
                       padding: const EdgeInsets.only(top: Space.md),
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      child: MergeSemantics(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         const BrandMark(color: AppColors.onNight),
                         if (!Brand.approvedByUniversity) Text(l.pilotNote, style: context.text.bodySmall!.copyWith(color: AppColors.onNightMuted)),
-                      ]),
+                      ])),
                     )),
                     TextButton(style: TextButton.styleFrom(foregroundColor: AppColors.onNight), onPressed: () => ref.read(localeProvider.notifier).set(lang == 'ar' ? 'en' : 'ar'), child: Text(lang == 'ar' ? 'English' : 'العربية')),
                   ]),

@@ -1,3 +1,4 @@
+import 'package:flutter/semantics.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -264,6 +265,18 @@ class LetterArch extends StatelessWidget {
 }
 
 /// The back button over a picture that fills the top of a screen.
+/// A page with buttons floating over its picture. TalkBack reads the buttons first,
+/// as they are at the top, although they are drawn last.
+class UnderButtons extends StatelessWidget {
+  const UnderButtons({super.key, required this.page, required this.buttons});
+  final Widget page, buttons;
+  @override
+  Widget build(BuildContext context) => Stack(children: [
+        Semantics(container: true, explicitChildNodes: true, sortKey: const OrdinalSortKey(1), child: page),
+        Semantics(container: true, explicitChildNodes: true, sortKey: const OrdinalSortKey(0), child: buttons),
+      ]);
+}
+
 class FloatingBack extends StatelessWidget {
   const FloatingBack({super.key});
   @override
@@ -337,10 +350,10 @@ class PageHeader extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(Space.lg, Space.md, Space.lg, Space.md),
           child: Row(children: [
             if (back) ...[const BackCircle(), const SizedBox(width: Space.md)] else const SizedBox(width: Space.xs),
-            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Expanded(child: MergeSemantics(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Semantics(header: true, child: Text(title, style: context.text.headlineSmall)),
               if (sub != null && sub!.isNotEmpty) Text(sub!, style: context.text.bodySmall!.copyWith(color: context.colors.muted)),
-            ])),
+            ]))),
             if (action != null) ...[const SizedBox(width: Space.sm), action!],
           ]),
         ),

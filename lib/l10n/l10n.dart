@@ -292,12 +292,6 @@ abstract class L10n {
   /// **'أي تاريخ'**
   String get anyDate;
 
-  /// No description provided for @approvals.
-  ///
-  /// In ar, this message translates to:
-  /// **'طلبات الموافقة'**
-  String get approvals;
-
   /// No description provided for @approve.
   ///
   /// In ar, this message translates to:
@@ -309,12 +303,6 @@ abstract class L10n {
   /// In ar, this message translates to:
   /// **'موافقة ونشر'**
   String get approveAndPublish;
-
-  /// No description provided for @approveEvent.
-  ///
-  /// In ar, this message translates to:
-  /// **'الموافقة على الفعالية'**
-  String get approveEvent;
 
   /// No description provided for @approveOutsideTitle.
   ///
@@ -358,12 +346,6 @@ abstract class L10n {
   /// **'تم الحضور'**
   String get attended;
 
-  /// No description provided for @attendedAction.
-  ///
-  /// In ar, this message translates to:
-  /// **'تم الحضور. عرض سجل الأنشطة'**
-  String get attendedAction;
-
   /// No description provided for @attendedOf.
   ///
   /// In ar, this message translates to:
@@ -393,12 +375,6 @@ abstract class L10n {
   /// In ar, this message translates to:
   /// **'تصفّح الفعاليات'**
   String get browseEvents;
-
-  /// No description provided for @byOrganizer.
-  ///
-  /// In ar, this message translates to:
-  /// **'تنظيم: {name}'**
-  String byOrganizer(String name);
 
   /// No description provided for @cameraDenied.
   ///
@@ -1132,12 +1108,6 @@ abstract class L10n {
   /// **'أُلغيت هذه الفعالية'**
   String get eventCancelled;
 
-  /// No description provided for @eventDetails.
-  ///
-  /// In ar, this message translates to:
-  /// **'تفاصيل الفعالية'**
-  String get eventDetails;
-
   /// No description provided for @eventEnded.
   ///
   /// In ar, this message translates to:
@@ -1173,12 +1143,6 @@ abstract class L10n {
   /// In ar, this message translates to:
   /// **'الكليات'**
   String get faculties;
-
-  /// No description provided for @facultiesAndAdmins.
-  ///
-  /// In ar, this message translates to:
-  /// **'الكليات والمسؤولون'**
-  String get facultiesAndAdmins;
 
   /// No description provided for @faculty.
   ///
@@ -1672,12 +1636,6 @@ abstract class L10n {
   /// **'كُتمت الرسائل. تصل التنبيهات المهمة دائماً.'**
   String get mutedNote;
 
-  /// No description provided for @myActivities.
-  ///
-  /// In ar, this message translates to:
-  /// **'سجل الأنشطة'**
-  String get myActivities;
-
   /// No description provided for @nameAr.
   ///
   /// In ar, this message translates to:
@@ -1858,12 +1816,6 @@ abstract class L10n {
   /// **'جرّب كلمة أخرى أو تصفية أقل.'**
   String get noResultsBody;
 
-  /// No description provided for @noSeatLimit.
-  ///
-  /// In ar, this message translates to:
-  /// **'عدد المقاعد غير محدود'**
-  String get noSeatLimit;
-
   /// No description provided for @noSteps.
   ///
   /// In ar, this message translates to:
@@ -1930,12 +1882,6 @@ abstract class L10n {
   /// **'لم يُسلَّم النموذج الورقي'**
   String get notSubmitted;
 
-  /// No description provided for @notSubmittedCount.
-  ///
-  /// In ar, this message translates to:
-  /// **'{n, plural, zero{} one{نشاط واحد لم يُسلَّم نموذجه الورقي} two{نشاطان لم يُسلَّم نموذجاهما الورقيان} few{{n} أنشطة لم تُسلَّم نماذجها الورقية} many{{n} نشاطاً لم يُسلَّم نموذجه الورقي} other{{n} نشاط لم يُسلَّم نموذجه الورقي}}'**
-  String notSubmittedCount(int n);
-
   /// No description provided for @notYet.
   ///
   /// In ar, this message translates to:
@@ -1953,12 +1899,6 @@ abstract class L10n {
   /// In ar, this message translates to:
   /// **'تظهر هنا الفعاليات بعد التسجيل فيها.'**
   String get noUpcomingBody;
-
-  /// No description provided for @noWaitlisted.
-  ///
-  /// In ar, this message translates to:
-  /// **'لا توجد فعاليات في الانتظار'**
-  String get noWaitlisted;
 
   /// No description provided for @numberFromEmail.
   ///
@@ -2086,12 +2026,6 @@ abstract class L10n {
   /// **'تُنظَّم هذه الفعالية خارج الجامعة، ولا تدير الجامعة التسجيل فيها.'**
   String get outsideNote;
 
-  /// No description provided for @outsideSuggestions.
-  ///
-  /// In ar, this message translates to:
-  /// **'اقتراحات من خارج الجامعة'**
-  String get outsideSuggestions;
-
   /// No description provided for @partFailed.
   ///
   /// In ar, this message translates to:
@@ -2103,12 +2037,6 @@ abstract class L10n {
   /// In ar, this message translates to:
   /// **'السابقة'**
   String get past;
-
-  /// No description provided for @photoOf.
-  ///
-  /// In ar, this message translates to:
-  /// **'صورة {place}'**
-  String photoOf(String place);
 
   /// No description provided for @pilotNote.
   ///
@@ -2188,12 +2116,6 @@ abstract class L10n {
   /// **'أدخل رقماً من 0 إلى 100'**
   String get pointsRange;
 
-  /// No description provided for @pointsRecordedNote.
-  ///
-  /// In ar, this message translates to:
-  /// **'تُسجَّل في التطبيق بعد الحضور'**
-  String get pointsRecordedNote;
-
   /// No description provided for @pointsReversed.
   ///
   /// In ar, this message translates to:
@@ -2253,12 +2175,6 @@ abstract class L10n {
   /// In ar, this message translates to:
   /// **'الفعالية منشورة. يمكن تغيير الوقت والمكان والوصف والمقاعد، ويصل تنبيه إلى المسجّلين عند تغيير الوقت أو المكان.'**
   String get publishedEditNote;
-
-  /// No description provided for @qrChanges.
-  ///
-  /// In ar, this message translates to:
-  /// **'يتغيّر الرمز كل 30 ثانية، فلا تفيد صورته لاحقاً.'**
-  String get qrChanges;
 
   /// No description provided for @qrLabel.
   ///
@@ -2320,12 +2236,6 @@ abstract class L10n {
   /// **'يتم التسجيل في موقع الجهة المنظّمة.'**
   String get registerOnSite;
 
-  /// No description provided for @registration.
-  ///
-  /// In ar, this message translates to:
-  /// **'التسجيل'**
-  String get registration;
-
   /// No description provided for @registrationCancelled.
   ///
   /// In ar, this message translates to:
@@ -2337,12 +2247,6 @@ abstract class L10n {
   /// In ar, this message translates to:
   /// **'انتهى التسجيل'**
   String get registrationClosed;
-
-  /// No description provided for @registrationsAndAttendance.
-  ///
-  /// In ar, this message translates to:
-  /// **'المسجّلون والحضور'**
-  String get registrationsAndAttendance;
 
   /// No description provided for @reject.
   ///
@@ -2476,12 +2380,6 @@ abstract class L10n {
   /// **'سبب البلاغ'**
   String get reportReason;
 
-  /// No description provided for @reports.
-  ///
-  /// In ar, this message translates to:
-  /// **'البلاغات'**
-  String get reports;
-
   /// No description provided for @reportSent.
   ///
   /// In ar, this message translates to:
@@ -2590,12 +2488,6 @@ abstract class L10n {
   /// **'إعادة المسح'**
   String get scanAgain;
 
-  /// No description provided for @scanCode.
-  ///
-  /// In ar, this message translates to:
-  /// **'مسح رمز الحضور'**
-  String get scanCode;
-
   /// No description provided for @scanHelp.
   ///
   /// In ar, this message translates to:
@@ -2607,12 +2499,6 @@ abstract class L10n {
   /// In ar, this message translates to:
   /// **'ابحث عن فعالية أو نادٍ'**
   String get searchHint;
-
-  /// No description provided for @seatCount.
-  ///
-  /// In ar, this message translates to:
-  /// **'{n, plural, one{مقعد واحد} two{مقعدان} few{{n} مقاعد} many{{n} مقعداً} other{{n} مقعد}}'**
-  String seatCount(int n);
 
   /// No description provided for @seats.
   ///
@@ -2835,12 +2721,6 @@ abstract class L10n {
   /// In ar, this message translates to:
   /// **'ملاحظة شخصية لتتبّع ما سلّمته. لا تصل إلى الجامعة.'**
   String get submittedNote;
-
-  /// No description provided for @submittedOnPaper.
-  ///
-  /// In ar, this message translates to:
-  /// **'سُلّم النموذج الورقي'**
-  String get submittedOnPaper;
 
   /// No description provided for @suggestionSent.
   ///
@@ -3292,12 +3172,6 @@ abstract class L10n {
   /// **'التالية لك'**
   String get nextUp;
 
-  /// No description provided for @startsSoon.
-  ///
-  /// In ar, this message translates to:
-  /// **'قريباً'**
-  String get startsSoon;
-
   /// No description provided for @directions.
   ///
   /// In ar, this message translates to:
@@ -3531,12 +3405,6 @@ abstract class L10n {
   /// In ar, this message translates to:
   /// **'لم تُكتب خطوات الوصول إلى هذا المكان بعد. استخدم الخريطة أو خرائط Google.'**
   String get noStepsUseMap;
-
-  /// No description provided for @askInChannel.
-  ///
-  /// In ar, this message translates to:
-  /// **'اسأل المنظّمين في قناة الفعالية'**
-  String get askInChannel;
 
   /// No description provided for @mapList.
   ///
@@ -3826,18 +3694,6 @@ abstract class L10n {
   /// **'بلاغ عن فعالية'**
   String get reportedListing;
 
-  /// No description provided for @pickRequest.
-  ///
-  /// In ar, this message translates to:
-  /// **'اختر طلباً من القائمة'**
-  String get pickRequest;
-
-  /// No description provided for @yourClubs.
-  ///
-  /// In ar, this message translates to:
-  /// **'أندية كليتك'**
-  String get yourClubs;
-
   /// No description provided for @removeAdminBody.
   ///
   /// In ar, this message translates to:
@@ -3873,12 +3729,6 @@ abstract class L10n {
   /// In ar, this message translates to:
   /// **'كل الطلبات'**
   String get requestList;
-
-  /// No description provided for @oneRequest.
-  ///
-  /// In ar, this message translates to:
-  /// **'عرض طلب واحد'**
-  String get oneRequest;
 
   /// No description provided for @noOutsideAdmin.
   ///

@@ -39,14 +39,14 @@ void main() {
     test('cancelled', () => expect(act(event('a', status: EventStatus.cancelled), r: reg), EventAction.cancelled));
   });
 
-  test('home groups: midnight in Amman is the line between today and this week', () {
-    final midnight = Dates.fromAmman(2026, 12, 25);
-    final g = groupForHome([
+  test('home days: midnight in Amman is the line between today and tomorrow', () {
+    final midnight = Dates.fromAmman(2026, 12, 25), today = Dates.dayStart(now), tomorrow = Dates.dayStart(midnight);
+    final all = [
       event('now', starts: at(-1)), event('late', starts: midnight.subtract(const Duration(minutes: 1))), event('tomorrow', starts: midnight),
-      event('lastDay', starts: Dates.fromAmman(2026, 12, 31, 23, 59)), event('later', starts: Dates.fromAmman(2027, 1, 1)), event('ended', starts: at(-9)), event('gone', status: EventStatus.cancelled),
-    ], now, Dates.dayStart(now));
-    String ids(List<Event> l) => l.map((e) => e.id).join(',');
-    expect([ids(g.now), ids(g.today), ids(g.week), ids(g.later)], ['now', 'late', 'tomorrow,lastDay', 'later']);
+      event('yesterday', starts: at(-24), ends: at(3)), event('later', starts: Dates.fromAmman(2027, 1, 1)),
+    ];
+    String ids(DateTime d) => [for (final e in all) if (isOnDay(e, d, today)) e.id].join(',');
+    expect([ids(today), ids(tomorrow), ids(Dates.dayStart(Dates.fromAmman(2027, 1, 1)))], ['now,late,yesterday', 'tomorrow', 'later']);
   });
 
   test('dates are shown in Amman time, with Jordanian month names', () {

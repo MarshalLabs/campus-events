@@ -105,14 +105,22 @@ void main() {
     const live = 'e0000000-0000-4000-8000-000000000001';
     final issued = await organizer.rpc('issue_check_in_token', params: {'p_event': live});
     final token = (issued is List ? issued.first : issued)['token'] as String;
-    await tap(find.byTooltip('Scan check-in code'));
+    // Walk there step by step, then check in from the event
+    final title = (await db.from('events').select('title_en').eq('id', live).single())['title_en'] as String;
+    await tap(find.text(title));
+    await tap(find.text('How do you get there?'));
+    await tap(find.byKey(const Key('start-walking')));
+    await tap(find.byKey(const Key('next-step')));
+    await tap(find.byTooltip('Close the steps'));
+    await tap(find.byTooltip('Back'));
+    await tap(find.byKey(const Key('main-action')));
     await wait(find.textContaining('Point the camera'));
     camera!(token);
     await wait(find.text('You are checked in'));
 
     // The activity is saved, with its points
     await tap(find.byKey(const Key('to-activities')));
-    await wait(find.text('Not submitted on paper'));
+    await wait(find.text('Not handed in'));
     expect((await db.from('attendance').select().eq('event_id', live)).length, 1);
     await organizer.dispose();
     await db.rpc('delete_account'); // leaves nothing behind

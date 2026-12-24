@@ -521,4 +521,13 @@ void main() {
     await startApp(t, lang: en, world: w);
     expect(find.textContaining('Robotics talk'), findsOneWidget);
   });
+
+  testWidgets('sign-in: the keyboard does not cover the button', (t) async {
+    final a = await startApp(t, lang: 'en', world: World(signedIn: false));
+    await a.go('/signin');
+    t.view.viewInsets = const FakeViewPadding(bottom: 330 * 2);
+    addTearDown(t.view.resetViewInsets);
+    await a.settle();
+    expect(t.getBottomLeft(find.byType(BusyButton)).dy, lessThan(850 - 330));
+  });
 }

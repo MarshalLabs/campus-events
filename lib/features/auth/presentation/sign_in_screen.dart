@@ -61,7 +61,12 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                     TextButton(style: TextButton.styleFrom(foregroundColor: AppColors.onNight), onPressed: () => ref.read(localeProvider.notifier).set(lang == 'ar' ? 'en' : 'ar'), child: Text(lang == 'ar' ? 'English' : 'العربية')),
                   ]),
                   // The gate, in place of a logo, until the university sends its own.
-                  if (!context.largeText) const Padding(padding: EdgeInsets.only(top: Space.xl), child: Center(child: PlaceArt(PlaceKind.gate, width: 180, height: 200, foot: 0))),
+                  // It makes room while typing, so the keyboard never covers the button.
+                  if (!context.largeText)
+                    AnimatedSize(
+                      duration: context.still ? Duration.zero : Motion.normal,
+                      child: MediaQuery.viewInsetsOf(context).bottom > 0 ? const SizedBox(height: Space.lg) : const Padding(padding: EdgeInsets.only(top: Space.xl), child: Center(child: PlaceArt(PlaceKind.gate, width: 180, height: 200, foot: 0))),
+                    ),
                 ]),
               ),
             ),

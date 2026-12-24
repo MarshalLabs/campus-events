@@ -61,7 +61,7 @@ select is(pg_temp.as_user(21, $$ select cancel_event(pg_temp.e(2)) $$), '', 'pre
 select is((select count(*)::int from notifications where type = 'event_cancelled' and target_id = pg_temp.e(2)), 2, 'everyone registered is told');
 select is((select system_kind || kind from channel_posts where event_id = pg_temp.e(2) and system_kind is not null), 'cancelledalert', 'an alert is posted in the channel');
 -- Search
-select is(pg_temp.as_user(11, $$ select count(*) from search_events('الامن السيبراني') $$)::int > 0, true, 'search ignores hamza differences');
+select is(pg_temp.as_user(11, $$ select count(*) from search_events('اساسيات Git') $$)::int > 0, true, 'search ignores hamza differences');
 -- What approval covered stays fixed for organizers
 update events set status = 'published', faculty_id = 'f0000000-0000-4000-8000-000000000006', points = 5, published_at = now(), allows_walk_ins = false where id = pg_temp.e(5);
 select ok(pg_temp.denied(pg_temp.as_user(21, $$ update events set allows_walk_ins = true where id = pg_temp.e(5) $$)), 'organizer cannot open a published event to walk-ins');

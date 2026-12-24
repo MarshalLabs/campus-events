@@ -1,12 +1,15 @@
 @Tags(['backend'])
 library;
 
+import 'dart:convert';
+
 import 'package:campus_events/core/cache/json_cache.dart';
 import 'package:campus_events/features/absence/data/supabase_absence.dart';
 import 'package:campus_events/features/absence/domain/absence.dart';
 import 'package:campus_events/features/admin/data/supabase_admin.dart';
 import 'package:campus_events/features/auth/data/supabase_auth.dart';
 import 'package:campus_events/features/campus_map/data/places_data.dart';
+import 'package:campus_events/features/campus_map/domain/route.dart';
 import 'package:campus_events/features/channels/data/supabase_channel.dart';
 import 'package:campus_events/features/channels/domain/channel.dart';
 import 'package:campus_events/features/check_in/data/supabase_check_in.dart';
@@ -24,6 +27,8 @@ import 'package:campus_events/features/registration/data/supabase_registration.d
 import 'package:campus_events/features/registration/domain/registration.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import 'support.dart';
 
@@ -53,7 +58,7 @@ void main() {
     expect(await regs.register(eventId), RegistrationStatus.registered);
     final e = await events.byId(eventId);
     expect(e.seatsLeft, 9);
-    expect(e.club.nameEn, 'Cybersecurity Club');
+    expect(e.club.nameEn, 'Software Engineering Club');
     expect(e.point, isNotNull);
 
     // Absence details, saved from the form
@@ -168,5 +173,34 @@ void main() {
     expect(await adm.staff(), contains('it.admin@staff.example'));
     expect((await adm.leaders('c0000000-0000-4000-8000-000000000001')).map((l) => l.role), ['president', 'deputy']);
     expect((await SupabaseAuth(db, cache).profile()).isSuperAdmin, isTrue);
+  });
+
+  test('directions: steps come back in order, students cannot change them', () async {
+    final s = await TestStudent.create();
+    addTearDown(s.delete);
+    const hall = '10000000-0000-4000-8000-000000000011';
+    final routes = await SupabasePlaces(s.db, cache).routes(hall);
+    final steps = routes.from(StartPoint.gate);
+    expect(steps, isNotEmpty);
+    expect(steps.map((x) => x.position), List.generate(steps.length, (i) => i + 1));
+    final before = await sql('select md5(string_agg(r::text, \',\' order by id)) from route_steps r');
+    await s.db.from('route_steps').update({'title_ar': 'x'}).eq('location_id', hall);
+    await s.db.from('route_steps').delete().eq('location_id', hall);
+    await expectLater(s.db.from('route_steps').insert({'location_id': hall, 'start_point': 'gate', 'position': 50, 'title_ar': 'x', 'title_en': 'x'}), throwsA(isA<PostgrestException>()));
+    expect(await sql('select md5(string_agg(r::text, \',\' order by id)) from route_steps r'), before);
+  });
+
+  test('cover picture: the club can upload one, a student cannot', () async {
+    final s = await TestStudent.create(), president = await signIn('900000021@students.asu.edu.jo');
+    addTearDown(() async {
+      await s.delete();
+      await president.dispose();
+    });
+    const club = 'c0000000-0000-4000-8000-000000000001';
+    // The smallest valid PNG.
+    final png = base64Decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==');
+    final link = await SupabaseOrganizer(president).uploadImage(club, png, 'image/png', name: 'cover');
+    expect((await http.get(Uri.parse(link))).bodyBytes, png);
+    await expectLater(SupabaseOrganizer(s.db).uploadImage(club, png, 'image/png', name: 'cover'), throwsA(anything));
   });
 }

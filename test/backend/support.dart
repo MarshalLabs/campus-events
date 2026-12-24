@@ -62,7 +62,7 @@ class TestStudent {
   }
 }
 
-/// A published event of the seed Cybersecurity club. Returns its id.
+/// A published event of the seed Software Engineering club. Returns its id.
 Future<String> createEvent({String starts = "now() - interval '10 minutes'", String ends = "now() + interval '2 hours'", String extra = '', String values = ''}) => sql(
     "insert into events (club_id, faculty_id, location_id, title_ar, title_en, type, status, starts_at, ends_at, points, published_at$extra) "
     "values ('c0000000-0000-4000-8000-000000000001','f0000000-0000-4000-8000-000000000006','10000000-0000-4000-8000-000000000001','فعالية اختبار','API test event','workshop','published',$starts,$ends,5,now()$values) returning id");

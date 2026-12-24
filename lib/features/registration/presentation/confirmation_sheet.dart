@@ -10,7 +10,8 @@ import '../../notifications/presentation/providers.dart';
 import '../domain/registration.dart';
 
 Future<void> showConfirmation(BuildContext context, Event e, RegistrationStatus status) =>
-    showModalBottomSheet(context: context, isScrollControlled: true, useSafeArea: true, builder: (_) => ConfirmationSheet(event: e, status: status));
+    // No drag handle, so TalkBack starts at the result and not at "Close".
+    showModalBottomSheet(context: context, isScrollControlled: true, showDragHandle: false, useSafeArea: true, builder: (_) => ConfirmationSheet(event: e, status: status));
 
 class ConfirmationSheet extends ConsumerStatefulWidget {
   const ConfirmationSheet({super.key, required this.event, required this.status});
@@ -37,11 +38,11 @@ class _ConfirmationSheetState extends ConsumerState<ConfirmationSheet> {
   Widget build(BuildContext context) {
     final l = context.l, d = context.dates, e = widget.event, ok = widget.status == RegistrationStatus.registered;
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(Space.xl, 0, Space.xl, Space.xl),
+      padding: const EdgeInsets.fromLTRB(Space.xl, Space.xxl, Space.xl, Space.xl),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Icon(ok ? Icons.check_circle_rounded : Icons.hourglass_empty_rounded, size: 48, color: ok ? context.colors.success : context.colors.warning),
         const SizedBox(height: Space.md),
-        Semantics(liveRegion: true, child: Text(ok ? l.youAreRegistered : l.youAreWaitlisted, style: context.text.headlineSmall, textAlign: TextAlign.center)),
+        Semantics(header: true, headingLevel: 1, liveRegion: true, container: true, child: Text(ok ? l.youAreRegistered : l.youAreWaitlisted, style: context.text.headlineSmall, textAlign: TextAlign.center)),
         const SizedBox(height: Space.sm),
         Text('${e.title(context.lang)}\n${d.date(e.startsAt)}${context.comma}${d.time(e.startsAt)}', style: context.text.bodyLarge, textAlign: TextAlign.center),
         if (!ok) Padding(padding: const EdgeInsets.only(top: Space.sm), child: Text(l.waitlistNote, textAlign: TextAlign.center)),

@@ -625,5 +625,6 @@
   "endsAtTime": "Ends {time}",
   "untilTime": "until {time}",
   "fromGate": "Main gate",
-  "daysLeftShort": "{n, plural, =0{Last day} one{1 day left} other{{n} days left}}"
+  "daysLeftShort": "{n, plural, =0{Last day} one{1 day left} other{{n} days left}}",
+  "nextRequestIs": "Next request: {title}"
 }

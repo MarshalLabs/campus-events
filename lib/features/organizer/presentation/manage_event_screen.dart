@@ -51,12 +51,12 @@ class ManageEventScreen extends ConsumerWidget {
                       EventArt.of(e, width: 84, height: 104),
                       const SizedBox(width: Space.lg, height: Space.md),
                       Flexible(
-                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          Semantics(header: true, child: Text(e.title(context.lang), style: context.text.headlineMedium!.copyWith(fontSize: 26))),
+                        child: Apart(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Semantics(header: true, headingLevel: 1, container: true, child: Text(e.title(context.lang), style: context.text.headlineMedium!.copyWith(fontSize: 26))),
                           Text('${d.date(e.startsAt)}${context.comma}${d.range(e.startsAt, e.endsAt)}', style: context.text.bodyMedium),
                           if (e.placeName(context.lang).isNotEmpty) Text(e.placeName(context.lang), style: context.text.bodyMedium!.copyWith(color: context.colors.muted)),
                           Padding(padding: const EdgeInsets.only(top: Space.xs), child: e.isLive(now) ? StatusTag(l.happeningNow, tone: Tone.accent) : statusTag(l, e.status)),
-                        ]),
+                        ])),
                       ),
                     ],
                   ),

@@ -76,7 +76,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   Widget _placeSheet(Place p, List<Place> all, List<Event> events) {
     final l = context.l, halls = all.where((x) => x.parent?.id == p.id).toList(), here = _at(p, events);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Semantics(header: true, child: Text(p.name(context.lang), style: context.text.headlineSmall)),
+      Semantics(header: true, headingLevel: 1, container: true, child: Text(p.name(context.lang), style: context.text.headlineSmall)),
       const SizedBox(height: Space.md),
       _buttons('/place/${p.id}/directions', (lat: p.lat, lng: p.lng)),
       if (!p.isVerified) Padding(padding: const EdgeInsets.only(top: Space.md), child: Notice(l.placeUnverified, tone: Tone.warning, icon: Icons.report_gmailerrorred_rounded)),

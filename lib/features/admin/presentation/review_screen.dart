@@ -58,7 +58,7 @@ class _ReasonSheetState extends State<_ReasonSheet> {
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(Space.edge, 0, Space.edge, Space.edge + MediaQuery.viewInsetsOf(context).bottom),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Semantics(header: true, child: Text(l.rejectTitle, style: context.text.headlineSmall)),
+        Semantics(header: true, headingLevel: 1, container: true, child: Text(l.rejectTitle, style: context.text.headlineSmall)),
         Text(l.rejectHelp, style: context.text.bodyMedium!.copyWith(color: context.colors.muted)),
         const SizedBox(height: Space.lg),
         Text(l.commonReasons, style: context.text.titleSmall),
@@ -129,7 +129,7 @@ class _EventReviewState extends ConsumerState<EventReview> {
   /// Starts at what this admin gave last time. Never guessed the first time.
   late int? _points = e.points ?? ref.read(prefsProvider).getInt(_lastPoints);
   late bool _excused = e.excusesAbsence;
-  bool _missing = false;
+  bool _missing = false, _touched = false;
   final _pointsKey = GlobalKey();
 
   void _done(String message) {
@@ -156,11 +156,11 @@ class _EventReviewState extends ConsumerState<EventReview> {
               EventArt.of(e, width: 84, height: 104),
               const SizedBox(width: Space.lg, height: Space.md),
               Flexible(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Semantics(header: true, child: Text(e.title(lang), style: context.text.headlineMedium!.copyWith(fontSize: 26))),
+                child: Apart(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Semantics(header: true, headingLevel: 1, container: true, child: Text(e.title(lang), style: context.text.headlineMedium!.copyWith(fontSize: 26))),
                   Text(other.$1, textDirection: other.$2, textAlign: lang == 'ar' ? TextAlign.right : TextAlign.left, style: quiet),
                   Text([e.club.name(lang), if (e.createdAt != null) l.createdAgo(now.difference(e.createdAt!).inDays.clamp(0, 999))].join(context.comma), style: quiet),
-                ]),
+                ])),
               ),
             ],
           ),
@@ -173,9 +173,10 @@ class _EventReviewState extends ConsumerState<EventReview> {
           for (final c in placeClashes(e, others)) Padding(padding: const EdgeInsets.only(top: Space.sm), child: Notice(l.placeClash(c.title(lang), d.time(c.endsAt)), icon: Icons.warning_amber_rounded, tone: Tone.warning)),
           if (pending) ...[
             const SizedBox(height: Space.md),
-            _Points(key: _pointsKey, value: _points, onChanged: (v) => setState(() {
+            _Points(key: _pointsKey, value: _points, speak: _touched, onChanged: (v) => setState(() {
               _points = v;
               _missing = false;
+              _touched = true;
             })),
             if (_missing) Semantics(liveRegion: true, child: Text(l.setPointsFirst, style: context.text.bodyMedium!.copyWith(color: context.colors.danger))),
             SwitchListTile(contentPadding: EdgeInsets.zero, title: Text(l.absenceExcused, style: context.text.titleMedium), value: _excused, onChanged: (v) => setState(() => _excused = v)),
@@ -209,8 +210,11 @@ class _EventReviewState extends ConsumerState<EventReview> {
 
 /// Minus, the number, plus. Tapping the number types it.
 class _Points extends StatelessWidget {
-  const _Points({super.key, required this.value, required this.onChanged});
+  const _Points({super.key, required this.value, required this.speak, required this.onChanged});
   final int? value;
+
+  /// Read the number out when it changes, but not when the page opens.
+  final bool speak;
   final ValueChanged<int> onChanged;
 
   Future<void> _type(BuildContext context) async {
@@ -226,7 +230,7 @@ class _Points extends StatelessWidget {
     final controls = Row(mainAxisSize: MainAxisSize.min, children: [
       CircleAction(icon: GateIcon.minus, tooltip: l.fewer, background: c.tint, foreground: c.onTint, onPressed: v == null || v > 0 ? () => onChanged(v == null ? 0 : v - 1) : null),
       Semantics(
-        button: true, liveRegion: true, label: v == null ? l.pointsNotSet : l.pointsCount(v), hint: l.typePoints, excludeSemantics: true, onTap: () => _type(context),
+        button: true, liveRegion: speak, label: v == null ? l.pointsNotSet : l.pointsCount(v), hint: l.typePoints, excludeSemantics: true, onTap: () => _type(context),
         child: InkWell(
           key: const Key('points'), onTap: () => _type(context), borderRadius: Corner.small,
           child: ConstrainedBox(constraints: const BoxConstraints(minWidth: 60, minHeight: Sizes.touch), child: Center(widthFactor: 1, heightFactor: 1, child: Text(v == null ? '–' : '$v', style: context.text.headlineMedium!.copyWith(fontSize: 28)))),

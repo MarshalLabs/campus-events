@@ -1,10 +1,13 @@
 import 'package:campus_events/core/router/router.dart';
+import 'package:campus_events/features/auth/presentation/account_button.dart';
+import 'package:campus_events/features/events/domain/event.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/app.dart';
+import '../support/fakes.dart';
 import 'screens_test.dart' show screens;
 
 /// What TalkBack, keyboard and "Remove animations" users depend on.
@@ -16,7 +19,8 @@ void main() {
         final a = await startApp(t, world: world(), lang: lang, size: const Size(392, 3000));
         await a.go(route);
         final nodes = t.semantics.simulatedAccessibilityTraversal().toList();
-        if (name != 'signin' && name != 'search') expect(nodes.where((n) => n.getSemanticsData().flagsCollection.isHeader), isNotEmpty, reason: '$lang: no heading');
+        // Android hears of a heading only when it has a level.
+        if (name != 'signin' && name != 'search') expect(nodes.map((n) => n.getSemanticsData()).where((d) => d.flagsCollection.isHeader && d.headingLevel > 0), isNotEmpty, reason: '$lang: no heading');
         Rect place(SemanticsNode n) {
           var r = n.rect;
           for (SemanticsNode? p = n; p != null; p = p.parent) {
@@ -32,11 +36,36 @@ void main() {
           final back = sameRow ? (lang == 'ar' ? next.left >= before.right : next.right <= before.left) : next.center.dy < before.center.dy;
           if (back) wrong.add('"${nodes[i - 1].label}" then "${nodes[i].label}"');
         }
+        // Text that wraps around a heading would be read before it.
+        for (final n in nodes.where((n) => n.getSemanticsData().headingLevel > 0)) {
+          for (var p = n.parent; p != null; p = p.parent) {
+            if (nodes.contains(p) && p.label.isNotEmpty) wrong.add('"${p.label}" is read before its heading "${n.label}"');
+          }
+        }
         expect(wrong, isEmpty, reason: '$lang reading order');
         handle.dispose();
       });
     }
   }
+
+  testWidgets('admin: after a decision the next request is named aloud', (t) async {
+    final w = World(me: facultyAdmin)..external = []..events = [event('one', status: EventStatus.pending, points: null), event('two', en: 'Chess day', status: EventStatus.pending, points: null, starts: at(90))];
+    final a = await startApp(t, lang: 'en', world: w);
+    await a.tap(find.byTooltip('More points'));
+    t.takeAnnouncements();
+    w.events = [w.events.last]; // What the server answers after the decision.
+    await a.tap(const Key('approve'));
+    expect(t.takeAnnouncements().map((x) => x.message), contains('Next request: Chess day'));
+  });
+
+  testWidgets('Arabic: closing a sheet is never called Reject', (t) async {
+    final handle = t.ensureSemantics();
+    final a = await startApp(t);
+    await a.tap(find.byType(AccountButton));
+    expect(find.bySemanticsLabel('إغلاق'), findsWidgets);
+    expect(find.bySemanticsLabel('رفض'), findsNothing);
+    handle.dispose();
+  });
 
   testWidgets('holding a tab shows its name large', (t) async {
     await startApp(t, lang: 'en', textScale: 2);

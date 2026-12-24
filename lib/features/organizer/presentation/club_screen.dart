@@ -32,7 +32,7 @@ class ClubScreen extends ConsumerWidget {
                 Row(children: [
                   LetterArch(club.name(context.lang), size: 88, image: club.logoUrl),
                   const SizedBox(width: Space.lg),
-                  Expanded(child: Semantics(header: true, child: Text(club.name(context.lang), style: context.text.headlineMedium))),
+                  Expanded(child: Semantics(header: true, headingLevel: 1, container: true, child: Text(club.name(context.lang), style: context.text.headlineMedium))),
                 ]),
                 SectionTitle(l.aboutClub),
                 (club.description ?? '').isEmpty ? Text(l.noAbout, style: context.text.bodyLarge!.copyWith(color: c.muted)) : UserText(club.description!, style: context.text.bodyLarge),
@@ -82,7 +82,7 @@ class _ClubSheetState extends ConsumerState<_ClubSheet> {
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(Space.edge, 0, Space.edge, Space.edge + MediaQuery.viewInsetsOf(context).bottom),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Semantics(header: true, child: Text(l.editClub, style: context.text.titleLarge)),
+        Semantics(header: true, headingLevel: 1, container: true, child: Text(l.editClub, style: context.text.titleLarge)),
         const SizedBox(height: Space.md),
         Row(children: [
           LetterArch(widget.club.name(context.lang), size: 64, image: _logo),

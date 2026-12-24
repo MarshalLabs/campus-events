@@ -99,8 +99,8 @@ class ExternalFacts extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l, d = context.dates, lang = context.lang, now = ref.watch(clockProvider);
     final closed = e.registrationClosed(now);
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Semantics(header: true, child: Text(e.title(lang), style: context.text.displaySmall)),
+    return Apart(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Semantics(header: true, headingLevel: 1, container: true, child: Text(e.title(lang), style: context.text.displaySmall)),
       const SizedBox(height: Space.xs),
       Text([l.outsideAsu, externalTypeLabel(l, e.type), fieldLabel(l, e.field)].join(context.comma), style: context.text.bodyMedium!.copyWith(color: context.colors.muted)),
       const SizedBox(height: Space.md),
@@ -116,6 +116,6 @@ class ExternalFacts extends ConsumerWidget {
       if (e.teamSize != null) InfoLine(icon: Icons.group_add_outlined, text: e.teamSize!, sub: l.teamSize),
       InfoLine(icon: Icons.link_rounded, text: ltr(e.host), sub: l.officialSite),
       if (e.description(lang).isNotEmpty) ...[SectionTitle(l.aboutEvent), UserText(e.description(lang), style: context.text.bodyLarge)],
-    ]);
+    ]));
   }
 }

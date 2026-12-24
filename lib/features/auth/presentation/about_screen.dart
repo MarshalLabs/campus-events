@@ -40,7 +40,7 @@ class PrivacyScreen extends StatelessWidget {
                   for (final block in s.data!.trim().split('\n\n'))
                     Padding(
                       padding: const EdgeInsets.only(bottom: Space.md),
-                      child: block.startsWith('# ') ? Semantics(header: true, child: Text(block.substring(2), style: context.text.titleMedium)) : Text(block, style: context.text.bodyLarge),
+                      child: block.startsWith('# ') ? Semantics(header: true, headingLevel: 2, container: true, child: Text(block.substring(2), style: context.text.titleMedium)) : Text(block, style: context.text.bodyLarge),
                     ),
                 ]),
         ),

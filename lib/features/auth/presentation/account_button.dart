@@ -72,7 +72,7 @@ class _AccountSheet extends ConsumerWidget {
           for (final w in all)
             Padding(
               padding: const EdgeInsets.only(bottom: Space.sm),
-              child: Semantics(
+              child: MergeSemantics(child: Semantics(
                 selected: w == now, button: true, inMutuallyExclusiveGroup: true,
                 child: Material(
                   color: w == now ? context.colors.tint : context.colors.soft, borderRadius: Corner.medium, clipBehavior: Clip.antiAlias,
@@ -86,7 +86,7 @@ class _AccountSheet extends ConsumerWidget {
                     }),
                   ),
                 ),
-              ),
+              )),
             ),
         ],
         const SizedBox(height: Space.sm),

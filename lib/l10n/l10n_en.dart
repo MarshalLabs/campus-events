@@ -2155,4 +2155,9 @@ class L10nEn extends L10n {
     );
     return '$_temp0';
   }
+
+  @override
+  String nextRequestIs(String title) {
+    return 'Next request: $title';
+  }
 }

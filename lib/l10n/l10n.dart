@@ -3765,6 +3765,12 @@ abstract class L10n {
   /// In ar, this message translates to:
   /// **'{n, plural, =0{آخر يوم} one{باقي يوم} two{باقي يومان} few{باقي {n} أيام} many{باقي {n} يوماً} other{باقي {n} يوم}}'**
   String daysLeftShort(int n);
+
+  /// No description provided for @nextRequestIs.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطلب التالي: {title}'**
+  String nextRequestIs(String title);
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

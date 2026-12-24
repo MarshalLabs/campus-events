@@ -176,7 +176,7 @@ class _ManualSheetState extends ConsumerState<_ManualSheet> {
       child: Form(
         key: _key,
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Semantics(header: true, child: Text(l.manualCheckIn, style: context.text.titleLarge)),
+          Semantics(header: true, headingLevel: 1, container: true, child: Text(l.manualCheckIn, style: context.text.titleLarge)),
           Text(l.manualNote, style: context.text.bodyMedium!.copyWith(color: context.colors.muted)),
           FormText(controller: _number, label: l.studentNumber, type: TextInputType.number, ltrText: true, max: 20),
           FormText(controller: _reason, label: l.reason, help: l.manualReasonHelp, max: 300),

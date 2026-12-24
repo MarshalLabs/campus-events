@@ -105,8 +105,9 @@ class _WalkScreenState extends ConsumerState<WalkScreen> {
                     const SizedBox(height: Space.xl),
                     // Read out once when the step changes.
                     Semantics(
-                      header: true, liveRegion: true, container: true, label: l.stepOf(i + 1, steps.length),
-                      child: MergeSemantics(
+                      header: true, headingLevel: 1, liveRegion: true, container: true, excludeSemantics: true,
+                      label: [l.stepOf(i + 1, steps.length), s.title(lang), s.text(lang), s.landmark(lang) ?? ''].where((t) => t.isNotEmpty).join('. '),
+                      child: ExcludeSemantics(
                         child: Column(children: [
                           Text(s.title(lang), style: context.text.displaySmall!.copyWith(fontSize: 30, color: AppColors.onNight), textAlign: TextAlign.center),
                           if (s.text(lang).isNotEmpty) Padding(padding: const EdgeInsets.only(top: Space.sm), child: Text(s.text(lang), style: context.text.bodyLarge!.copyWith(fontSize: 18, color: AppColors.onNight), textAlign: TextAlign.center)),

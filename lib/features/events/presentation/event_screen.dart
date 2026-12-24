@@ -183,7 +183,7 @@ class EventPage extends ConsumerWidget {
       scene: EventScene(e.type, cover: e.coverUrl), height: preview ? 220 : 330, onRefresh: onRefresh,
       children: [
         if (status != null) Padding(padding: const EdgeInsets.only(bottom: Space.sm), child: Align(alignment: AlignmentDirectional.centerStart, child: status)),
-        Semantics(header: true, child: Text(e.title(lang), style: context.text.displaySmall)),
+        Semantics(header: true, headingLevel: 1, container: true, child: Text(e.title(lang), style: context.text.displaySmall)),
         const SizedBox(height: Space.xs),
         Text([e.club.name(lang), ?e.faculty?.name(lang)].join(context.comma), style: quiet),
         const SizedBox(height: 14),

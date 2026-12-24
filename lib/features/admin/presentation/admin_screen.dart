@@ -1,3 +1,4 @@
+import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -40,6 +41,14 @@ class _AdminScreenState extends ConsumerState<AdminScreen> {
     final all = value.value ?? const <Request>[], list = _faculty == null ? all : all.where((r) => r.event?.faculty?.id == _faculty).toList();
     final failed = ref.watch(waitingExternalProvider).hasError || ref.watch(openReportsProvider).hasError;
     final i = list.isEmpty ? 0 : _i.clamp(0, list.length - 1);
+    // After a decision the next request takes the same place. Say so, before anyone
+    // presses Approve again without knowing that the page changed.
+    ref.listen(requestsProvider, (old, now) {
+      final before = old?.value ?? const <Request>[], after = now.value ?? const <Request>[];
+      if (_list || after.isEmpty || after.length >= before.length) return;
+      final next = after[_i.clamp(0, after.length - 1)], title = next.event?.title(context.lang) ?? next.external?.title(context.lang);
+      if (title != null) SemanticsService.sendAnnouncement(View.of(context), l.nextRequestIs(title), Directionality.of(context));
+    });
 
     return Scaffold(
       body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [

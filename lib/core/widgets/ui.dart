@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' show Bidi;
@@ -69,18 +72,46 @@ class AsyncView<T> extends StatelessWidget {
       };
 }
 
+/// Keeps each text inside its own item for TalkBack. Without it, plain texts join
+/// around a heading and are read before it.
+class Apart extends StatelessWidget {
+  const Apart({super.key, required this.child});
+  final Widget child;
+  @override
+  Widget build(BuildContext context) => Semantics(container: true, explicitChildNodes: true, child: child);
+}
+
 /// Grey shapes in the place of a list, so the page does not jump when it arrives.
-class LoadingState extends StatelessWidget {
+/// TalkBack says "Loading" only when it takes a moment. The shapes cannot be focused,
+/// because the focus would be lost in the middle of the page when they go.
+class LoadingState extends StatefulWidget {
   const LoadingState({super.key, this.rows = 4});
   final int rows;
   @override
+  State<LoadingState> createState() => _LoadingStateState();
+}
+
+class _LoadingStateState extends State<LoadingState> {
+  late final Timer _slow = Timer(const Duration(milliseconds: 600), () => SemanticsService.sendAnnouncement(View.of(context), context.l.loading, Directionality.of(context)));
+
+  @override
+  void initState() {
+    super.initState();
+    _slow;
+  }
+
+  @override
+  void dispose() {
+    _slow.cancel();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     Widget bar(double w, double h) => FractionallySizedBox(widthFactor: w, child: Container(height: h, margin: const EdgeInsets.only(bottom: Space.sm), decoration: BoxDecoration(color: context.colors.soft, borderRadius: Corner.small)));
-    return Semantics(
-      label: context.l.loading, liveRegion: true,
-      child: ExcludeSemantics(
+    return ExcludeSemantics(
         child: ListView(shrinkWrap: true, physics: const NeverScrollableScrollPhysics(), padding: const EdgeInsets.symmetric(horizontal: Space.edge, vertical: Space.md), children: [
-          for (var i = 0; i < rows; i++)
+          for (var i = 0; i < widget.rows; i++)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: Space.sm),
               child: Row(children: [
@@ -90,7 +121,6 @@ class LoadingState extends StatelessWidget {
               ]),
             ),
         ]),
-      ),
     );
   }
 }
@@ -218,7 +248,7 @@ class SectionTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(top: Space.xl, bottom: Space.sm),
-        child: Row(children: [Expanded(child: Semantics(header: true, child: Text(text, style: context.text.titleLarge!.copyWith(fontSize: 20)))), ?trailing]),
+        child: Row(children: [Expanded(child: Semantics(header: true, headingLevel: 2, container: true, child: Text(text, style: context.text.titleLarge!.copyWith(fontSize: 20)))), ?trailing]),
       );
 }
 

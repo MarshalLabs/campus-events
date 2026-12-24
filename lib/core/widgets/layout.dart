@@ -23,7 +23,7 @@ class TabHeader extends StatelessWidget {
             leading,
             const SizedBox(width: Space.md),
             Expanded(child: MergeSemantics(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Semantics(header: true, child: Text(title, style: context.text.titleLarge)),
+              Semantics(header: true, headingLevel: 1, child: Text(title, style: context.text.titleLarge)),
               if (sub != null) Text(sub!, style: context.text.bodySmall!.copyWith(color: context.colors.muted)),
             ]))),
             if (action != null) ...[const SizedBox(width: Space.md), action!],
@@ -105,7 +105,7 @@ class PictureRow extends StatelessWidget {
               picture,
               const SizedBox(width: 14),
               Expanded(child: words),
-              if (!large && status != null) Padding(padding: const EdgeInsetsDirectional.only(start: Space.sm), child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 130), child: status)),
+              if (!large && status != null) Padding(padding: const EdgeInsetsDirectional.only(start: Space.sm), child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 142), child: status)),
               ?trailing,
             ]),
           ),
@@ -351,7 +351,7 @@ class PageHeader extends StatelessWidget {
           child: Row(children: [
             if (back) ...[const BackCircle(), const SizedBox(width: Space.md)] else const SizedBox(width: Space.xs),
             Expanded(child: MergeSemantics(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Semantics(header: true, child: Text(title, style: context.text.headlineSmall)),
+              Semantics(header: true, headingLevel: 1, child: Text(title, style: context.text.headlineSmall)),
               if (sub != null && sub!.isNotEmpty) Text(sub!, style: context.text.bodySmall!.copyWith(color: context.colors.muted)),
             ]))),
             if (action != null) ...[const SizedBox(width: Space.sm), action!],

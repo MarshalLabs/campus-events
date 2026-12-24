@@ -996,5 +996,13 @@
         "type": "int"
       }
     }
+  },
+  "nextRequestIs": "الطلب التالي: {title}",
+  "@nextRequestIs": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
   }
 }

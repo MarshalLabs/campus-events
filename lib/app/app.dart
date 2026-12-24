@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:material_ui/material_ui.dart';
 
 import '../core/config/brand.dart';
+import '../core/format/arabic_material.dart';
 import '../core/providers.dart';
 import '../core/router/router.dart';
 import '../core/theme/theme.dart';
@@ -62,7 +63,7 @@ class CampusEventsApp extends ConsumerWidget {
       title: Brand.appName, debugShowCheckedModeBanner: false, routerConfig: router,
       themeMode: switch (ref.watch(themeProvider)) { Brightness.light => ThemeMode.light, Brightness.dark => ThemeMode.dark, null => ThemeMode.system },
       theme: buildTheme(Brightness.light), darkTheme: buildTheme(Brightness.dark),
-      locale: Locale(ref.watch(localeProvider)), supportedLocales: L10n.supportedLocales, localizationsDelegates: const [L10n.delegate, ...GlobalMaterialLocalizations.delegates],
+      locale: Locale(ref.watch(localeProvider)), supportedLocales: L10n.supportedLocales, localizationsDelegates: const [L10n.delegate, ArabicMaterial(), ...GlobalMaterialLocalizations.delegates],
     );
   }
 }

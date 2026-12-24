@@ -46,14 +46,14 @@ class ClubTodayScreen extends ConsumerWidget {
                   if (main != null) _Door(main, now: now) else Padding(padding: const EdgeInsets.only(top: Space.lg), child: EmptyState(icon: Icons.event_outlined, title: l.noEventNow, action: FilledButton(onPressed: () => context.push('/organizer/new?club=$id'), child: Text(l.createEvent)))),
                   Padding(
                     padding: Space.page,
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                    child: Apart(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                       SectionTitle(l.needsAttention),
                       if (stuck.isEmpty) Text(l.nothingNeedsYou, style: context.text.bodyMedium!.copyWith(color: context.colors.muted)),
                       for (final e in stuck)
                         PictureRow(padding: const EdgeInsets.symmetric(vertical: 9), picture: EventArt.of(e), title: e.title(context.lang), quiet: _why(context, e, now), status: statusTag(l, e.status), onTap: () => context.push('/organizer/event/${e.id}')),
                       if (next.isNotEmpty) SectionTitle(l.otherToday),
                       for (final e in next) EventCard(e, showDate: true, quiet: l.registeredCount(e.registeredCount), tag: const SizedBox.shrink(), onTap: () => context.push('/organizer/event/${e.id}')),
-                    ]),
+                    ])),
                   ),
                 ],
               );
@@ -99,10 +99,10 @@ class _Door extends ConsumerWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           if (context.largeText) ...[
             if (live) Align(alignment: AlignmentDirectional.centerStart, child: StatusTag(l.happeningNow, tone: Tone.accent)),
-            Text(e.title(context.lang), style: context.text.headlineMedium!.copyWith(color: AppColors.onNight)),
+            Semantics(header: true, headingLevel: 1, child: Text(e.title(context.lang), style: context.text.headlineMedium!.copyWith(color: AppColors.onNight))),
           ] else
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Expanded(child: Semantics(header: true, child: Text(e.title(context.lang), style: context.text.headlineMedium!.copyWith(fontSize: 26, color: AppColors.onNight)))),
+              Expanded(child: Semantics(header: true, headingLevel: 1, child: Text(e.title(context.lang), style: context.text.headlineMedium!.copyWith(fontSize: 26, color: AppColors.onNight)))),
               const SizedBox(width: Space.md),
               StatusTag(live ? l.happeningNow : l.nextUp, tone: live ? Tone.accent : Tone.plain),
             ]),

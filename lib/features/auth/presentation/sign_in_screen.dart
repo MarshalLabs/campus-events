@@ -74,7 +74,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
           Padding(
             padding: const EdgeInsets.all(Space.xl),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Semantics(header: true, child: Text(l.signInTitle, style: context.text.headlineSmall)),
+              Semantics(header: true, headingLevel: 1, container: true, child: Text(l.signInTitle, style: context.text.headlineSmall)),
               const SizedBox(height: Space.xs),
               Text(l.signInBody, style: context.text.bodyLarge!.copyWith(color: c.muted)),
               const SizedBox(height: Space.xl),

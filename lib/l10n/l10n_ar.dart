@@ -2172,4 +2172,9 @@ class L10nAr extends L10n {
     );
     return '$_temp0';
   }
+
+  @override
+  String nextRequestIs(String title) {
+    return 'الطلب التالي: $title';
+  }
 }

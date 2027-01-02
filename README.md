@@ -152,7 +152,7 @@ sign-in to a saved activity, also passed on an Android 15 emulator.
 
 ## Credit and license
 
-Made by [MarshalLabs](https://github.com/MarshalLabs) as a student project at Applied Science Private University.
+Made by [Mohammad Abu-aisheh](https://mohammadabuaisheh.me) ([MarshalLabs](https://github.com/MarshalLabs)) as a student project at Applied Science Private University.
 
 The code has no license yet, so all rights are reserved for now. The fonts are Zain and IBM Plex Sans Arabic, both under the SIL Open Font
 License ([Zain](assets/fonts/OFL-Zain.txt), [IBM Plex Sans Arabic](assets/fonts/OFL-IBMPlexSansArabic.txt)). Map data is © OpenStreetMap contributors.
@@ -210,6 +210,6 @@ License ([Zain](assets/fonts/OFL-Zain.txt), [IBM Plex Sans Arabic](assets/fonts/
 
 ### الحقوق
 
-أعدّته [MarshalLabs](https://github.com/MarshalLabs) كمشروع طلابي في جامعة العلوم التطبيقية الخاصة. لم تُحدَّد رخصة للكود بعد، فجميع الحقوق محفوظة حاليًا. اسم الجامعة ملك لها، وشعارها غير موجود في هذا المشروع، والأيقونة أعلاه ليست شعارها.
+أعدّه [محمد أبوعيشه](https://mohammadabuaisheh.me/ar/) ([MarshalLabs](https://github.com/MarshalLabs)) كمشروع طلابي في جامعة العلوم التطبيقية الخاصة. لم تُحدَّد رخصة للكود بعد، فجميع الحقوق محفوظة حاليًا. اسم الجامعة ملك لها، وشعارها غير موجود في هذا المشروع، والأيقونة أعلاه ليست شعارها.
 
 </div>
